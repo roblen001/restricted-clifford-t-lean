@@ -1,1 +1,6 @@
 /.lake
+
+# Kept locally, not tracked
+/*.pdf
+/SCOPE.md
+/scope-dependencies.svg
