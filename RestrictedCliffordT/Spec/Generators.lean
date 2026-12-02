@@ -30,3 +30,15 @@ noncomputable def generatorsDSqrt2 (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) 
   Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
   -- H_[a,b], a ≠ b -- since sqrt 2 is allowed in Dsqrt two we can now use H gate instead of H ⊗ H
   Set.range (fun a : Fin 2 ↪ Fin n => multiLevel H a)
+
+/- "The relevant set of generators is
+      { i_[a], X_[a,b], ωH_[a,b] }        (10)
+    where a and b are distinct elements of [n]."
+-/
+noncomputable def generatorsDI (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) :=
+  -- i_[a]
+  Set.range (fun a : Fin 1 ↪ Fin n => multiLevel iGate a) ∪
+  -- X_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
+  -- ωH_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel omegaH a)

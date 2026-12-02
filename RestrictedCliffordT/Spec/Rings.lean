@@ -21,3 +21,19 @@ def D : Set ℂ :=
 def DSqrt2 : Set ℂ :=
   -- all x₀ + x₁√2 with x₀ ∈ D and x₁ ∈ D; √2 is Real.sqrt 2 (the positive root) viewed in ℂ
   { x₀ + x₁ * (Real.sqrt 2 : ℂ) | (x₀ ∈ D) (x₁ ∈ D) }
+
+/- "We define ω as ω = e^{iπ/4} = (1+i)/√2. Note that i is a 4-th root of unity and that
+    ω is an 8-th root of unity."
+-/
+noncomputable def omega : ℂ :=
+  -- e^{iπ/4}, with i = Complex.I and π = Real.pi
+  -- The equality with (1+i)/√2 will be proved as a lemma in Solution.
+  Complex.exp (Complex.I * Real.pi / 4)
+
+/- "…
+      • D[i] = { x₀ + x₁i | x₀, x₁ ∈ D }, and
+      …"
+-/
+def DI : Set ℂ :=
+  -- all x₀ + x₁i with x₀ ∈ D and x₁ ∈ D, where i is Complex.I
+  { x₀ + x₁ * Complex.I | (x₀ ∈ D) (x₁ ∈ D) }

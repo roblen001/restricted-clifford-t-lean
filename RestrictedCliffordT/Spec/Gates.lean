@@ -1,4 +1,4 @@
-import Mathlib
+import RestrictedCliffordT.Spec.Rings
 
 /-!
 # Gates (human-reviewed)
@@ -27,3 +27,15 @@ open scoped Kronecker
 noncomputable def HH : Matrix (Fin 4) (Fin 4) ℂ :=
   -- Relabels the row and column indices of H ⊗ H from Fin 2 × Fin 2 to Fin 4.
   Matrix.reindex finProdFinEquiv finProdFinEquiv (H ⊗ₖ H)
+
+/- "… in what follows we will be especially interested in the global phases of order 2, 4,
+    and 8, which we denote −1, i, and ω, respectively."
+-/
+def iGate : Matrix (Fin 1) (Fin 1) ℂ := !![Complex.I] -- the global phase i as a 1 × 1 matrix
+
+/- "the characterization of Gaussian Clifford+T circuits as unitaries over D[i] requires the
+    unusual ωH gate as a generator."
+-/
+noncomputable def omegaH : Matrix (Fin 2) (Fin 2) ℂ :=
+  -- the global phase ω times H
+  omega • H
