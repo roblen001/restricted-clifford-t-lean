@@ -33,41 +33,19 @@ What turns into Lean code. Each section repeats its tag on the line under the he
 
   Section                               Lean
   1. Dyadic fractions D                 NEW DEFINITION
-  2. Matrices, I, product, M†           NONE: notation to confirm (Mathlib already has it)
-  3. Unitary                            NONE: Mathlib definition, to be checked against the paper
-  4. Multi-level matrices W_[a]         NEW DEFINITION
-  5. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
-  6. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
-  7. Generator set (2)                  NEW DEFINITION
+  2. Unitary                            NONE: Mathlib definition, to be checked against the paper
+  3. Multi-level matrices W_[a]         NEW DEFINITION
+  4. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
+  5. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
+  6. Generator set (2)                  NEW DEFINITION
 -/
 
-/- Paper text: "The ring of dyadic fractions D is defined as
+/- "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
 -/
 def D : Set ℂ := { (u : ℂ) / 2 ^ q | (u : ℤ) (q : ℕ) }
 
-/- ## 2. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
-
-Lean: NONE. This is notation for you to confirm. Mathlib provides matrices
-(`Matrix`), the identity (`1`), the matrix product (`*`) and the conjugate transpose
-(`Matrix.conjTranspose`, written `ᴴ`).
-
-Paper text (§3.2): "We write e_j for the j-th standard basis vector and M† for the
-conjugate transpose of the matrix M. If R is a ring, we sometimes write R^{n×n'}
-for the collection of n × n' matrices over R."
-
-Meaning:
-  * An "n-dimensional matrix" (Thm 5.5) is an n × n square matrix whose rows and
-    columns are indexed by [n]. The paper uses the phrase this way in §3.2, where
-    "a 2-dimensional unitary matrix" is written out as a 2 × 2 matrix.
-  * M† is the conjugate transpose: (M†)_{j,k} = conj(M_{k,j}).
-  * I is the n × n identity matrix: I_{j,k} = 1 if j = k, and 0 otherwise. The paper
-    uses it in Def 3.7 and Thm 5.5 without defining it.
-  * Products are ordinary matrix products, and G₁ ⋯ G_ℓ V multiplies in the order
-    written. Also standard and not defined in the paper.
--/
-
-/- ## 3. Unitary matrix  (not defined in the paper)
+/- ## 2. Unitary matrix  (not defined in the paper)
 
 Lean: NONE. We use Mathlib's definition (`Matrix.unitaryGroup`), which still needs to
 be checked against the definition below before we rely on it.
@@ -84,7 +62,7 @@ U†U = I is equivalent to UU† = I, since a one-sided inverse of a square matr
 two-sided. So "U†U = I" and "U†U = UU† = I" describe exactly the same matrices.
 -/
 
-/- ## 4. Multi-level matrices  (Definition 3.7)
+/- ## 3. Multi-level matrices  (Definition 3.7)
 
 Lean: NEW DEFINITION.
 
@@ -107,7 +85,7 @@ Notation: Def 3.7 calls the small size n and the large size n'. In (2) and Thm 5
 n is the large size, and the generators have small sizes 1, 2 and 4.
 -/
 
-/- ## 5. The gates −1, X, H  (§4)
+/- ## 4. The gates −1, X, H  (§4)
 
 Lean: NEW DEFINITION, one concrete matrix for each of the three gates.
 
@@ -127,7 +105,7 @@ Meaning:
   * H = (1/√2) [ 1 1 ; 1 −1 ], a 2 × 2 matrix. √2 is the positive real square root.
 -/
 
-/- ## 6. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
+/- ## 5. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
 
 Lean: ⊗ needs no new code, because Mathlib provides it (`Matrix.kronecker`), but it
 still has to be checked against the definition below. H ⊗ H is a NEW DEFINITION.
@@ -145,7 +123,7 @@ Meaning, using (1/√2)(1/√2) = 1/2:
                      1 −1 −1  1 ]
 -/
 
-/- ## 7. The generator set (2)  (§5.1, equation (2))
+/- ## 6. The generator set (2)  (§5.1, equation (2))
 
 Lean: NEW DEFINITION.
 
