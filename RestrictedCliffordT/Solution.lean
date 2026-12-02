@@ -1,5 +1,6 @@
 import RestrictedCliffordT.Solution.DyadicCase
 import RestrictedCliffordT.Solution.DSqrt2Case
+import RestrictedCliffordT.Solution.DICase
 
 /-!
 # Solution (machine-checked)
@@ -45,3 +46,17 @@ theorem thm_5_15 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
   exact_synthesis generatorsDSqrt2_genFamily generatorsDSqrt2_column n V hV hD
 
 #print axioms thm_5_15
+
+/-! ## Theorem 5.26 -/
+
+open Sol in
+/-- Theorem 5.26 (p. 15). -/
+theorem thm_5_26 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) (hD : ∀ i j, V i j ∈ DI) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsDI n) ∧ Gs.prod * V = 1 :=
+  -- The paper omits the proof ("We reason as in the previous cases"): the column recursion
+  -- of `Solution/Framework.lean`, with Lemma 5.25.
+  exact_synthesis generatorsDI_genFamily generatorsDI_column n V hV hD
+
+#print axioms thm_5_26
