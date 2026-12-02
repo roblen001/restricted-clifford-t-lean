@@ -41,19 +41,8 @@ What turns into Lean code. Each section repeats its tag on the line under the he
   7. Generator set (2)                  NEW DEFINITION
 -/
 
-/- ## 1. Dyadic fractions D  (Definition 3.2)
-
-Lean: NEW DEFINITION.
-
-Paper text: "The ring of dyadic fractions D is defined as
+/- Paper text: "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
-
-Meaning: a number z is in D exactly when z = u / 2^q for some integer u and some
-natural number q (q = 0 is allowed).
-
-Phrases in the statement built from this:
-  * "with entries in D" (Thm 5.5) and "a matrix over D" (§5.1) both mean that every
-    entry of the matrix is in D.
 -/
 
 /- ## 2. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
