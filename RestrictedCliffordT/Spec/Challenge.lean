@@ -5,13 +5,14 @@ import RestrictedCliffordT.Spec.Defs
 
 The main results of the paper, stated with `sorry` as proofs. This is the challenge
 file for `lake comparator` (see `comparator.json`). `RestrictedCliffordT/Solution.lean`
-restates each theorem under the same name and proves it. The comparator checks that
-the two statements are identical, that the proof uses only the permitted axioms, and
-that the kernel accepts it.
-
-The comparator does not check that these statements say what the paper says. That
-check is done by a human reading this file and `Defs.lean`.
-
-Do not import this file together with `Solution.lean`, because both declare the same
-theorem names.
+restates each theorem under the same name and proves it.
 -/
+
+/- "If V is an n-dimensional unitary matrix with entries in D, then there exist
+    generators G₁, …, G_ℓ from (2) such that G₁ ⋯ G_ℓ V = I."
+-/
+theorem thm_5_5 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) (hD : ∀ i j, V i j ∈ D) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsDyadicRing n) ∧ Gs.prod * V = 1 := by
+  sorry
