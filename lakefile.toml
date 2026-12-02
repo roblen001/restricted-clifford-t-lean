@@ -16,3 +16,6 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "RestrictedCliffordT"
+
+# Build every module, including Spec/Challenge.lean, which nothing imports.
+globs = ["RestrictedCliffordT.*"]

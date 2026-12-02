@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Definitions (human-reviewed)
 
-Only the definitions needed to *state* the results in `Statements.lean`.
+Only the definitions needed to *state* the results in `Challenge.lean`.
 Each definition cites the place in the paper it comes from.
 
 Paper: M. Amy, A. N. Glaudell, N. J. Ross, *Number-Theoretic Characterizations
@@ -160,7 +160,7 @@ Meaning: an n × n matrix G is a generator from (2) when it is one of
 /- ## Not in this file
 
 The paper defines these, but stating Thm 5.5 does not need them. They will be added
-in `Proofs.lean` once a proof needs them:
+in `Solution.lean` once a proof needs them:
   * e_j (§3.2), used in Lemmas 5.1 and 5.4.
   * the forms (1) and (3), V = W / 2^q, and Def 3.8 (least denominator exponent),
     used in Lemmas 5.1–5.4.

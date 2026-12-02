@@ -18,13 +18,19 @@ The repository is laid out so that more results from the paper can be added late
 | Path | What it contains | Trust |
 |---|---|---|
 | `RestrictedCliffordT/Spec/Defs.lean` | Definitions needed to state the results | **Read by a human** |
-| `RestrictedCliffordT/Spec/Statements.lean` | The main theorems, stated without proof | **Read by a human** |
-| `RestrictedCliffordT/Proofs.lean` | All proofs, written with AI help | Checked by Lean |
+| `RestrictedCliffordT/Spec/Challenge.lean` | The main theorems, stated with `sorry` | **Read by a human** |
+| `RestrictedCliffordT/Solution.lean` | The same theorems with full proofs, written with AI help | Checked by Lean |
+| `comparator.json` | Configuration for `lake comparator` | |
 | `NOTES.md` | Changes from the paper we agreed on, and problems we found in it | Read by a human |
 
-To check the result, confirm that `Spec/` says what the paper says, that the project
-builds, and that `#print axioms` at the end of `Proofs.lean` lists only `propext`,
-`Classical.choice` and `Quot.sound`.
+To check the result:
+
+1. Confirm that `Spec/` says what the paper says. No tool can check this.
+2. Confirm that the project builds.
+3. Run `lake comparator`. It checks that every theorem in `Solution.lean` has exactly
+   the statement given in `Challenge.lean`, uses only `propext`, `Quot.sound` and
+   `Classical.choice`, and is accepted by the kernel. Add `--paranoid` to also run
+   the other kernels bundled with Lean.
 
 ## Building
 
@@ -32,3 +38,5 @@ builds, and that `#print axioms` at the end of `Proofs.lean` lists only `propext
 lake exe cache get   # download prebuilt Mathlib
 lake build
 ```
+
+`lake comparator` requires `bubblewrap`, which only runs on Linux. On Windows, use WSL.
