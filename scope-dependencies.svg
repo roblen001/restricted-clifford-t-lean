@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1330" viewBox="0 0 1980 1330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect x="0" y="0" width="1980" height="1330" fill="#ffffff"/>
+<text x="18" y="34" font-size="22" font-weight="700" fill="#1f2328">Full paper (arXiv:1908.06076): what has to be defined, stated and proved</text>
+<text x="18" y="58" font-size="13" fill="#444">Planning only. Box colour = who checks it (proposal: main theorems in Spec, lemmas as proof steps). Orange stripe = needs the circuit model. Arrow = used by the box below in the same lane; cross-lane uses are listed in each box.</text>
+<rect x="18" y="82" width="30" height="16" rx="3" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.5"/><text x="56" y="95" font-size="12" fill="#333">Spec definition: human checks against paper</text>
+<rect x="398" y="82" width="30" height="16" rx="3" fill="#efe7ff" stroke="#7448d1" stroke-width="1.5"/><text x="436" y="95" font-size="12" fill="#333">Spec theorem statement: human checks</text>
+<rect x="738" y="82" width="30" height="16" rx="3" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.5"/><text x="776" y="95" font-size="12" fill="#333">Proof step: checked by Lean only</text>
+<rect x="1038" y="82" width="30" height="16" rx="3" fill="#fde9e9" stroke="#cf3a3a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="1076" y="95" font-size="12" fill="#333">Cited result, not proved in the paper</text>
+<rect x="1378" y="82" width="30" height="16" rx="3" fill="#fff7d6" stroke="#b8921d" stroke-width="1.5" stroke-dasharray="4 3"/><text x="1416" y="95" font-size="12" fill="#333">Claim / remark (not a numbered result)</text>
+<rect x="18" y="112" width="30" height="16" rx="3" fill="#ffffff" stroke="#1f9d55" stroke-width="3"/><text x="56" y="125" font-size="12" fill="#333">Green border, ✓ = done in Phase 1 (Theorem 5.5)</text>
+<rect x="398" y="112" width="8" height="16" fill="#ee8a2a"/><text x="414" y="125" font-size="12" fill="#333">Orange stripe = circuit level (needs a Lean model of circuits)</text>
+<text x="818" y="125" font-size="12" fill="#a4262c">⚠ = suspected paper issue (verified against the LaTeX; for you to confirm)</text>
+<text x="1378" y="125" font-size="12" fill="#333" font-style="italic">italic last line = proof omitted or only sketched in the paper</text>
+<rect x="12" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="20" y="196" font-size="14" font-weight="700" fill="#1f2328">§3  Rings and matrices</text>
+<rect x="292" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="300" y="196" font-size="14" font-weight="700" fill="#1f2328">§4  Circuits</text>
+<rect x="572" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="580" y="196" font-size="14" font-weight="700" fill="#1f2328">§5.1  D  and  §5.1.1</text>
+<rect x="852" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="860" y="196" font-size="14" font-weight="700" fill="#1f2328">§5.2  D[√2]  and  §5.3  D[i√2]</text>
+<rect x="1132" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="1140" y="196" font-size="14" font-weight="700" fill="#1f2328">§5.4  D[i]  and  §5.4.1</text>
+<rect x="1412" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="1420" y="196" font-size="14" font-weight="700" fill="#1f2328">Appendix A  (ancilla-free)</text>
+<rect x="1692" y="170" width="274" height="1096" rx="8" fill="#fafbfc" stroke="#e1e4e8"/>
+<text x="1700" y="196" font-size="14" font-weight="700" fill="#1f2328">§1–§2 summary, other claims</text>
+<rect x="18" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="231" font-size="12" font-weight="700" fill="#1f2328">ω (§3.1)</text>
+<text x="27" y="247" font-size="10.5" fill="#24292f">ω = e^{iπ/4}; also = (1+i)/√2</text>
+<text x="27" y="263" font-size="10" fill="#57606a">used by: Def 3.1, 3.3, ωH, ωIₙ</text>
+<line x1="149" y1="272" x2="149" y2="283" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="18" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="301" font-size="12" font-weight="700" fill="#1f2328">Def 3.1  integer rings</text>
+<text x="27" y="317" font-size="10.5" fill="#24292f">ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ</text>
+<text x="27" y="333" font-size="10" fill="#57606a">in Spec only: ℤ[i] (Thm 5.30)</text>
+<rect x="18" y="354" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
+<text x="27" y="371" font-size="12" font-weight="700" fill="#1f2328">Def 3.2  D  ✓</text>
+<text x="27" y="387" font-size="10.5" fill="#24292f">D = {u/2^q : u ∈ ℤ, q ∈ ℕ}</text>
+<text x="27" y="403" font-size="10" fill="#57606a">in Spec/Defs.lean</text>
+<line x1="149" y1="412" x2="149" y2="423" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="18" y="424" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="441" font-size="12" font-weight="700" fill="#1f2328">Def 3.3  dyadic rings</text>
+<text x="27" y="457" font-size="10.5" fill="#24292f">D[√2], D[i√2], D[i], D[ω]</text>
+<text x="27" y="473" font-size="10" fill="#57606a">uses: Def 3.1, 3.2</text>
+<rect x="18" y="494" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="27" y="511" font-size="12" font-weight="700" fill="#1f2328">Congruence mod r (§3.1 text)</text>
+<text x="27" y="527" font-size="10.5" fill="#24292f">s ≡ s′ (mod r) iff s − s′ ∈ (r)</text>
+<text x="27" y="543" font-size="10" fill="#57606a">proof level; residues R/(r)</text>
+<line x1="149" y1="552" x2="149" y2="563" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="18" y="564" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="27" y="581" font-size="12" font-weight="700" fill="#1f2328">Prop 3.4  residue rings</text>
+<text x="27" y="597" font-size="10.5" fill="#24292f">ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)</text>
+<text x="27" y="613" font-size="10" fill="#57606a">uses: Def 3.1, congruence</text>
+<line x1="149" y1="622" x2="149" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="18" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="27" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 3.5  ℤ[i√2] residues</text>
+<text x="27" y="667" font-size="10.5" fill="#24292f">u†u ≡ 0 or 1; unit residues mod 2i√2</text>
+<text x="27" y="683" font-size="10" fill="#57606a">uses: Prop 3.4</text>
+<rect x="18" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="27" y="721" font-size="12" font-weight="700" fill="#1f2328">Prop 3.6  ℤ[i] residues</text>
+<text x="27" y="737" font-size="10.5" fill="#24292f">u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)</text>
+<text x="27" y="753" font-size="10" fill="#57606a">uses: congruence</text>
+<rect x="18" y="774" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
+<text x="27" y="791" font-size="12" font-weight="700" fill="#1f2328">Def 3.7  W[a₁,…,aₙ]  ✓</text>
+<text x="27" y="807" font-size="10.5" fill="#24292f">n-level matrix of type W</text>
+<text x="27" y="823" font-size="10" fill="#57606a">in Spec; distinct aᵢ (NOTES.md)</text>
+<rect x="18" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="2"/>
+<text x="27" y="861" font-size="12" font-weight="700" fill="#1f2328">Def 3.8  lde_p</text>
+<text x="27" y="877" font-size="10.5" fill="#24292f">least p-denominator exponent</text>
+<text x="27" y="893" font-size="10" fill="#57606a">done: p = 2, vectors (Solution)</text>
+<rect x="18" y="914" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="931" font-size="12" font-weight="700" fill="#1f2328">Forms (1),(4),(12)</text>
+<text x="27" y="947" font-size="10.5" fill="#24292f">V = W/p^q with W over a ring R</text>
+<text x="27" y="963" font-size="10" fill="#57606a">in Thm 5.10, 5.30, Cor 5.11, 5.31</text>
+<rect x="18" y="984" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="1001" font-size="12" font-weight="700" fill="#1f2328">U_n(R), unitary, det</text>
+<text x="27" y="1017" font-size="10.5" fill="#24292f">n×n unitary with entries in R</text>
+<text x="27" y="1033" font-size="10" fill="#57606a">unitary, det: Mathlib</text>
+<rect x="298" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="299" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="231" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text)</text>
+<text x="311" y="247" font-size="10.5" fill="#24292f">−1 ✓, i, ω, P_ζ, Z, S, T, H ✓, X ✓, F</text>
+<text x="311" y="263" font-size="10" fill="#57606a">claims: F² = iH, F = SHTSHTSHSω⁻¹</text>
+<rect x="298" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="299" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="301" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text), continued</text>
+<text x="311" y="317" font-size="10.5" fill="#24292f">H⊗H ✓, CH, CX, CCX, CⁿG, ωH</text>
+<text x="311" y="333" font-size="10" fill="#57606a">CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X</text>
+<rect x="298" y="354" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="299" y="355" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="371" font-size="12" font-weight="700" fill="#1f2328">Circuit model (§4 text)</text>
+<text x="311" y="387" font-size="10.5" fill="#24292f">circuits; n qubits; clean/dirty ancillas</text>
+<text x="311" y="403" font-size="10" fill="#57606a">"composition and tensor product"</text>
+<rect x="298" y="424" width="262" height="58" rx="6" fill="#fde9e9" stroke="#cf3a3a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<rect x="299" y="425" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="441" font-size="12" font-weight="700" fill="#1f2328">[GS13] Giles–Selinger</text>
+<text x="311" y="457" font-size="10.5" fill="#24292f">permutations via two-level X gates</text>
+<text x="311" y="473" font-size="10" fill="#57606a">cited only, not proved</text>
+<rect x="298" y="494" width="262" height="58" rx="6" fill="#fde9e9" stroke="#cf3a3a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<rect x="299" y="495" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="511" font-size="12" font-weight="700" fill="#1f2328">[NC §4.5.2] Gray codes</text>
+<text x="311" y="527" font-size="10.5" fill="#24292f">two-level X from controlled X gates</text>
+<text x="311" y="543" font-size="10" fill="#57606a">cited only, not proved</text>
+<rect x="298" y="564" width="262" height="58" rx="6" fill="#fde9e9" stroke="#cf3a3a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<rect x="299" y="565" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="581" font-size="12" font-weight="700" fill="#1f2328">[BBC95] Barenco et al.</text>
+<text x="311" y="597" font-size="10.5" fill="#24292f">CⁿX with one dirty ancilla</text>
+<text x="311" y="613" font-size="10" fill="#57606a">cited only, not proved</text>
+<line x1="429" y1="622" x2="429" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="298" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 4.1  permutations</text>
+<text x="311" y="667" font-size="10.5" fill="#24292f">over {X,CX,CCX}, ≤ 1 dirty ancilla</text>
+<text x="311" y="683" font-size="10" fill="#57606a">uses: [GS13], [NC], [BBC95]</text>
+<rect x="298" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="705" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="721" font-size="12" font-weight="700" fill="#1f2328">Prop 4.2  CW ⇒ CⁿW</text>
+<text x="311" y="737" font-size="10.5" fill="#24292f">one clean ancilla suffices</text>
+<text x="311" y="753" font-size="10" fill="#57606a">uses: [BBC95]</text>
+<line x1="429" y1="762" x2="429" y2="773" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="298" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="775" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="791" font-size="12" font-weight="700" fill="#1f2328">Cor 4.3  W[a…] from CW</text>
+<text x="311" y="807" font-size="10.5" fill="#24292f">ambient dimension 2^{n+m} implicit</text>
+<text x="311" y="823" font-size="10" fill="#a4262c">⚠ uses: Prop 4.1, 4.2</text>
+<line x1="429" y1="832" x2="429" y2="843" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="298" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="845" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="861" font-size="12" font-weight="700" fill="#1f2328">Prop 4.4  generators (2)</text>
+<text x="311" y="877" font-size="10.5" fill="#24292f">over {X,CX,CCX,H⊗H}, ≤ 1 clean</text>
+<text x="311" y="893" font-size="10" fill="#57606a">uses: Cor 4.3 + 2 identities</text>
+<line x1="429" y1="902" x2="429" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="298" y="914" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="915" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="931" font-size="12" font-weight="700" fill="#1f2328">Cor 4.5  generators (5)</text>
+<text x="311" y="947" font-size="10.5" fill="#24292f">over {X,CX,CCX,H}</text>
+<text x="311" y="963" font-size="10" fill="#57606a" font-style="italic">no proof given; uses Prop 4.4</text>
+<rect x="298" y="984" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="1001" font-size="12" font-weight="700" fill="#1f2328">Prop 4.6  generators (10)</text>
+<text x="311" y="1017" font-size="10.5" fill="#24292f">over {X,CX,CCX,ωH,S}</text>
+<text x="311" y="1033" font-size="10" fill="#57606a">uses: Cor 4.3 + 2 identities</text>
+<line x1="429" y1="1042" x2="429" y2="1053" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="298" y="1054" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="1055" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="1071" font-size="12" font-weight="700" fill="#1f2328">Cor 4.7  generators (13)</text>
+<text x="311" y="1087" font-size="10.5" fill="#24292f">over {X,CX,CCX,H,S}</text>
+<text x="311" y="1103" font-size="10" fill="#57606a">uses: Prop 4.6, ω = SHSHSH</text>
+<rect x="298" y="1124" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="1125" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="1141" font-size="12" font-weight="700" fill="#1f2328">Prop 4.8  generators (7)</text>
+<text x="311" y="1157" font-size="10.5" fill="#24292f">over {X,CX,CCX,H,CH}</text>
+<text x="311" y="1173" font-size="10" fill="#57606a" font-style="italic">sketch; uses Prop 4.4, Cor 4.3</text>
+<rect x="298" y="1194" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="299" y="1195" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="311" y="1211" font-size="12" font-weight="700" fill="#1f2328">Prop 4.9  generators (9)</text>
+<text x="311" y="1227" font-size="10.5" fill="#24292f">over {X,CX,CCX,F}</text>
+<text x="311" y="1243" font-size="10" fill="#a4262c">⚠ "(ZXF)² and …" incomplete</text>
+<rect x="578" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="231" font-size="12" font-weight="700" fill="#1f2328">Eq. (2) generators  ✓</text>
+<text x="587" y="247" font-size="10.5" fill="#24292f">(−1)[a], X[a,b], (H⊗H)[a,b,c,d]</text>
+<text x="587" y="263" font-size="10" fill="#57606a">in Spec/Defs.lean</text>
+<rect x="578" y="284" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="301" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.1  ✓</text>
+<text x="587" y="317" font-size="10.5" fill="#24292f">n &lt; 4: unit vector → eⱼ</text>
+<text x="587" y="333" font-size="10" fill="#57606a">Solution.lean</text>
+<rect x="578" y="354" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="371" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.2  ✓</text>
+<text x="587" y="387" font-size="10.5" fill="#24292f">signs + H⊗H make 4 entries even</text>
+<text x="587" y="403" font-size="10" fill="#57606a">Solution.lean</text>
+<line x1="709" y1="412" x2="709" y2="423" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="424" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="441" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.3  ✓</text>
+<text x="587" y="457" font-size="10.5" fill="#24292f">lde₂ &gt; 0 ⇒ lde₂ decreases</text>
+<text x="587" y="473" font-size="10" fill="#a4262c">⚠ proof: q &gt; 1, q ≠ lde (NOTES.md)</text>
+<line x1="709" y1="482" x2="709" y2="493" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="494" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="511" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.4  ✓</text>
+<text x="587" y="527" font-size="10.5" fill="#24292f">unit vector → eⱼ</text>
+<text x="587" y="543" font-size="10" fill="#57606a">uses: Lemma 5.1, 5.3</text>
+<line x1="709" y1="552" x2="709" y2="563" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="564" width="262" height="58" rx="6" fill="#efe7ff" stroke="#1f9d55" stroke-width="3"/>
+<text x="587" y="581" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.5  ✓</text>
+<text x="587" y="597" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D</text>
+<text x="587" y="613" font-size="10" fill="#57606a">Challenge + Solution; comparator ✓</text>
+<line x1="709" y1="622" x2="709" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="634" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="579" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="591" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.6</text>
+<text x="591" y="667" font-size="10.5" fill="#24292f">{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)</text>
+<text x="591" y="683" font-size="10" fill="#57606a">uses: Thm 5.5, Prop 4.4</text>
+<rect x="578" y="704" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="587" y="721" font-size="12" font-weight="700" fill="#1f2328">Eq. (5) generators</text>
+<text x="587" y="737" font-size="10.5" fill="#24292f">(2) plus I_{n/2}⊗H (n even only)</text>
+<text x="587" y="753" font-size="10" fill="#57606a">used by: Lemma 5.8, Thm 5.10</text>
+<rect x="578" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="587" y="791" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.7</text>
+<text x="587" y="807" font-size="10.5" fill="#24292f">√2-exponents of V ≠ 0 agree mod 2</text>
+<text x="587" y="823" font-size="10" fill="#57606a">uses: Def 3.8 (p = √2)</text>
+<line x1="709" y1="832" x2="709" y2="843" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="587" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.8</text>
+<text x="587" y="877" font-size="10.5" fill="#24292f">q odd: v → (1,1,0,…)/√2</text>
+<text x="587" y="893" font-size="10" fill="#a4262c">⚠ X[0,j]; 2^q = 4^{q′}; uses 5.2, 5.3</text>
+<rect x="578" y="914" width="262" height="58" rx="6" fill="#fff7d6" stroke="#b8921d" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="587" y="931" font-size="12" font-weight="700" fill="#1f2328">Remark after Lemma 5.8</text>
+<text x="587" y="947" font-size="10.5" fill="#24292f">no unit u/√2^q, odd q ≥ 3, n &lt; 4</text>
+<text x="587" y="963" font-size="10" fill="#a4262c">⚠ false unless q is the least exponent</text>
+<rect x="578" y="984" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="587" y="1001" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.9</text>
+<text x="587" y="1017" font-size="10.5" fill="#24292f">no odd-dim V = W/√2^q with q odd</text>
+<text x="587" y="1033" font-size="10" fill="#a4262c">⚠ "V = 1"; U undefined; uses 5.7, 5.8</text>
+<line x1="709" y1="1042" x2="709" y2="1053" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="1054" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="587" y="1071" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.10</text>
+<text x="587" y="1087" font-size="10.5" fill="#24292f">V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)</text>
+<text x="587" y="1103" font-size="10" fill="#57606a">uses: Thm 5.5, Lemma 5.9</text>
+<line x1="709" y1="1112" x2="709" y2="1123" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="578" y="1124" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="579" y="1125" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="591" y="1141" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.11</text>
+<text x="591" y="1157" font-size="10.5" fill="#24292f">{X,CX,CCX,H} ⇔ V = W/√2^q</text>
+<text x="591" y="1173" font-size="10" fill="#57606a">uses: Thm 5.10, Cor 4.5</text>
+<rect x="858" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="867" y="231" font-size="12" font-weight="700" fill="#1f2328">Eq. (7) generators</text>
+<text x="867" y="247" font-size="10.5" fill="#24292f">(−1)[a], X[a,b], H[a,b]</text>
+<text x="867" y="263" font-size="10" fill="#57606a">used by: §5.2</text>
+<rect x="858" y="284" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="301" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.12</text>
+<text x="867" y="317" font-size="10.5" fill="#24292f">u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)</text>
+<text x="867" y="333" font-size="10" fill="#a4262c">⚠ proof concludes "mod 2"</text>
+<line x1="989" y1="342" x2="989" y2="353" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="354" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="371" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.13</text>
+<text x="867" y="387" font-size="10.5" fill="#24292f">lde_√2 &gt; 0 ⇒ lde decreases</text>
+<text x="867" y="403" font-size="10" fill="#a4262c">⚠ q not tied to lde; uses 5.12, Prop 3.4</text>
+<line x1="989" y1="412" x2="989" y2="423" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="424" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="441" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.14</text>
+<text x="867" y="457" font-size="10.5" fill="#24292f">unit vector → eⱼ</text>
+<text x="867" y="473" font-size="10" fill="#57606a" font-style="italic">proof omitted ("as before")</text>
+<line x1="989" y1="482" x2="989" y2="493" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="494" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="867" y="511" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.15</text>
+<text x="867" y="527" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[√2]</text>
+<text x="867" y="543" font-size="10" fill="#57606a" font-style="italic">proof omitted ("as before")</text>
+<line x1="989" y1="552" x2="989" y2="563" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="564" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="859" y="565" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="871" y="581" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.16</text>
+<text x="871" y="597" font-size="10.5" fill="#24292f">{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])</text>
+<text x="871" y="613" font-size="10" fill="#57606a">proof omitted; uses 5.15, Prop 4.8</text>
+<rect x="858" y="634" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="867" y="651" font-size="12" font-weight="700" fill="#1f2328">Eq. (9) generators</text>
+<text x="867" y="667" font-size="10.5" fill="#24292f">(−1)[a], X[a,b], F[a,b]</text>
+<text x="867" y="683" font-size="10" fill="#57606a">used by: §5.3</text>
+<rect x="858" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="721" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.17</text>
+<text x="867" y="737" font-size="10.5" fill="#24292f">F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0</text>
+<text x="867" y="753" font-size="10" fill="#57606a">uses: Prop 3.4, 3.5</text>
+<line x1="989" y1="762" x2="989" y2="773" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="791" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.18</text>
+<text x="867" y="807" font-size="10.5" fill="#24292f">lde_{i√2} &gt; 0 ⇒ lde decreases</text>
+<text x="867" y="823" font-size="10" fill="#a4262c">⚠ "(−2)^q" should be 2^q; q not lde</text>
+<line x1="989" y1="832" x2="989" y2="843" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="867" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.19</text>
+<text x="867" y="877" font-size="10.5" fill="#24292f">unit vector → eⱼ</text>
+<text x="867" y="893" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<line x1="989" y1="902" x2="989" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="867" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.20</text>
+<text x="867" y="947" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[i√2]</text>
+<text x="867" y="963" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<line x1="989" y1="972" x2="989" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="859" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="871" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.21</text>
+<text x="871" y="1017" font-size="10.5" fill="#24292f">{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])</text>
+<text x="871" y="1033" font-size="10" fill="#57606a">uses: Thm 5.20, Prop 4.9</text>
+<line x1="989" y1="1042" x2="989" y2="1053" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="858" y="1054" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="859" y="1055" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="871" y="1071" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.22</text>
+<text x="871" y="1087" font-size="10.5" fill="#24292f">n ≥ 4: ancilla-free ⇔ det V = 1</text>
+<text x="871" y="1103" font-size="10" fill="#a4262c">⚠ "i^m eⱼ"; uses 5.17–5.19, App A.1</text>
+<rect x="1138" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="1147" y="231" font-size="12" font-weight="700" fill="#1f2328">Eq. (10) generators</text>
+<text x="1147" y="247" font-size="10.5" fill="#24292f">i[a], X[a,b], ωH[a,b]</text>
+<text x="1147" y="263" font-size="10" fill="#57606a">used by: §5.4</text>
+<rect x="1138" y="284" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="1147" y="301" font-size="12" font-weight="700" fill="#1f2328">Form (11)</text>
+<text x="1147" y="317" font-size="10.5" fill="#24292f">V = W/(1+i)^q, W over ℤ[i]</text>
+<text x="1147" y="333" font-size="10" fill="#57606a">equivalence with W/2^q is shown</text>
+<rect x="1138" y="354" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="1147" y="371" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.23</text>
+<text x="1147" y="387" font-size="10.5" fill="#24292f">ωH i^{m₁}i^{m₂}: ≡ 0 (mod 1+i)</text>
+<text x="1147" y="403" font-size="10" fill="#a4262c">⚠ proof says "u₁, u₂ ∈ ℤ"; uses Prop 3.6</text>
+<line x1="1269" y1="412" x2="1269" y2="423" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="424" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="1147" y="441" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.24</text>
+<text x="1147" y="457" font-size="10.5" fill="#24292f">lde_{1+i} &gt; 0 ⇒ lde decreases</text>
+<text x="1147" y="473" font-size="10" fill="#a4262c">⚠ proof: q &gt; 1, q not tied to lde</text>
+<line x1="1269" y1="482" x2="1269" y2="493" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="494" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="1147" y="511" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.25</text>
+<text x="1147" y="527" font-size="10.5" fill="#24292f">unit vector → eⱼ</text>
+<text x="1147" y="543" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<line x1="1269" y1="552" x2="1269" y2="563" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="564" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="1147" y="581" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.26</text>
+<text x="1147" y="597" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[i]</text>
+<text x="1147" y="613" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<line x1="1269" y1="622" x2="1269" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="634" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1139" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1151" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.27</text>
+<text x="1151" y="667" font-size="10.5" fill="#24292f">{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])</text>
+<text x="1151" y="683" font-size="10" fill="#57606a">uses: Thm 5.26, Prop 4.6</text>
+<line x1="1269" y1="692" x2="1269" y2="703" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="704" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1139" y="705" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1151" y="721" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.28</text>
+<text x="1151" y="737" font-size="10.5" fill="#24292f">n ≥ 4: ancilla-free ⇔ det V = 1</text>
+<text x="1151" y="753" font-size="10" fill="#57606a">uses: 5.23–5.25, App A.2</text>
+<rect x="1138" y="774" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="1147" y="791" font-size="12" font-weight="700" fill="#1f2328">Eq. (13) generators</text>
+<text x="1147" y="807" font-size="10.5" fill="#24292f">(10) plus ωIₙ</text>
+<text x="1147" y="823" font-size="10" fill="#57606a">used by: Thm 5.30</text>
+<rect x="1138" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="1147" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.29</text>
+<text x="1147" y="877" font-size="10.5" fill="#24292f">exponents of V ≠ 0 agree mod 2</text>
+<text x="1147" y="893" font-size="10" fill="#57606a" font-style="italic">proof: "similar to Lemma 5.7"</text>
+<line x1="1269" y1="902" x2="1269" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="1147" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.30</text>
+<text x="1147" y="947" font-size="10.5" fill="#24292f">V = W/√2^q, W over ℤ[i] ⇒ G…V = I</text>
+<text x="1147" y="963" font-size="10" fill="#57606a">uses: Thm 5.26</text>
+<line x1="1269" y1="972" x2="1269" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1138" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1139" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1151" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.31</text>
+<text x="1151" y="1017" font-size="10.5" fill="#24292f">{X,CX,CCX,H,S} ⇔ V = W/√2^q</text>
+<text x="1151" y="1033" font-size="10" fill="#57606a">uses: Thm 5.30, Cor 4.7</text>
+<rect x="1418" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="1419" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="231" font-size="12" font-weight="700" fill="#1f2328">Appendix A gates</text>
+<text x="1431" y="247" font-size="10.5" fill="#24292f">XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS</text>
+<text x="1431" y="263" font-size="10" fill="#57606a">needed for Cor 5.22, 5.28</text>
+<rect x="1418" y="284" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="301" font-size="12" font-weight="700" fill="#1f2328">Lemma A.1</text>
+<text x="1431" y="317" font-size="10.5" fill="#24292f">two-level X, Z over {…,F}, 1 dirty</text>
+<text x="1431" y="333" font-size="10" fill="#57606a">uses: [BBC95]</text>
+<line x1="1549" y1="342" x2="1549" y2="353" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1418" y="354" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="355" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="371" font-size="12" font-weight="700" fill="#1f2328">Lemma A.2</text>
+<text x="1431" y="387" font-size="10.5" fill="#24292f">two-level ZXF, 1 dirty ancilla</text>
+<text x="1431" y="403" font-size="10" fill="#57606a">uses: (ZXF)² = I</text>
+<rect x="1418" y="424" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="425" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="441" font-size="12" font-weight="700" fill="#1f2328">Proposition A.3</text>
+<text x="1431" y="457" font-size="10.5" fill="#24292f">two-level XZ, no ancilla</text>
+<text x="1431" y="473" font-size="10" fill="#57606a">uses: Lemma A.1</text>
+<line x1="1549" y1="482" x2="1549" y2="493" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1418" y="494" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="495" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="511" font-size="12" font-weight="700" fill="#1f2328">Proposition A.4</text>
+<text x="1431" y="527" font-size="10.5" fill="#24292f">two-level FZ and ZF, no ancilla</text>
+<text x="1431" y="543" font-size="10" fill="#57606a">uses: Lemma A.2, Prop A.3</text>
+<rect x="1418" y="564" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="565" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="581" font-size="12" font-weight="700" fill="#1f2328">Lemma A.5</text>
+<text x="1431" y="597" font-size="10.5" fill="#24292f">two-level X, Z over {…,ωH,S}, 1 dirty</text>
+<text x="1431" y="613" font-size="10" fill="#57606a">uses: [BBC95]</text>
+<line x1="1549" y1="622" x2="1549" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1418" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="651" font-size="12" font-weight="700" fill="#1f2328">Lemma A.6</text>
+<text x="1431" y="667" font-size="10.5" fill="#24292f">two-level S, two dirty ancillas</text>
+<text x="1431" y="683" font-size="10" fill="#57606a">deps in circuit diagrams</text>
+<line x1="1549" y1="692" x2="1549" y2="703" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1418" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="705" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="721" font-size="12" font-weight="700" fill="#1f2328">Proposition A.7</text>
+<text x="1431" y="737" font-size="10.5" fill="#24292f">two-level iX, no ancilla</text>
+<text x="1431" y="753" font-size="10" fill="#57606a">deps in circuit diagrams</text>
+<line x1="1549" y1="762" x2="1549" y2="773" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="1418" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="775" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="791" font-size="12" font-weight="700" fill="#1f2328">Proposition A.8</text>
+<text x="1431" y="807" font-size="10.5" fill="#24292f">two-level iZ, no ancilla</text>
+<text x="1431" y="823" font-size="10" fill="#57606a">uses: Prop A.7</text>
+<rect x="1418" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="1419" y="845" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1431" y="861" font-size="12" font-weight="700" fill="#1f2328">Proposition A.9</text>
+<text x="1431" y="877" font-size="10.5" fill="#24292f">two-level ωSH, ωHS (n ≠ 2)</text>
+<text x="1431" y="893" font-size="10" fill="#57606a">n = 2 needs CS added</text>
+<rect x="1698" y="214" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1699" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1711" y="231" font-size="12" font-weight="700" fill="#1f2328">Theorem* (§1)</text>
+<text x="1711" y="247" font-size="10.5" fill="#24292f">(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)</text>
+<text x="1711" y="263" font-size="10" fill="#57606a">restates Cor 5.6, 5.16, 5.21, 5.27</text>
+<rect x="1698" y="284" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1699" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1711" y="301" font-size="12" font-weight="700" fill="#1f2328">Corollary* (§1)</text>
+<text x="1711" y="317" font-size="10.5" fill="#24292f">{…,H} and {…,H,S} ⇔ W/√2^q</text>
+<text x="1711" y="333" font-size="10" fill="#57606a">restates Cor 5.11, 5.31</text>
+<rect x="1698" y="354" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1699" y="355" width="6" height="56" rx="2" fill="#ee8a2a"/>
+<text x="1711" y="371" font-size="12" font-weight="700" fill="#1f2328">Corollary* (§1), ancilla-free</text>
+<text x="1711" y="387" font-size="10.5" fill="#24292f">n ≥ 4: (iii), (iv) ⇔ det V = 1</text>
+<text x="1711" y="403" font-size="10" fill="#a4262c">⚠ "can be dropped for n &lt; 4": no proof</text>
+<rect x="1698" y="424" width="262" height="58" rx="6" fill="#fff7d6" stroke="#b8921d" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="1707" y="441" font-size="12" font-weight="700" fill="#1f2328">Figure 1 lattice</text>
+<text x="1707" y="457" font-size="10.5" fill="#24292f">inclusions; "and no further" claims</text>
+<text x="1707" y="473" font-size="10" fill="#57606a">not proved in the paper</text>
+<rect x="1698" y="494" width="262" height="58" rx="6" fill="#fff7d6" stroke="#b8921d" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="1707" y="511" font-size="12" font-weight="700" fill="#1f2328">§2 Overview</text>
+<text x="1707" y="527" font-size="10.5" fill="#24292f">Giles–Selinger column recursion</text>
+<text x="1707" y="543" font-size="10" fill="#57606a">supports our Thm 5.5 route</text>
+<rect x="1698" y="564" width="262" height="58" rx="6" fill="#fde9e9" stroke="#cf3a3a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="1707" y="581" font-size="12" font-weight="700" fill="#1f2328">D[ω] = ℤ[1/√2, i] case</text>
+<text x="1707" y="597" font-size="10.5" fill="#24292f">full Clifford+T ([KMM], [GS13])</text>
+<text x="1707" y="613" font-size="10" fill="#57606a">cited only; out of scope</text>
+<text x="18" y="1316" font-size="12" fill="#555">Source: arXiv:1908.06076v3 LaTeX (restricted.tex). Numbering follows the paper. Dependencies come from the proofs as written; the appendix circuit diagrams still need a detailed read.</text>
+</svg>

@@ -15,6 +15,14 @@ A Lean 4 / Mathlib formalization of results from
 
 The repository is laid out so that more results from the paper can be added later.
 
+### Dependency graph of the full paper
+
+The plan is to extend the formalization to the whole paper. The graph shows every
+definition and result, how they depend on each other, and which ones a human has to
+check (the Spec files) and which ones only Lean checks. Results marked ✓ are done.
+
+![Dependency graph of the full paper](scope-dependencies.svg)
+
 ## How to review
 
 | Path | What it contains | Trust |
