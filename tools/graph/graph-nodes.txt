@@ -1,14 +1,14 @@
 #lane|row|role|flags|title|line2|line3|arrow
 0|0|sdef||ω (§3.1)|ω = e^{iπ/4}; also = (1+i)/√2|used by: Def 3.1, 3.3, ωH, ωIₙ|0
-0|1|sdef||Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|in Spec only: ℤ[i] (Thm 5.30)|1
+0|1|sdef|part|Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|done: ℤ[√2] (proof level); Spec later: ℤ[i]|1
 0|2|sdef|done|Def 3.2  D  ✓|D = {u/2^q : u ∈ ℤ, q ∈ ℕ}|in Spec/Defs.lean|0
-0|3|sdef||Def 3.3  dyadic rings|D[√2], D[i√2], D[i], D[ω]|uses: Def 3.1, 3.2|1
+0|3|sdef|part|Def 3.3  dyadic rings|D[√2] ✓, D[i√2], D[i], D[ω]|D[√2] in Spec/Rings.lean|1
 0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|proof level; residues R/(r)|0
-0|5|step||Prop 3.4  residue rings|ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)|uses: Def 3.1, congruence|1
+0|5|step|part|Prop 3.4  residue rings|ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)|done: ℤ[√2]/(2) (as a criterion)|1
 0|6|step||Prop 3.5  ℤ[i√2] residues|u†u ≡ 0 or 1; unit residues mod 2i√2|uses: Prop 3.4|1
 0|7|step||Prop 3.6  ℤ[i] residues|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|uses: congruence|0
 0|8|sdef|done|Def 3.7  W[a₁,…,aₙ]  ✓|n-level matrix of type W|in Spec; distinct aᵢ (NOTES.md)|0
-0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2, vectors (Solution)|0
+0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2 and p = √2, vectors|0
 0|10|sdef||Forms (1),(4),(12)|V = W/p^q with W over a ring R|in Thm 5.10, 5.30, Cor 5.11, 5.31|0
 0|11|sdef||U_n(R), unitary, det|n×n unitary with entries in R|unitary, det: Mathlib|0
 1|0|sdef|c|Gates (§4 text)|−1 ✓, i, ω, P_ζ, Z, S, T, H ✓, X ✓, F|claims: F² = iH, F = SHTSHTSHSω⁻¹|0
@@ -40,11 +40,11 @@
 2|11|step|issue|Lemma 5.9|no odd-dim V = W/√2^q with q odd|"V = 1"; U undefined; uses 5.7, 5.8|0
 2|12|sthm||Theorem 5.10|V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)|uses: Thm 5.5, Lemma 5.9|1
 2|13|sthm|c|Corollary 5.11|{X,CX,CCX,H} ⇔ V = W/√2^q|uses: Thm 5.10, Cor 4.5|1
-3|0|sdef||Eq. (7) generators|(−1)[a], X[a,b], H[a,b]|used by: §5.2|0
-3|1|step|issue|Lemma 5.12|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0
-3|2|step|issue|Lemma 5.13|lde_√2 &gt; 0 ⇒ lde decreases|q not tied to lde; uses 5.12, Prop 3.4|1
-3|3|step|omit|Lemma 5.14|unit vector → eⱼ|proof omitted ("as before")|1
-3|4|sthm|omit|Theorem 5.15|G₁⋯G_ℓ V = I, V over D[√2]|proof omitted ("as before")|1
+3|0|sdef|done|Eq. (7) generators  ✓|(−1)[a], X[a,b], H[a,b]|in Spec/Generators.lean|0
+3|1|step|done,issue|Lemma 5.12  ✓|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0
+3|2|step|done,issue|Lemma 5.13  ✓|lde_√2 &gt; 0 ⇒ lde decreases|q not tied to lde; uses 5.12, Prop 3.4|1
+3|3|step|done,omit|Lemma 5.14  ✓|unit vector → eⱼ|proof omitted; written like Lemma 5.4|1
+3|4|sthm|done,omit|Theorem 5.15  ✓|G₁⋯G_ℓ V = I, V over D[√2]|proof omitted; column recursion|1
 3|5|sthm|c|Corollary 5.16|{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])|proof omitted; uses 5.15, Prop 4.8|1
 3|6|sdef||Eq. (9) generators|(−1)[a], X[a,b], F[a,b]|used by: §5.3|0
 3|7|step||Lemma 5.17|F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0|uses: Prop 3.4, 3.5|0

@@ -1,4 +1,5 @@
 import RestrictedCliffordT.Solution.DyadicCase
+import RestrictedCliffordT.Solution.DSqrt2Case
 
 /-!
 # Solution (machine-checked)
@@ -30,3 +31,17 @@ theorem thm_5_5 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
   exact_synthesis generatorsDyadicRing_genFamily generatorsDyadicRing_column n V hV hD
 
 #print axioms thm_5_5
+
+/-! ## Theorem 5.15 -/
+
+open Sol in
+/-- Theorem 5.15 (p. 13). -/
+theorem thm_5_15 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) (hD : ∀ i j, V i j ∈ DSqrt2) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsDSqrt2 n) ∧ Gs.prod * V = 1 :=
+  -- The paper omits the proof ("established like the corresponding ones in the previous
+  -- section"): the column recursion of `Solution/Framework.lean`, with Lemma 5.14.
+  exact_synthesis generatorsDSqrt2_genFamily generatorsDSqrt2_column n V hV hD
+
+#print axioms thm_5_15
