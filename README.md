@@ -8,8 +8,10 @@ A Lean 4 / Mathlib formalization of results from
 
 ## Scope
 
-**Current target:** Theorem 5.5, the case D = ℤ[1/2] (§5.1). Every n×n unitary
-matrix with entries in D is a product of the generators (2).
+**Current target:** Theorem 5.5, the case D = ℤ[1/2] (§5.1):
+
+> "If V is an n-dimensional unitary matrix with entries in D, then there exist
+> generators G₁, …, G_ℓ from (2) such that G₁ ⋯ G_ℓ V = I."
 
 The repository is laid out so that more results from the paper can be added later.
 
