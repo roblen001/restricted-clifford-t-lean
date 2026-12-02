@@ -32,37 +32,16 @@ plus the notions those depend on:
 What turns into Lean code. Each section repeats its tag on the line under the heading.
 
   Section                               Lean
-  1. Notation (ℕ, ℤ, [n], ℂ)            NONE: notation to confirm (Lean/Mathlib already has it)
-  2. Dyadic fractions D                 NEW DEFINITION
-  3. Matrices, I, product, M†           NONE: notation to confirm (Mathlib already has it)
-  4. Unitary                            NONE: Mathlib definition, to be checked against the paper
-  5. Multi-level matrices W_[a]         NEW DEFINITION
-  6. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
-  7. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
-  8. Generator set (2)                  NEW DEFINITION
+  1. Dyadic fractions D                 NEW DEFINITION
+  2. Matrices, I, product, M†           NONE: notation to confirm (Mathlib already has it)
+  3. Unitary                            NONE: Mathlib definition, to be checked against the paper
+  4. Multi-level matrices W_[a]         NEW DEFINITION
+  5. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
+  6. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
+  7. Generator set (2)                  NEW DEFINITION
 -/
 
-/- ## 1. Basic notation  (§3.1)
-
-Lean: NONE. This is notation for you to confirm. Lean and Mathlib already provide ℕ,
-ℤ and ℂ. [n] becomes the index type of the matrices, and how to encode it is
-decided when we write the Lean code.
-
-Paper text (§3.1): "We write ℕ for the set of nonnegative integers and if n ∈ ℕ we
-write [n] for the set {1, …, n}. We use ℤ to denote the ring of integers and i to
-denote the imaginary unit."
-
-Meaning:
-  * ℕ = {0, 1, 2, …}.
-  * [n] = {1, …, n}. Indices start at 1, and [0] is empty.
-  * ℤ is the ring of integers.
-  * The paper never names its ambient number system, but all of its rings live
-    inside ℂ: §3.1 defines ω = e^{iπ/4}, and Def 3.3 builds D[ω] ⊇ D. Unitarity is
-    defined with the conjugate transpose (see 3). So matrix entries are complex
-    numbers, and D is a subset of ℂ.
--/
-
-/- ## 2. Dyadic fractions D  (Definition 3.2)
+/- ## 1. Dyadic fractions D  (Definition 3.2)
 
 Lean: NEW DEFINITION.
 
@@ -77,7 +56,7 @@ Phrases in the statement built from this:
     entry of the matrix is in D.
 -/
 
-/- ## 3. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
+/- ## 2. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
 
 Lean: NONE. This is notation for you to confirm. Mathlib provides matrices
 (`Matrix`), the identity (`1`), the matrix product (`*`) and the conjugate transpose
@@ -98,7 +77,7 @@ Meaning:
     written. Also standard and not defined in the paper.
 -/
 
-/- ## 4. Unitary matrix  (not defined in the paper)
+/- ## 3. Unitary matrix  (not defined in the paper)
 
 Lean: NONE. We use Mathlib's definition (`Matrix.unitaryGroup`), which still needs to
 be checked against the definition below before we rely on it.
@@ -115,7 +94,7 @@ U†U = I is equivalent to UU† = I, since a one-sided inverse of a square matr
 two-sided. So "U†U = I" and "U†U = UU† = I" describe exactly the same matrices.
 -/
 
-/- ## 5. Multi-level matrices  (Definition 3.7)
+/- ## 4. Multi-level matrices  (Definition 3.7)
 
 Lean: NEW DEFINITION.
 
@@ -138,7 +117,7 @@ Notation: Def 3.7 calls the small size n and the large size n'. In (2) and Thm 5
 n is the large size, and the generators have small sizes 1, 2 and 4.
 -/
 
-/- ## 6. The gates −1, X, H  (§4)
+/- ## 5. The gates −1, X, H  (§4)
 
 Lean: NEW DEFINITION, one concrete matrix for each of the three gates.
 
@@ -158,7 +137,7 @@ Meaning:
   * H = (1/√2) [ 1 1 ; 1 −1 ], a 2 × 2 matrix. √2 is the positive real square root.
 -/
 
-/- ## 7. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
+/- ## 6. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
 
 Lean: ⊗ needs no new code, because Mathlib provides it (`Matrix.kronecker`), but it
 still has to be checked against the definition below. H ⊗ H is a NEW DEFINITION.
@@ -176,7 +155,7 @@ Meaning, using (1/√2)(1/√2) = 1/2:
                      1 −1 −1  1 ]
 -/
 
-/- ## 8. The generator set (2)  (§5.1, equation (2))
+/- ## 7. The generator set (2)  (§5.1, equation (2))
 
 Lean: NEW DEFINITION.
 
