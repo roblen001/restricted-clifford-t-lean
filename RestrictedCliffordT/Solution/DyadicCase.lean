@@ -1,5 +1,6 @@
 import RestrictedCliffordT.Solution.Gates
 import RestrictedCliffordT.Solution.Denominators
+import RestrictedCliffordT.Solution.Framework
 
 /-!
 # §5.1: the D case (machine-checked)
@@ -324,5 +325,16 @@ theorem lemma_5_4 {n : ℕ} (j : Fin n) (v : Fin n → ℂ) (hD : ∀ i, v i ∈
         · exact hGs' G h
         · exact hGs G h
       · rw [List.prod_append, ← mulVec_mulVec, hv', hfin]
+
+/-! ## The generator set (2) in the framework -/
+
+lemma generatorsDyadicRing_genFamily : GenFamily Dring generatorsDyadicRing :=
+  ((levelSet_genFamily negOne_unitary (fun i j => negOne_D i j)).union
+    (levelSet_genFamily X_unitary (fun i j => X_D i j))).union
+    (levelSet_genFamily HH_unitary (fun i j => HH_D i j))
+
+/-- Lemma 5.4 with j the first index is the column lemma for the generator set (2). -/
+lemma generatorsDyadicRing_column : ColumnLemma Dring generatorsDyadicRing :=
+  fun _ v hv hunit => lemma_5_4 0 v hv hunit
 
 end Sol

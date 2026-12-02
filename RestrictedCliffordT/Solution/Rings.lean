@@ -74,4 +74,13 @@ lemma mulVec_D {m n : ℕ} {A : Matrix (Fin m) (Fin n) ℂ} {v : Fin n → ℂ} 
   simp only [mulVec, dotProduct]
   exact D_sum _ _ (fun j _ => D_mul (hA i j) (hv j))
 
+/-- D as a subring of ℂ. Its carrier is the Spec definition `D`. -/
+def Dring : Subring ℂ where
+  carrier := D
+  mul_mem' := D_mul
+  one_mem' := D_one
+  add_mem' := D_add
+  zero_mem' := D_zero
+  neg_mem' := D_neg
+
 end Sol
