@@ -19,9 +19,10 @@ The repository is laid out so that more results from the paper can be added late
 
 | Path | What it contains | Trust |
 |---|---|---|
-| `RestrictedCliffordT/Spec/Defs.lean` | Definitions needed to state the results | **Read by a human** |
+| `RestrictedCliffordT/Spec/Rings.lean`, `MultiLevel.lean`, `Gates.lean`, `Generators.lean` | Definitions needed to state the results, one file per part of the paper (`Spec/Defs.lean` imports them all) | **Read by a human** |
 | `RestrictedCliffordT/Spec/Challenge.lean` | The main theorems, stated with `sorry` | **Read by a human** |
 | `RestrictedCliffordT/Solution.lean` | The same theorems with full proofs, written with AI help | Checked by Lean |
+| `RestrictedCliffordT/Solution/` | The lemmas those proofs use, one file per part of the paper | Checked by Lean |
 | `comparator.json` | Configuration for `lake comparator` | |
 | `NOTES.md` | Changes from the paper we agreed on, and problems we found in it | Read by a human |
 

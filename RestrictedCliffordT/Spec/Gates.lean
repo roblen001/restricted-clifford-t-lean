@@ -1,0 +1,29 @@
+import Mathlib
+
+/-!
+# Gates (human-reviewed)
+
+The gates of §4 of the paper.
+-/
+
+/- "Let ζ be an m-th root of unity. We sometimes call ζ a global phase of order m. We
+    think of these global phases as gates acting on 0 qubits and in what follows we
+    will be especially interested in the global phases of order 2, 4, and 8, which we
+    denote −1, i, and ω, respectively."
+-/
+def negOne : Matrix (Fin 1) (Fin 1) ℂ := !![-1] -- !! is notation to construct matrix explicitly
+
+/- "we will also use the single-qubit gates H and X defined by
+      H = (1/√2) [ 1  1 ;  1 −1 ]   and   X = [ 0 1 ; 1 0 ]."
+-/
+noncomputable def H : Matrix (Fin 2) (Fin 2) ℂ :=
+  -- the scalar 1/√2 (Real.sqrt 2, the positive real root, viewed in ℂ) times [1 1; 1 −1]
+  (1 / (Real.sqrt 2 : ℂ)) • !![1, 1; 1, -1]
+def X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+open scoped Kronecker
+
+/- "We will also make use of the two-qubit H ⊗ H gate" -/
+noncomputable def HH : Matrix (Fin 4) (Fin 4) ℂ :=
+  -- Relabels the row and column indices of H ⊗ H from Fin 2 × Fin 2 to Fin 4.
+  Matrix.reindex finProdFinEquiv finProdFinEquiv (H ⊗ₖ H)
