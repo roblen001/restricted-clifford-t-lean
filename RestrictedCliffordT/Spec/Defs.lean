@@ -4,148 +4,66 @@ import Mathlib
 # Definitions (human-reviewed)
 
 Only the definitions needed to *state* the results in `Challenge.lean`.
-Each definition cites the place in the paper it comes from.
-
-Paper: M. Amy, A. N. Glaudell, N. J. Ross, *Number-Theoretic Characterizations
-of Some Restricted Clifford+T Circuits*, Quantum (2020), arXiv:1908.06076v3.
--/
-
-/-
-STATUS: definitions are stated in comments only. No Lean code has been written yet.
-
-Each entry has:
-  * Source: where the definition comes from.
-  * Paper text: the paper's wording, copied from the arXiv v3 LaTeX source with the
-    LaTeX turned into Unicode.
-  * Meaning: the same content spelled out, adding nothing.
-
-The paper uses some notions without defining them. For those, the definition is
-taken from the reference the paper itself cites for quantum circuits, Nielsen &
-Chuang (reference [31]), and the entry is marked "not defined in the paper".
-
-The definitions in this file are exactly the notions needed to state Theorem 5.5,
-plus the notions those depend on:
-
-  "If V is an n-dimensional unitary matrix with entries in D, then there exist
-   generators G₁, …, G_ℓ from (2) such that G₁ ⋯ G_ℓ V = I."      (Thm 5.5, §5.1)
-
-What turns into Lean code. Each section repeats its tag on the line under the heading.
-
-  Section                               Lean
-  1. Dyadic fractions D                 NEW DEFINITION
-  2. Unitary                            NONE: Mathlib definition, to be checked against the paper
-  3. Multi-level matrices W_[a]         NEW DEFINITION
-  4. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
-  5. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
-  6. Generator set (2)                  NEW DEFINITION
 -/
 
 /- "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
 -/
-def D : Set ℂ := { (u : ℂ) / 2 ^ q | (u : ℤ) (q : ℕ) }
+def D : Set ℂ :=
+  -- all complex numbers u / 2^q with u ∈ ℤ and q ∈ ℕ; (u : ℂ) views the integer u in ℂ,
+  -- so the division is ordinary division in ℂ, not integer division
+  { (u : ℂ) / 2 ^ q | (u : ℤ) (q : ℕ) }
 
-/- ## 2. Unitary matrix  (not defined in the paper)
+/- "Let W be an n × n unitary matrix, let n ≤ n', and let a₁, …, a_n ∈ [n']. The
+    n-level matrix of type W is the n' × n' unitary matrix W_[a₁,…,a_n] defined by
 
-Lean: NONE. We use Mathlib's definition (`Matrix.unitaryGroup`), which still needs to
-be checked against the definition below before we rely on it.
-
-The paper uses "unitary" without defining it. For quantum circuits it sends the
-reader to Nielsen & Chuang [31]: "A more detailed discussion of quantum circuits can
-be found in Chapter 4 of [31]" (§4).
-
-Definition (Nielsen & Chuang, *Quantum Computation and Quantum Information*, §2.1.6,
-paraphrased): a matrix U is unitary if U†U = I.
-
-Meaning: an n × n complex matrix U is unitary when U†U = I. For square matrices,
-U†U = I is equivalent to UU† = I, since a one-sided inverse of a square matrix is
-two-sided. So "U†U = I" and "U†U = UU† = I" describe exactly the same matrices.
+      (W_[a₁,…,a_n])_{j,k} = W_{j',k'}   if j = a_{j'} and k = a_{k'}
+                             I_{j,k}     otherwise."
 -/
+-- The hypothesis "W is unitary" is dropped. The formula never uses it, and the
+-- definition is only applied to the unitary gates −1, X and H ⊗ H.
+-- a is injective (a₁, …, a_n distinct), which also gives n ≤ n'.
+def multiLevel {n n' : ℕ} (W : Matrix (Fin n) (Fin n) ℂ) (a : Fin n ↪ Fin n') :
+    Matrix (Fin n') (Fin n') ℂ :=
+  fun j k =>
+    -- if j = a_{j'} and k = a_{k'} for some j', k'
+    if h : j ∈ Set.range a ∧ k ∈ Set.range a then
+      -- then W_{j',k'}, where j' is the index with a_{j'} = j (and likewise k')
+      W (a.invOfMemRange ⟨j, h.1⟩) (a.invOfMemRange ⟨k, h.2⟩)
+    else
+      -- otherwise I_{j,k}
+      (1 : Matrix (Fin n') (Fin n') ℂ) j k
 
-/- ## 3. Multi-level matrices  (Definition 3.7)
-
-Lean: NEW DEFINITION.
-
-Paper text: "Let W be an n × n unitary matrix, let n ≤ n', and let
-a₁, …, a_n ∈ [n']. The n-level matrix of type W is the n' × n' unitary matrix
-W_[a₁,…,a_n] defined by
-
-    (W_[a₁,…,a_n])_{j,k} = W_{j',k'}   if j = a_{j'} and k = a_{k'}
-                           I_{j,k}     otherwise."
-
-Example from the paper (§3.2): if V is a 2 × 2 unitary, then in 3 dimensions
-    V_[1,3] = [ v₁₁  0  v₁₂ ;
-                 0   1   0  ;
-                v₂₁  0  v₂₂ ].
-
-Meaning: W_[a₁,…,a_n] is the n' × n' matrix that holds W's entries in rows and
-columns a₁, …, a_n, in that order, and matches the identity everywhere else.
-
-Notation: Def 3.7 calls the small size n and the large size n'. In (2) and Thm 5.5,
-n is the large size, and the generators have small sizes 1, 2 and 4.
+/- "Let ζ be an m-th root of unity. We sometimes call ζ a global phase of order m. We
+    think of these global phases as gates acting on 0 qubits and in what follows we
+    will be especially interested in the global phases of order 2, 4, and 8, which we
+    denote −1, i, and ω, respectively."
 -/
+def negOne : Matrix (Fin 1) (Fin 1) ℂ := !![-1] -- !! is notation to construct matrix explicitly
 
-/- ## 4. The gates −1, X, H  (§4)
-
-Lean: NEW DEFINITION, one concrete matrix for each of the three gates.
-
-Paper text (§4): "Let ζ be an m-th root of unity. We sometimes call ζ a global phase
-of order m. We think of these global phases as gates acting on 0 qubits and in what
-follows we will be especially interested in the global phases of order 2, 4, and 8,
-which we denote −1, i, and ω, respectively."
-
-Paper text (§4): "we will also use the single-qubit gates H and X defined by
-     H = (1/√2) [ 1  1 ;  1 −1 ]   and   X = [ 0 1 ; 1 0 ]."
-
-Meaning:
-  * −1 is a gate on 0 qubits, so it is a 2⁰ × 2⁰ = 1 × 1 matrix: the gate −1 is the
-    1 × 1 matrix [ −1 ]. This agrees with (2): (−1)_[a] has a single index, so by
-    Def 3.7 its type is a 1 × 1 matrix.
-  * X = [ 0 1 ; 1 0 ], a 2 × 2 matrix.
-  * H = (1/√2) [ 1 1 ; 1 −1 ], a 2 × 2 matrix. √2 is the positive real square root.
+/- "we will also use the single-qubit gates H and X defined by
+      H = (1/√2) [ 1  1 ;  1 −1 ]   and   X = [ 0 1 ; 1 0 ]."
 -/
+noncomputable def H : Matrix (Fin 2) (Fin 2) ℂ :=
+  -- the scalar 1/√2 (Real.sqrt 2, the positive real root, viewed in ℂ) times [1 1; 1 −1]
+  (1 / (Real.sqrt 2 : ℂ)) • !![1, 1; 1, -1]
+def X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
 
-/- ## 5. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
+open scoped Kronecker
 
-Lean: ⊗ needs no new code, because Mathlib provides it (`Matrix.kronecker`), but it
-still has to be checked against the definition below. H ⊗ H is a NEW DEFINITION.
+/- "We will also make use of the two-qubit H ⊗ H gate" -/
+noncomputable def HH : Matrix (Fin 4) (Fin 4) ℂ :=
+  -- Relabels the row and column indices of H ⊗ H from Fin 2 × Fin 2 to Fin 4.
+  Matrix.reindex finProdFinEquiv finProdFinEquiv (H ⊗ₖ H)
 
-Paper text (§4): "We will also make use of the two-qubit H ⊗ H gate".
-
-The paper does not define ⊗. Standard definition (Nielsen & Chuang §2.1.7,
-paraphrased): if A is m × n and B is p × q, then A ⊗ B is the (mp) × (nq) block
-matrix whose (j,k) block is A_{j,k} B. This is the Kronecker product.
-
-Meaning, using (1/√2)(1/√2) = 1/2:
-     H ⊗ H = (1/2) [ 1  1  1  1 ;
-                     1 −1  1 −1 ;
-                     1  1 −1 −1 ;
-                     1 −1 −1  1 ]
+/- "every unitary over D can be expressed as a product of the following generators
+      { (−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d] },        (2)
+    where a, b, c, and d are distinct elements of [n]."
 -/
-
-/- ## 6. The generator set (2)  (§5.1, equation (2))
-
-Lean: NEW DEFINITION.
-
-Paper text (§5.1): "every unitary over D can be expressed as a product of the
-following generators
-      { (−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d] },                (2)
-where a, b, c, and d are distinct elements of [n]."
-
-Meaning: an n × n matrix G is a generator from (2) when it is one of
-  * (−1)_[a]            for some a ∈ [n]                          (1-level, Def 3.7)
-  * X_[a,b]             for some distinct a, b ∈ [n]              (2-level, Def 3.7)
-  * (H ⊗ H)_[a,b,c,d]   for some pairwise distinct a, b, c, d ∈ [n] (4-level, Def 3.7)
--/
-
-/- ## Not in this file
-
-The paper defines these, but stating Thm 5.5 does not need them. They will be added
-in `Solution.lean` once a proof needs them:
-  * e_j (§3.2), used in Lemmas 5.1 and 5.4.
-  * the forms (1) and (3), V = W / 2^q, and Def 3.8 (least denominator exponent),
-    used in Lemmas 5.1–5.4.
-  * "unit vector", used in Lemmas 5.1–5.4 and not defined in the paper.
-  * ω, Defs 3.1 and 3.3, and the gates P_ζ, Z, S, T, F, CH, CX, …, which only other
-    parts of the paper use.
--/
+noncomputable def generatorsDyadicRing (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) :=
+  -- (−1)_[a]
+  Set.range (fun a : Fin 1 ↪ Fin n => multiLevel negOne a) ∪
+  -- X_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
+  -- (H ⊗ H)_[a,b,c,d], all distinct
+  Set.range (fun a : Fin 4 ↪ Fin n => multiLevel HH a)
