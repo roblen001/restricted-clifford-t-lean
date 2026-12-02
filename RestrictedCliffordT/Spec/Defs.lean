@@ -28,9 +28,25 @@ plus the notions those depend on:
 
   "If V is an n-dimensional unitary matrix with entries in D, then there exist
    generators G₁, …, G_ℓ from (2) such that G₁ ⋯ G_ℓ V = I."      (Thm 5.5, §5.1)
+
+What turns into Lean code. Each section repeats its tag on the line under the heading.
+
+  Section                               Lean
+  1. Notation (ℕ, ℤ, [n], ℂ)            NONE: notation to confirm (Lean/Mathlib already has it)
+  2. Dyadic fractions D                 NEW DEFINITION
+  3. Matrices, I, product, M†           NONE: notation to confirm (Mathlib already has it)
+  4. Unitary                            NONE: Mathlib definition, to be checked against the paper
+  5. Multi-level matrices W_[a]         NEW DEFINITION
+  6. Gates −1, X, H                     NEW DEFINITION (three concrete matrices)
+  7. ⊗ and H ⊗ H                        ⊗: NONE (Mathlib). H ⊗ H: NEW DEFINITION
+  8. Generator set (2)                  NEW DEFINITION
 -/
 
 /- ## 1. Basic notation  (§3.1)
+
+Lean: NONE. This is notation for you to confirm. Lean and Mathlib already provide ℕ,
+ℤ and ℂ. [n] becomes the index type of the matrices, and how to encode it is
+decided when we write the Lean code.
 
 Paper text (§3.1): "We write ℕ for the set of nonnegative integers and if n ∈ ℕ we
 write [n] for the set {1, …, n}. We use ℤ to denote the ring of integers and i to
@@ -48,6 +64,8 @@ Meaning:
 
 /- ## 2. Dyadic fractions D  (Definition 3.2)
 
+Lean: NEW DEFINITION.
+
 Paper text: "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
 
@@ -60,6 +78,10 @@ Phrases in the statement built from this:
 -/
 
 /- ## 3. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
+
+Lean: NONE. This is notation for you to confirm. Mathlib provides matrices
+(`Matrix`), the identity (`1`), the matrix product (`*`) and the conjugate transpose
+(`Matrix.conjTranspose`, written `ᴴ`).
 
 Paper text (§3.2): "We write e_j for the j-th standard basis vector and M† for the
 conjugate transpose of the matrix M. If R is a ring, we sometimes write R^{n×n'}
@@ -78,6 +100,9 @@ Meaning:
 
 /- ## 4. Unitary matrix  (not defined in the paper)
 
+Lean: NONE. We use Mathlib's definition (`Matrix.unitaryGroup`), which still needs to
+be checked against the definition below before we rely on it.
+
 The paper uses "unitary" without defining it. For quantum circuits it sends the
 reader to Nielsen & Chuang [31]: "A more detailed discussion of quantum circuits can
 be found in Chapter 4 of [31]" (§4).
@@ -91,6 +116,8 @@ two-sided. So "U†U = I" and "U†U = UU† = I" describe exactly the same matr
 -/
 
 /- ## 5. Multi-level matrices  (Definition 3.7)
+
+Lean: NEW DEFINITION.
 
 Paper text: "Let W be an n × n unitary matrix, let n ≤ n', and let
 a₁, …, a_n ∈ [n']. The n-level matrix of type W is the n' × n' unitary matrix
@@ -113,6 +140,8 @@ n is the large size, and the generators have small sizes 1, 2 and 4.
 
 /- ## 6. The gates −1, X, H  (§4)
 
+Lean: NEW DEFINITION, one concrete matrix for each of the three gates.
+
 Paper text (§4): "Let ζ be an m-th root of unity. We sometimes call ζ a global phase
 of order m. We think of these global phases as gates acting on 0 qubits and in what
 follows we will be especially interested in the global phases of order 2, 4, and 8,
@@ -131,6 +160,9 @@ Meaning:
 
 /- ## 7. Tensor product and H ⊗ H  (§4; ⊗ is not defined in the paper)
 
+Lean: ⊗ needs no new code, because Mathlib provides it (`Matrix.kronecker`), but it
+still has to be checked against the definition below. H ⊗ H is a NEW DEFINITION.
+
 Paper text (§4): "We will also make use of the two-qubit H ⊗ H gate".
 
 The paper does not define ⊗. Standard definition (Nielsen & Chuang §2.1.7,
@@ -145,6 +177,8 @@ Meaning, using (1/√2)(1/√2) = 1/2:
 -/
 
 /- ## 8. The generator set (2)  (§5.1, equation (2))
+
+Lean: NEW DEFINITION.
 
 Paper text (§5.1): "every unitary over D can be expressed as a product of the
 following generators
