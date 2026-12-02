@@ -1,0 +1,83 @@
+#lane|row|role|flags|title|line2|line3|arrow
+0|0|sdef||ω (§3.1)|ω = e^{iπ/4}; also = (1+i)/√2|used by: Def 3.1, 3.3, ωH, ωIₙ|0
+0|1|sdef||Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|in Spec only: ℤ[i] (Thm 5.30)|1
+0|2|sdef|done|Def 3.2  D  ✓|D = {u/2^q : u ∈ ℤ, q ∈ ℕ}|in Spec/Defs.lean|0
+0|3|sdef||Def 3.3  dyadic rings|D[√2], D[i√2], D[i], D[ω]|uses: Def 3.1, 3.2|1
+0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|proof level; residues R/(r)|0
+0|5|step||Prop 3.4  residue rings|ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)|uses: Def 3.1, congruence|1
+0|6|step||Prop 3.5  ℤ[i√2] residues|u†u ≡ 0 or 1; unit residues mod 2i√2|uses: Prop 3.4|1
+0|7|step||Prop 3.6  ℤ[i] residues|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|uses: congruence|0
+0|8|sdef|done|Def 3.7  W[a₁,…,aₙ]  ✓|n-level matrix of type W|in Spec; distinct aᵢ (NOTES.md)|0
+0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2, vectors (Solution)|0
+0|10|sdef||Forms (1),(4),(12)|V = W/p^q with W over a ring R|in Thm 5.10, 5.30, Cor 5.11, 5.31|0
+0|11|sdef||U_n(R), unitary, det|n×n unitary with entries in R|unitary, det: Mathlib|0
+1|0|sdef|c|Gates (§4 text)|−1 ✓, i, ω, P_ζ, Z, S, T, H ✓, X ✓, F|claims: F² = iH, F = SHTSHTSHSω⁻¹|0
+1|1|sdef|c|Gates (§4 text), continued|H⊗H ✓, CH, CX, CCX, CⁿG, ωH|CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X|0
+1|2|sdef|c|Circuit model (§4 text)|circuits; n qubits; clean/dirty ancillas|"composition and tensor product"|0
+1|3|ext|c|[GS13] Giles–Selinger|permutations via two-level X gates|cited only, not proved|0
+1|4|ext|c|[NC §4.5.2] Gray codes|two-level X from controlled X gates|cited only, not proved|0
+1|5|ext|c|[BBC95] Barenco et al.|CⁿX with one dirty ancilla|cited only, not proved|0
+1|6|step|c|Prop 4.1  permutations|over {X,CX,CCX}, ≤ 1 dirty ancilla|uses: [GS13], [NC], [BBC95]|1
+1|7|step|c|Prop 4.2  CW ⇒ CⁿW|one clean ancilla suffices|uses: [BBC95]|0
+1|8|step|c,issue|Cor 4.3  W[a…] from CW|ambient dimension 2^{n+m} implicit|uses: Prop 4.1, 4.2|1
+1|9|step|c|Prop 4.4  generators (2)|over {X,CX,CCX,H⊗H}, ≤ 1 clean|uses: Cor 4.3 + 2 identities|1
+1|10|step|c|Cor 4.5  generators (5)|over {X,CX,CCX,H}|no proof given; uses Prop 4.4|1
+1|11|step|c|Prop 4.6  generators (10)|over {X,CX,CCX,ωH,S}|uses: Cor 4.3 + 2 identities|0
+1|12|step|c|Cor 4.7  generators (13)|over {X,CX,CCX,H,S}|uses: Prop 4.6, ω = SHSHSH|1
+1|13|step|c|Prop 4.8  generators (7)|over {X,CX,CCX,H,CH}|sketch; uses Prop 4.4, Cor 4.3|0
+1|14|step|c,issue|Prop 4.9  generators (9)|over {X,CX,CCX,F}|"(ZXF)² and …" incomplete|0
+2|0|sdef|done|Eq. (2) generators  ✓|(−1)[a], X[a,b], (H⊗H)[a,b,c,d]|in Spec/Defs.lean|0
+2|1|step|done|Lemma 5.1  ✓|n &lt; 4: unit vector → eⱼ|Solution.lean|0
+2|2|step|done|Lemma 5.2  ✓|signs + H⊗H make 4 entries even|Solution.lean|0
+2|3|step|done,issue|Lemma 5.3  ✓|lde₂ &gt; 0 ⇒ lde₂ decreases|proof: q &gt; 1, q ≠ lde (NOTES.md)|1
+2|4|step|done|Lemma 5.4  ✓|unit vector → eⱼ|uses: Lemma 5.1, 5.3|1
+2|5|sthm|done|Theorem 5.5  ✓|G₁⋯G_ℓ V = I, V over D|Challenge + Solution; comparator ✓|1
+2|6|sthm|c|Corollary 5.6|{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)|uses: Thm 5.5, Prop 4.4|1
+2|7|sdef||Eq. (5) generators|(2) plus I_{n/2}⊗H (n even only)|used by: Lemma 5.8, Thm 5.10|0
+2|8|step||Lemma 5.7|√2-exponents of V ≠ 0 agree mod 2|uses: Def 3.8 (p = √2)|0
+2|9|step|issue|Lemma 5.8|q odd: v → (1,1,0,…)/√2|X[0,j]; 2^q = 4^{q′}; uses 5.2, 5.3|1
+2|10|note|issue|Remark after Lemma 5.8|no unit u/√2^q, odd q ≥ 3, n &lt; 4|false unless q is the least exponent|0
+2|11|step|issue|Lemma 5.9|no odd-dim V = W/√2^q with q odd|"V = 1"; U undefined; uses 5.7, 5.8|0
+2|12|sthm||Theorem 5.10|V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)|uses: Thm 5.5, Lemma 5.9|1
+2|13|sthm|c|Corollary 5.11|{X,CX,CCX,H} ⇔ V = W/√2^q|uses: Thm 5.10, Cor 4.5|1
+3|0|sdef||Eq. (7) generators|(−1)[a], X[a,b], H[a,b]|used by: §5.2|0
+3|1|step|issue|Lemma 5.12|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0
+3|2|step|issue|Lemma 5.13|lde_√2 &gt; 0 ⇒ lde decreases|q not tied to lde; uses 5.12, Prop 3.4|1
+3|3|step|omit|Lemma 5.14|unit vector → eⱼ|proof omitted ("as before")|1
+3|4|sthm|omit|Theorem 5.15|G₁⋯G_ℓ V = I, V over D[√2]|proof omitted ("as before")|1
+3|5|sthm|c|Corollary 5.16|{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])|proof omitted; uses 5.15, Prop 4.8|1
+3|6|sdef||Eq. (9) generators|(−1)[a], X[a,b], F[a,b]|used by: §5.3|0
+3|7|step||Lemma 5.17|F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0|uses: Prop 3.4, 3.5|0
+3|8|step|issue|Lemma 5.18|lde_{i√2} &gt; 0 ⇒ lde decreases|"(−2)^q" should be 2^q; q not lde|1
+3|9|step|omit|Lemma 5.19|unit vector → eⱼ|proof omitted|1
+3|10|sthm|omit|Theorem 5.20|G₁⋯G_ℓ V = I, V over D[i√2]|proof omitted|1
+3|11|sthm|c|Corollary 5.21|{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])|uses: Thm 5.20, Prop 4.9|1
+3|12|sthm|c,issue|Corollary 5.22|n ≥ 4: ancilla-free ⇔ det V = 1|"i^m eⱼ"; uses 5.17–5.19, App A.1|1
+4|0|sdef||Eq. (10) generators|i[a], X[a,b], ωH[a,b]|used by: §5.4|0
+4|1|step||Form (11)|V = W/(1+i)^q, W over ℤ[i]|equivalence with W/2^q is shown|0
+4|2|step|issue|Lemma 5.23|ωH i^{m₁}i^{m₂}: ≡ 0 (mod 1+i)|proof says "u₁, u₂ ∈ ℤ"; uses Prop 3.6|0
+4|3|step|issue|Lemma 5.24|lde_{1+i} &gt; 0 ⇒ lde decreases|proof: q &gt; 1, q not tied to lde|1
+4|4|step|omit|Lemma 5.25|unit vector → eⱼ|proof omitted|1
+4|5|sthm|omit|Theorem 5.26|G₁⋯G_ℓ V = I, V over D[i]|proof omitted|1
+4|6|sthm|c|Corollary 5.27|{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])|uses: Thm 5.26, Prop 4.6|1
+4|7|sthm|c|Corollary 5.28|n ≥ 4: ancilla-free ⇔ det V = 1|uses: 5.23–5.25, App A.2|1
+4|8|sdef||Eq. (13) generators|(10) plus ωIₙ|used by: Thm 5.30|0
+4|9|step|omit|Lemma 5.29|exponents of V ≠ 0 agree mod 2|proof: "similar to Lemma 5.7"|0
+4|10|sthm||Theorem 5.30|V = W/√2^q, W over ℤ[i] ⇒ G…V = I|uses: Thm 5.26|1
+4|11|sthm|c|Corollary 5.31|{X,CX,CCX,H,S} ⇔ V = W/√2^q|uses: Thm 5.30, Cor 4.7|1
+5|0|sdef|c|Appendix A gates|XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS|needed for Cor 5.22, 5.28|0
+5|1|step|c|Lemma A.1|two-level X, Z over {…,F}, 1 dirty|uses: [BBC95]|0
+5|2|step|c|Lemma A.2|two-level ZXF, 1 dirty ancilla|uses: (ZXF)² = I|1
+5|3|step|c|Proposition A.3|two-level XZ, no ancilla|uses: Lemma A.1|0
+5|4|step|c|Proposition A.4|two-level FZ and ZF, no ancilla|uses: Lemma A.2, Prop A.3|1
+5|5|step|c|Lemma A.5|two-level X, Z over {…,ωH,S}, 1 dirty|uses: [BBC95]|0
+5|6|step|c|Lemma A.6|two-level S, two dirty ancillas|deps in circuit diagrams|1
+5|7|step|c|Proposition A.7|two-level iX, no ancilla|deps in circuit diagrams|1
+5|8|step|c|Proposition A.8|two-level iZ, no ancilla|uses: Prop A.7|1
+5|9|step|c|Proposition A.9|two-level ωSH, ωHS (n ≠ 2)|n = 2 needs CS added|0
+6|0|sthm|c|Theorem* (§1)|(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)|restates Cor 5.6, 5.16, 5.21, 5.27|0
+6|1|sthm|c|Corollary* (§1)|{…,H} and {…,H,S} ⇔ W/√2^q|restates Cor 5.11, 5.31|0
+6|2|sthm|c,issue|Corollary* (§1), ancilla-free|n ≥ 4: (iii), (iv) ⇔ det V = 1|"can be dropped for n &lt; 4": no proof|0
+6|3|note||Figure 1 lattice|inclusions; "and no further" claims|not proved in the paper|0
+6|4|note|done|§2 Overview: column recursion  ✓|Giles–Selinger column recursion|generic: Solution/Framework.lean|0
+6|5|ext||D[ω] = ℤ[1/√2, i] case|full Clifford+T ([KMM], [GS13])|cited only; out of scope|0
