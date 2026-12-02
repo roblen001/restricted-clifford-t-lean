@@ -16,3 +16,12 @@ theorem thm_5_5 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
     ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
       (∀ G ∈ Gs, G ∈ generatorsDyadicRing n) ∧ Gs.prod * V = 1 := by
   sorry
+
+/- "If V is an n-dimensional unitary matrix with entries in D[√2], then there exist
+    generators G₁, …, G_ℓ from (7) such that G₁ ⋯ G_ℓ V = I."
+-/
+theorem thm_5_15 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) (hD : ∀ i j, V i j ∈ DSqrt2) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsDSqrt2 n) ∧ Gs.prod * V = 1 := by
+  sorry

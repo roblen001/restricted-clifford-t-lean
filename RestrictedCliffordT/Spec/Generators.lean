@@ -18,3 +18,15 @@ noncomputable def generatorsDyadicRing (n : ℕ) : Set (Matrix (Fin n) (Fin n) �
   Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
   -- (H ⊗ H)_[a,b,c,d], all distinct
   Set.range (fun a : Fin 4 ↪ Fin n => multiLevel HH a)
+
+/- "We now use √2-denominator exponents and the relevant generators are
+      { (−1)_[a], X_[a,b], H_[a,b] }        (7)
+    where a and b are distinct elements of [n]."
+-/
+noncomputable def generatorsDSqrt2 (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) :=
+  -- (−1)_[a]
+  Set.range (fun a : Fin 1 ↪ Fin n => multiLevel negOne a) ∪
+  -- X_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
+  -- H_[a,b], a ≠ b -- since sqrt 2 is allowed in Dsqrt two we can now use H gate instead of H ⊗ H
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel H a)
