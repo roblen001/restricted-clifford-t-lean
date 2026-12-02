@@ -44,6 +44,7 @@ What turns into Lean code. Each section repeats its tag on the line under the he
 /- Paper text: "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
 -/
+def D : Set ℂ := { (u : ℂ) / 2 ^ q | (u : ℤ) (q : ℕ) }
 
 /- ## 2. Matrices, identity, product, conjugate transpose  (§3.2 and standard notions)
 
