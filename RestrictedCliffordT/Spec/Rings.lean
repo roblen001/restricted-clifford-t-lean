@@ -6,6 +6,15 @@ import Mathlib
 The rings of §3.1 of the paper, as subsets of ℂ.
 -/
 
+/- "Let
+      …
+      • ℤ[i] = { x₀ + x₁i | x₀, x₁ ∈ ℤ }, and
+      …"
+-/
+def ZI : Set ℂ :=
+  -- all x₀ + x₁i with x₀, x₁ integers viewed in ℂ, where i is Complex.I
+  { (x₀ : ℂ) + x₁ * Complex.I | (x₀ : ℤ) (x₁ : ℤ) }
+
 /- "The ring of dyadic fractions D is defined as
              D = { u / 2^q | u ∈ ℤ, q ∈ ℕ }."
 -/

@@ -43,3 +43,14 @@ theorem thm_5_26 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
     ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
       (∀ G ∈ Gs, G ∈ generatorsDI n) ∧ Gs.prod * V = 1 := by
   sorry
+
+/- "If V = W/√2^q is an n-dimensional unitary matrix such that W is a matrix over ℤ[i],
+    then there exist generators G₁, …, G_ℓ from (13) such that G₁ ⋯ G_ℓ V = I."
+-/
+theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hW : ∃ (q : ℕ) (W : Matrix (Fin n) (Fin n) ℂ),
+      (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsSuperGaussian n) ∧ Gs.prod * V = 1 := by
+  sorry

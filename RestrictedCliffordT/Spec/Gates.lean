@@ -46,3 +46,10 @@ def iGate : Matrix (Fin 1) (Fin 1) ℂ := !![Complex.I] -- the global phase i as
 noncomputable def omegaH : Matrix (Fin 2) (Fin 2) ℂ :=
   -- the global phase ω times H
   omega • H
+
+/- "The relevant generators are now
+      { i_[a], X_[a,b], ωH_[a,b], ωI_n }."
+-/
+noncomputable def omegaI (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
+  -- the global phase ω times the n × n identity matrix
+  omega • (1 : Matrix (Fin n) (Fin n) ℂ)
