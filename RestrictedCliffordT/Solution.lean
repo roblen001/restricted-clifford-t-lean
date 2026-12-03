@@ -3,6 +3,7 @@ import RestrictedCliffordT.Solution.DSqrt2Case
 import RestrictedCliffordT.Solution.DISqrt2Case
 import RestrictedCliffordT.Solution.DICase
 import RestrictedCliffordT.Solution.SuperGaussian
+import RestrictedCliffordT.Solution.SuperIntegral
 
 /-!
 # Solution (machine-checked)
@@ -34,6 +35,39 @@ theorem thm_5_5 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
   exact_synthesis generatorsDyadicRing_genFamily generatorsDyadicRing_column n V hV hD
 
 #print axioms thm_5_5
+
+/-! ## Theorem 5.10 -/
+
+open Sol in
+/-- Theorem 5.10 (p. 12). -/
+theorem thm_5_10 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hW : ∃ (q : ℕ) (W : Matrix (Fin n) (Fin n) ℂ),
+      (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsSuperIntegral n) ∧ Gs.prod * V = 1 := by
+  obtain ⟨q, W, hWZ, hVW⟩ := hW
+  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' q
+  · -- "If q is even, the result follows from Theorem 5.5."
+    obtain ⟨Gs, hGs, hprod⟩ := thm_5_5 n V hV (superIntegral_even hWZ hVW)
+    exact ⟨Gs, fun G hG => dyadic_sub_superIntegral (hGs G hG), hprod⟩
+  · -- "If q is odd, then by Lemma 5.9 n must be even, and so (I_{n/2} ⊗ H)V is a matrix with
+    -- entries in D. Hence the result follows by applying Theorem 5.5 to (I_{n/2} ⊗ H)V."
+    obtain ⟨m, rfl⟩ : ∃ m, n = m * 2 := by
+      rcases Nat.even_or_odd n with ⟨m, hm⟩ | hn
+      · exact ⟨m, by omega⟩
+      · exact (lemma_5_9 hn V hV ⟨k, rfl⟩ W hWZ hVW).elim
+    obtain ⟨Gs, hGs, hprod⟩ := thm_5_5 (m * 2) (IHalfH m * V)
+      (Submonoid.mul_mem _ (IHalfH_unitary m) hV) (superIntegral_odd hWZ hVW)
+    refine ⟨Gs ++ [IHalfH m], ?_, ?_⟩
+    · intro G hG
+      rcases List.mem_append.1 hG with h | h
+      · exact dyadic_sub_superIntegral (hGs G h)
+      · rw [List.mem_singleton.1 h]
+        exact IHalfH_mem m
+    · rw [List.prod_append, List.prod_singleton, mul_assoc, hprod]
+
+#print axioms thm_5_10
 
 /-! ## Theorem 5.15 -/
 

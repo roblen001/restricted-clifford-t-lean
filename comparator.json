@@ -1,6 +1,6 @@
 {
   "challenge_module": "RestrictedCliffordT.Spec.Challenge",
   "solution_module": "RestrictedCliffordT.Solution",
-  "theorem_names": ["thm_5_5", "thm_5_15", "thm_5_20", "thm_5_26", "thm_5_30"],
+  "theorem_names": ["thm_5_5", "thm_5_10", "thm_5_15", "thm_5_20", "thm_5_26", "thm_5_30"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -9,7 +9,7 @@
 0|7|step|done|Prop 3.6  ℤ[i] residues  ✓|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|both items, as stated|0
 0|8|sdef|done|Def 3.7  W[a₁,…,aₙ]  ✓|n-level matrix of type W|in Spec; distinct aᵢ (NOTES.md)|0
 0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2, √2, i√2, 1+i (vectors); √2 over ℤ[i]|0
-0|10|sdef|part|Forms (1),(4),(12)|V = W/p^q with W over a ring R|(12) in Spec (Thm 5.30)|0
+0|10|sdef|part|Forms (1),(4),(12)|V = W/p^q with W over a ring R|(4), (12) in Spec (Thms 5.10, 5.30)|0
 0|11|sdef||U_n(R), unitary, det|n×n unitary with entries in R|unitary, det: Mathlib|0
 1|0|sdef|c|Gates (§4 text)|−1 ✓, i ✓, ω ✓, P_ζ, Z, S, T, H ✓, X ✓, F ✓|claims: F² = iH ✓, F = SHTSHTSHSω⁻¹|0
 1|1|sdef|c|Gates (§4 text), continued|H⊗H ✓, CH, CX, CCX, CⁿG, ωH ✓|CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X|0
@@ -33,12 +33,12 @@
 2|4|step|done|Lemma 5.4  ✓|unit vector → eⱼ|uses: Lemma 5.1, 5.3|1
 2|5|sthm|done|Theorem 5.5  ✓|G₁⋯G_ℓ V = I, V over D|Challenge + Solution; comparator ✓|1
 2|6|sthm|c|Corollary 5.6|{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)|uses: Thm 5.5, Prop 4.4|1
-2|7|sdef||Eq. (5) generators|(2) plus I_{n/2}⊗H (n even only)|used by: Lemma 5.8, Thm 5.10|0
-2|8|step||Lemma 5.7|√2-exponents of V ≠ 0 agree mod 2|uses: Def 3.8 (p = √2)|0
-2|9|step|issue|Lemma 5.8|q odd: v → (1,1,0,…)/√2|X[0,j]; 2^q = 4^{q′}; uses 5.2, 5.3|1
+2|7|sdef|done|Eq. (5) generators  ✓|(2) plus I_{n/2}⊗H (n even only)|in Spec/Generators.lean|0
+2|8|step|done,issue|Lemma 5.7  ✓|√2-exponents of V ≠ 0 agree mod 2|"√2 ∉ ℤ" not enough; needs √2 irrational|0
+2|9|step|done,issue|Lemma 5.8  ✓|q odd: v → (1,1,0,…)/√2|X[0,j], X[a,a]; 2^q ≠ 4^{q′}|1
 2|10|note|issue|Remark after Lemma 5.8|no unit u/√2^q, odd q ≥ 3, n &lt; 4|false unless q is the least exponent|0
-2|11|step|issue|Lemma 5.9|no odd-dim V = W/√2^q with q odd|"V = 1"; U undefined; uses 5.7, 5.8|0
-2|12|sthm||Theorem 5.10|V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)|uses: Thm 5.5, Lemma 5.9|1
+2|11|step|done,issue|Lemma 5.9  ✓|no odd-dim V = W/√2^q with q odd|unit-condition gap, filled with Lemma 5.4|0
+2|12|sthm|done|Theorem 5.10  ✓|V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)|uses: Thm 5.5, Lemma 5.9|1
 2|13|sthm|c|Corollary 5.11|{X,CX,CCX,H} ⇔ V = W/√2^q|uses: Thm 5.10, Cor 4.5|1
 3|0|sdef|done|Eq. (7) generators  ✓|(−1)[a], X[a,b], H[a,b]|in Spec/Generators.lean|0
 3|1|step|done,issue|Lemma 5.12  ✓|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0
