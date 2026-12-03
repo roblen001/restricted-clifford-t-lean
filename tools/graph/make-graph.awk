@@ -27,15 +27,20 @@ BEGIN {
   leg(738,  ly, "step", "Proof step: checked by Lean only")
   leg(1038, ly, "ext",  "Cited result, not proved in the paper")
   leg(1378, ly, "note", "Claim / remark (not a numbered result)")
-  printf "<rect x=\"18\" y=\"%d\" width=\"30\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1f9d55\" stroke-width=\"3\"/><text x=\"56\" y=\"%d\" font-size=\"12\" fill=\"#333\">Green border, ✓ = done in Phase 1 (Theorem 5.5)</text>\n", ly+30, ly+43
-  printf "<rect x=\"398\" y=\"%d\" width=\"8\" height=\"16\" fill=\"#ee8a2a\"/><text x=\"414\" y=\"%d\" font-size=\"12\" fill=\"#333\">Orange stripe = circuit level (needs a Lean model of circuits)</text>\n", ly+30, ly+43
-  printf "<text x=\"818\" y=\"%d\" font-size=\"12\" fill=\"#a4262c\">⚠ = suspected paper issue (verified against the LaTeX; for you to confirm)</text>\n", ly+43
-  printf "<text x=\"1378\" y=\"%d\" font-size=\"12\" fill=\"#333\" font-style=\"italic\">italic last line = proof omitted or only sketched in the paper</text>\n", ly+43
+  printf "<rect x=\"18\" y=\"%d\" width=\"30\" height=\"16\" rx=\"3\" fill=\"#c9f0d4\" stroke=\"#1a7f37\" stroke-width=\"3\"/><text x=\"56\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#1a7f37\">Green box + DONE = proved in Lean</text>\n", ly+30, ly+43
+  printf "<rect x=\"250\" y=\"%d\" width=\"30\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1a7f37\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/><text x=\"288\" y=\"%d\" font-size=\"12\" fill=\"#1a7f37\">dashed green + PARTLY = partly done</text>\n", ly+30, ly+43
+  printf "<rect x=\"518\" y=\"%d\" width=\"8\" height=\"16\" fill=\"#ee8a2a\"/><text x=\"534\" y=\"%d\" font-size=\"12\" fill=\"#333\">Orange stripe = circuit level (needs a Lean model of circuits)</text>\n", ly+30, ly+43
+  printf "<text x=\"938\" y=\"%d\" font-size=\"12\" fill=\"#a4262c\">⚠ = suspected paper issue (verified against the LaTeX; for you to confirm)</text>\n", ly+43
+  printf "<text x=\"1498\" y=\"%d\" font-size=\"12\" fill=\"#333\" font-style=\"italic\">italic last line = proof omitted or only sketched in the paper</text>\n", ly+43
   for (l = 0; l < 7; l++) {
     lx = X0 + l * LP
     printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"8\" fill=\"#fafbfc\" stroke=\"#e1e4e8\"/>\n", lx - 6, Y0 - 44, NW + 12, CH - Y0 - 20
     printf "<text x=\"%d\" y=\"%d\" font-size=\"14\" font-weight=\"700\" fill=\"#1f2328\">%s</text>\n", lx + 2, Y0 - 18, lane[l]
   }
+}
+function badge(x, y, w, bg, fg, label) {
+  printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"16\" rx=\"8\" fill=\"%s\" stroke=\"#1a7f37\" stroke-width=\"1.5\"/>", x, y, w, bg
+  printf "<text x=\"%d\" y=\"%d\" font-size=\"10\" font-weight=\"700\" fill=\"%s\" text-anchor=\"middle\">%s</text>\n", x + w/2, y + 12, fg, label
 }
 function leg(x, y, r, label) {
   printf "<rect x=\"%d\" y=\"%d\" width=\"30\" height=\"16\" rx=\"3\" fill=\"%s\" stroke=\"%s\" stroke-width=\"1.5\"%s/>", x, y, fill[r], stroke[r], (r == "ext" || r == "note") ? " stroke-dasharray=\"4 3\"" : ""
@@ -52,13 +57,16 @@ function leg(x, y, r, label) {
   part = index(flags, ",part,") > 0
   sw = (role == "sthm") ? 2 : 1.3
   sc = stroke[role]
-  if (done) { sc = "#1f9d55"; sw = 3 }
-  if (part) { sc = "#1f9d55"; sw = 2 }
+  fc = fill[role]
   dash = (role == "ext" || role == "note") ? " stroke-dasharray=\"5 3\"" : ""
+  if (done) { sc = "#1a7f37"; sw = 3.5; fc = "#c9f0d4"; dash = "" }
+  if (part) { sc = "#1a7f37"; sw = 2.5; dash = " stroke-dasharray=\"6 3\"" }
   if (arrow == 1) {
     printf "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#555\" stroke-width=\"1.4\" marker-end=\"url(#arr)\"/>\n", x + NW/2, y - PITCH + NH, x + NW/2, y - 1
   }
-  printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"6\" fill=\"%s\" stroke=\"%s\" stroke-width=\"%s\"%s/>\n", x, y, NW, NH, fill[role], sc, sw, dash
+  printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"6\" fill=\"%s\" stroke=\"%s\" stroke-width=\"%s\"%s/>\n", x, y, NW, NH, fc, sc, sw, dash
+  if (done) badge(x + NW - 50, y + 5, 45, "#1a7f37", "#ffffff", "DONE")
+  if (part) badge(x + NW - 56, y + 5, 51, "#ffffff", "#1a7f37", "PARTLY")
   tx = x + 9
   if (circ) { printf "<rect x=\"%d\" y=\"%d\" width=\"6\" height=\"%d\" rx=\"2\" fill=\"#ee8a2a\"/>\n", x + 1, y + 1, NH - 2; tx = x + 13 }
   printf "<text x=\"%d\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2328\">%s</text>\n", tx, y + 17, title
