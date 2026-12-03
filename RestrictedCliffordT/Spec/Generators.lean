@@ -31,6 +31,18 @@ noncomputable def generatorsDSqrt2 (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) 
   -- H_[a,b], a ≠ b -- since sqrt 2 is allowed in Dsqrt two we can now use H gate instead of H ⊗ H
   Set.range (fun a : Fin 2 ↪ Fin n => multiLevel H a)
 
+/- "We now use i√2-denominator exponents and the relevant generators are
+      { (−1)_[a], X_[a,b], F_[a,b] }        (9)
+    where a and b are distinct elements of [n]."
+-/
+noncomputable def generatorsDISqrt2 (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℂ) :=
+  -- (−1)_[a]
+  Set.range (fun a : Fin 1 ↪ Fin n => multiLevel negOne a) ∪
+  -- X_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel X a) ∪
+  -- F_[a,b], a ≠ b
+  Set.range (fun a : Fin 2 ↪ Fin n => multiLevel F a)
+
 /- "The relevant set of generators is
       { i_[a], X_[a,b], ωH_[a,b] }        (10)
     where a and b are distinct elements of [n]."

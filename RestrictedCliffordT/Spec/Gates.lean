@@ -21,6 +21,13 @@ noncomputable def H : Matrix (Fin 2) (Fin 2) ℂ :=
   (1 / (Real.sqrt 2 : ℂ)) • !![1, 1; 1, -1]
 def X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
 
+/- "The last single-qubit gate we will use is the F gate defined below.
+      F = (1/2) [ 1 + i√2  1 ;  1  −1 + i√2 ]."
+-/
+noncomputable def F : Matrix (Fin 2) (Fin 2) ℂ :=
+  -- the scalar 1/2 times [1 + i√2, 1; 1, −1 + i√2], with i = Complex.I
+  (1 / 2 : ℂ) • !![1 + Complex.I * (Real.sqrt 2 : ℂ), 1; 1, -1 + Complex.I * (Real.sqrt 2 : ℂ)]
+
 open scoped Kronecker
 
 /- "We will also make use of the two-qubit H ⊗ H gate" -/

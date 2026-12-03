@@ -22,6 +22,14 @@ def DSqrt2 : Set ℂ :=
   -- all x₀ + x₁√2 with x₀ ∈ D and x₁ ∈ D; √2 is Real.sqrt 2 (the positive root) viewed in ℂ
   { x₀ + x₁ * (Real.sqrt 2 : ℂ) | (x₀ ∈ D) (x₁ ∈ D) }
 
+/- "…
+      • D[i√2] = { x₀ + x₁i√2 | x₀, x₁ ∈ D },
+      …"
+-/
+def DISqrt2 : Set ℂ :=
+  -- all x₀ + x₁·i√2 with x₀ ∈ D and x₁ ∈ D; i is Complex.I, √2 is Real.sqrt 2 viewed in ℂ
+  { x₀ + x₁ * (Complex.I * (Real.sqrt 2 : ℂ)) | (x₀ ∈ D) (x₁ ∈ D) }
+
 /- "We define ω as ω = e^{iπ/4} = (1+i)/√2. Note that i is a 4-th root of unity and that
     ω is an 8-th root of unity."
 -/

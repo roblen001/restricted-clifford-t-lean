@@ -26,6 +26,15 @@ theorem thm_5_15 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
       (∀ G ∈ Gs, G ∈ generatorsDSqrt2 n) ∧ Gs.prod * V = 1 := by
   sorry
 
+/- "If V is an n-dimensional unitary matrix with entries in D[i√2], then there exist
+    generators G₁, …, G_ℓ from (9) such that G₁ ⋯ G_ℓ V = I."
+-/
+theorem thm_5_20 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ) (hD : ∀ i j, V i j ∈ DISqrt2) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsDISqrt2 n) ∧ Gs.prod * V = 1 := by
+  sorry
+
 /- "If V is an n-dimensional unitary matrix with entries in D[i], then there exist
     generators G₁, …, G_ℓ from (10) such that G₁ ⋯ G_ℓ V = I."
 -/
