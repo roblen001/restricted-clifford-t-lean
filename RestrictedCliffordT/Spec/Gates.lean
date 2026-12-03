@@ -53,3 +53,13 @@ noncomputable def omegaH : Matrix (Fin 2) (Fin 2) ℂ :=
 noncomputable def omegaI (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
   -- the global phase ω times the n × n identity matrix
   omega • (1 : Matrix (Fin n) (Fin n) ℂ)
+
+/- "We extend the set of generators from (2) with a matrix of the form I ⊗ H. …
+    I_{n/2} ⊗ H is only well-defined when n is even."
+-/
+noncomputable def IHalfH (m : ℕ) : Matrix (Fin (m * 2)) (Fin (m * 2)) ℂ :=
+  -- I_m ⊗ H, of size m·2 = n; relabels the indices from Fin m × Fin 2 to Fin (m * 2),
+  -- (a, b) ↦ 2a + b, so it is block-diagonal with m copies of H.
+  -- finProdFinEquiv is a relabelling that changes the names of the indices,
+  -- e.g. (0, 0) ↦ 0, (0, 1) ↦ 1, (1, 0) ↦ 2, (1, 1) ↦ 3.
+  Matrix.reindex finProdFinEquiv finProdFinEquiv ((1 : Matrix (Fin m) (Fin m) ℂ) ⊗ₖ H)

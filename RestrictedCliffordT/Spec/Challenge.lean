@@ -17,6 +17,17 @@ theorem thm_5_5 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
       (∀ G ∈ Gs, G ∈ generatorsDyadicRing n) ∧ Gs.prod * V = 1 := by
   sorry
 
+/- "If V = W/√2^q is an n-dimensional unitary matrix such that W is an integer matrix,
+    then there exist generators G₁, …, G_ℓ from (5) such that G₁ ⋯ G_ℓ V = I."
+-/
+theorem thm_5_10 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hW : ∃ (q : ℕ) (W : Matrix (Fin n) (Fin n) ℂ),
+      (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsSuperIntegral n) ∧ Gs.prod * V = 1 := by
+  sorry
+
 /- "If V is an n-dimensional unitary matrix with entries in D[√2], then there exist
     generators G₁, …, G_ℓ from (7) such that G₁ ⋯ G_ℓ V = I."
 -/

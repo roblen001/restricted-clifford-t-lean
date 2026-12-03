@@ -6,6 +6,11 @@ import Mathlib
 The rings of §3.1 of the paper, as subsets of ℂ.
 -/
 
+/- "We use ℤ to denote the ring of integers" -/
+def Zint : Set ℂ :=
+  -- the integers, viewed in ℂ
+  Set.range (fun x : ℤ => (x : ℂ))
+
 /- "Let
       …
       • ℤ[i] = { x₀ + x₁i | x₀, x₁ ∈ ℤ }, and
