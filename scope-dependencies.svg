@@ -33,8 +33,8 @@
 <line x1="149" y1="272" x2="149" y2="283" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="18" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="301" font-size="12" font-weight="700" fill="#1f2328">Def 3.1  integer rings</text>
-<text x="27" y="317" font-size="10.5" fill="#24292f">ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ</text>
-<text x="27" y="333" font-size="10" fill="#57606a">done: ℤ[√2], ℤ[i√2], ℤ[i] (proof level)</text>
+<text x="27" y="317" font-size="10.5" fill="#24292f">ℤ[√2], ℤ[i√2], ℤ[i] ✓, ℤ[ω] ⊆ ℂ</text>
+<text x="27" y="333" font-size="10" fill="#57606a">ℤ[i] in Spec/Rings.lean; ℤ[√2], ℤ[i√2] proof level</text>
 <rect x="18" y="354" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
 <text x="27" y="371" font-size="12" font-weight="700" fill="#1f2328">Def 3.2  D  ✓</text>
 <text x="27" y="387" font-size="10.5" fill="#24292f">D = {u/2^q : u ∈ ℤ, q ∈ ℕ}</text>
@@ -69,11 +69,11 @@
 <rect x="18" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="861" font-size="12" font-weight="700" fill="#1f2328">Def 3.8  lde_p</text>
 <text x="27" y="877" font-size="10.5" fill="#24292f">least p-denominator exponent</text>
-<text x="27" y="893" font-size="10" fill="#57606a">done: p = 2, √2, i√2, 1+i (vectors)</text>
-<rect x="18" y="914" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<text x="27" y="893" font-size="10" fill="#57606a">done: p = 2, √2, i√2, 1+i (vectors); √2 over ℤ[i]</text>
+<rect x="18" y="914" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="931" font-size="12" font-weight="700" fill="#1f2328">Forms (1),(4),(12)</text>
 <text x="27" y="947" font-size="10.5" fill="#24292f">V = W/p^q with W over a ring R</text>
-<text x="27" y="963" font-size="10" fill="#57606a">in Thm 5.10, 5.30, Cor 5.11, 5.31</text>
+<text x="27" y="963" font-size="10" fill="#57606a">(12) in Spec (Thm 5.30)</text>
 <rect x="18" y="984" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
 <text x="27" y="1001" font-size="12" font-weight="700" fill="#1f2328">U_n(R), unitary, det</text>
 <text x="27" y="1017" font-size="10.5" fill="#24292f">n×n unitary with entries in R</text>
@@ -326,19 +326,19 @@
 <text x="1151" y="721" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.28</text>
 <text x="1151" y="737" font-size="10.5" fill="#24292f">n ≥ 4: ancilla-free ⇔ det V = 1</text>
 <text x="1151" y="753" font-size="10" fill="#57606a">uses: 5.23–5.25, App A.2</text>
-<rect x="1138" y="774" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
-<text x="1147" y="791" font-size="12" font-weight="700" fill="#1f2328">Eq. (13) generators</text>
+<rect x="1138" y="774" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
+<text x="1147" y="791" font-size="12" font-weight="700" fill="#1f2328">Eq. (13) generators  ✓</text>
 <text x="1147" y="807" font-size="10.5" fill="#24292f">(10) plus ωIₙ</text>
-<text x="1147" y="823" font-size="10" fill="#57606a">used by: Thm 5.30</text>
-<rect x="1138" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
-<text x="1147" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.29</text>
+<text x="1147" y="823" font-size="10" fill="#57606a">in Spec/Generators.lean</text>
+<rect x="1138" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="1147" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.29  ✓</text>
 <text x="1147" y="877" font-size="10.5" fill="#24292f">exponents of V ≠ 0 agree mod 2</text>
-<text x="1147" y="893" font-size="10" fill="#57606a" font-style="italic">proof: "similar to Lemma 5.7"</text>
+<text x="1147" y="893" font-size="10" fill="#a4262c" font-style="italic">⚠ proof omitted; needs √2 irrational</text>
 <line x1="1269" y1="902" x2="1269" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="1138" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
-<text x="1147" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.30</text>
+<rect x="1138" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#1f9d55" stroke-width="3"/>
+<text x="1147" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.30  ✓</text>
 <text x="1147" y="947" font-size="10.5" fill="#24292f">V = W/√2^q, W over ℤ[i] ⇒ G…V = I</text>
-<text x="1147" y="963" font-size="10" fill="#57606a">uses: Thm 5.26</text>
+<text x="1147" y="963" font-size="10" fill="#57606a">uses: Thm 5.26 (ωIₙ if q odd)</text>
 <line x1="1269" y1="972" x2="1269" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="1138" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
 <rect x="1139" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>

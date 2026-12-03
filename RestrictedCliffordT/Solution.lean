@@ -2,6 +2,7 @@ import RestrictedCliffordT.Solution.DyadicCase
 import RestrictedCliffordT.Solution.DSqrt2Case
 import RestrictedCliffordT.Solution.DISqrt2Case
 import RestrictedCliffordT.Solution.DICase
+import RestrictedCliffordT.Solution.SuperGaussian
 
 /-!
 # Solution (machine-checked)
@@ -75,3 +76,32 @@ theorem thm_5_26 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
   exact_synthesis generatorsDI_genFamily generatorsDI_column n V hV hD
 
 #print axioms thm_5_26
+
+/-! ## Theorem 5.30 -/
+
+open Sol in
+/-- Theorem 5.30 (p. 16). -/
+theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
+    (hV : V ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hW : ∃ (q : ℕ) (W : Matrix (Fin n) (Fin n) ℂ),
+      (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) :
+    ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
+      (∀ G ∈ Gs, G ∈ generatorsSuperGaussian n) ∧ Gs.prod * V = 1 := by
+  obtain ⟨q, W, hWZ, hVW⟩ := hW
+  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' q
+  · -- "If q is even, the result follows from Theorem 5.26."
+    obtain ⟨Gs, hGs, hprod⟩ := thm_5_26 n V hV (superGaussian_even hWZ hVW)
+    exact ⟨Gs, fun G hG => generatorsDI_sub_superGaussian (hGs G hG), hprod⟩
+  · -- "If q is odd, then (ωI_n)V is a matrix with entries in D[i]. Hence the result follows
+    -- by applying Theorem 5.26 to (ωI_n)V."
+    obtain ⟨Gs, hGs, hprod⟩ := thm_5_26 n (omegaI n * V)
+      (Submonoid.mul_mem _ (omegaI_unitary n) hV) (superGaussian_odd hWZ hVW)
+    refine ⟨Gs ++ [omegaI n], ?_, ?_⟩
+    · intro G hG
+      rcases List.mem_append.1 hG with h | h
+      · exact generatorsDI_sub_superGaussian (hGs G h)
+      · rw [List.mem_singleton.1 h]
+        exact omegaI_mem_superGaussian n
+    · rw [List.prod_append, List.prod_singleton, mul_assoc, hprod]
+
+#print axioms thm_5_30

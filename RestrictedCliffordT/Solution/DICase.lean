@@ -100,10 +100,7 @@ lemma generatorsDI_genFamily : GenFamily DIring generatorsDI :=
     (levelSet_genFamily X_unitary (MatIn_DI_of_MatD X_D))).union
     (levelSet_genFamily omegaH_unitary omegaH_DI)
 
-/-! ## ℤ[i] and congruences (Def 3.1, §3.1) -/
-
-/-- Def 3.1 (p. 4), third item: ℤ[i] = {x₀ + x₁i | x₀, x₁ ∈ ℤ}, as a subset of ℂ. -/
-def ZI : Set ℂ := { (x₀ : ℂ) + x₁ * 𝐢 | (x₀ : ℤ) (x₁ : ℤ) }
+/-! ## ℤ[i] and congruences (§3.1); ℤ[i] is the Spec definition `ZI` (Def 3.1) -/
 
 /-- §3.1 (p. 4): s ≡ s′ (mod r) in ℤ[i] if s − s′ belongs to the ideal (r), i.e.
 s − s′ = r t for some t ∈ ℤ[i]. -/

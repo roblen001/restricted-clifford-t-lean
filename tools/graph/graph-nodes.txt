@@ -1,6 +1,6 @@
 #lane|row|role|flags|title|line2|line3|arrow
 0|0|sdef|done|ω (§3.1)  ✓|ω = e^{iπ/4}; also = (1+i)/√2|in Spec/Rings.lean; (1+i)/√2 proved|0
-0|1|sdef|part|Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|done: ℤ[√2], ℤ[i√2], ℤ[i] (proof level)|1
+0|1|sdef|part|Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i] ✓, ℤ[ω] ⊆ ℂ|ℤ[i] in Spec/Rings.lean; ℤ[√2], ℤ[i√2] proof level|1
 0|2|sdef|done|Def 3.2  D  ✓|D = {u/2^q : u ∈ ℤ, q ∈ ℕ}|in Spec/Defs.lean|0
 0|3|sdef|part|Def 3.3  dyadic rings|D[√2] ✓, D[i√2] ✓, D[i] ✓, D[ω]|D[√2], D[i√2], D[i] in Spec/Rings.lean|1
 0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|proof level; residues R/(r)|0
@@ -8,8 +8,8 @@
 0|6|step|done|Prop 3.5  ℤ[i√2] residues  ✓|u†u ≡ 0 or 1; unit residues mod 2i√2|all three items, as stated|1
 0|7|step|done|Prop 3.6  ℤ[i] residues  ✓|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|both items, as stated|0
 0|8|sdef|done|Def 3.7  W[a₁,…,aₙ]  ✓|n-level matrix of type W|in Spec; distinct aᵢ (NOTES.md)|0
-0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2, √2, i√2, 1+i (vectors)|0
-0|10|sdef||Forms (1),(4),(12)|V = W/p^q with W over a ring R|in Thm 5.10, 5.30, Cor 5.11, 5.31|0
+0|9|step|part|Def 3.8  lde_p|least p-denominator exponent|done: p = 2, √2, i√2, 1+i (vectors); √2 over ℤ[i]|0
+0|10|sdef|part|Forms (1),(4),(12)|V = W/p^q with W over a ring R|(12) in Spec (Thm 5.30)|0
 0|11|sdef||U_n(R), unitary, det|n×n unitary with entries in R|unitary, det: Mathlib|0
 1|0|sdef|c|Gates (§4 text)|−1 ✓, i ✓, ω ✓, P_ζ, Z, S, T, H ✓, X ✓, F ✓|claims: F² = iH ✓, F = SHTSHTSHSω⁻¹|0
 1|1|sdef|c|Gates (§4 text), continued|H⊗H ✓, CH, CX, CCX, CⁿG, ωH ✓|CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X|0
@@ -61,9 +61,9 @@
 4|5|sthm|done,omit|Theorem 5.26  ✓|G₁⋯G_ℓ V = I, V over D[i]|proof omitted; column recursion|1
 4|6|sthm|c|Corollary 5.27|{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])|uses: Thm 5.26, Prop 4.6|1
 4|7|sthm|c|Corollary 5.28|n ≥ 4: ancilla-free ⇔ det V = 1|uses: 5.23–5.25, App A.2|1
-4|8|sdef||Eq. (13) generators|(10) plus ωIₙ|used by: Thm 5.30|0
-4|9|step|omit|Lemma 5.29|exponents of V ≠ 0 agree mod 2|proof: "similar to Lemma 5.7"|0
-4|10|sthm||Theorem 5.30|V = W/√2^q, W over ℤ[i] ⇒ G…V = I|uses: Thm 5.26|1
+4|8|sdef|done|Eq. (13) generators  ✓|(10) plus ωIₙ|in Spec/Generators.lean|0
+4|9|step|done,omit,issue|Lemma 5.29  ✓|exponents of V ≠ 0 agree mod 2|proof omitted; needs √2 irrational|0
+4|10|sthm|done|Theorem 5.30  ✓|V = W/√2^q, W over ℤ[i] ⇒ G…V = I|uses: Thm 5.26 (ωIₙ if q odd)|1
 4|11|sthm|c|Corollary 5.31|{X,CX,CCX,H,S} ⇔ V = W/√2^q|uses: Thm 5.30, Cor 4.7|1
 5|0|sdef|c|Appendix A gates|XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS|needed for Cor 5.22, 5.28|0
 5|1|step|c|Lemma A.1|two-level X, Z over {…,F}, 1 dirty|uses: [BBC95]|0
