@@ -34,7 +34,7 @@
 <rect x="18" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="301" font-size="12" font-weight="700" fill="#1f2328">Def 3.1  integer rings</text>
 <text x="27" y="317" font-size="10.5" fill="#24292f">ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ</text>
-<text x="27" y="333" font-size="10" fill="#57606a">done: ℤ[√2], ℤ[i] (proof level)</text>
+<text x="27" y="333" font-size="10" fill="#57606a">done: ℤ[√2], ℤ[i√2], ℤ[i] (proof level)</text>
 <rect x="18" y="354" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
 <text x="27" y="371" font-size="12" font-weight="700" fill="#1f2328">Def 3.2  D  ✓</text>
 <text x="27" y="387" font-size="10.5" fill="#24292f">D = {u/2^q : u ∈ ℤ, q ∈ ℕ}</text>
@@ -42,8 +42,8 @@
 <line x1="149" y1="412" x2="149" y2="423" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="18" y="424" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="441" font-size="12" font-weight="700" fill="#1f2328">Def 3.3  dyadic rings</text>
-<text x="27" y="457" font-size="10.5" fill="#24292f">D[√2] ✓, D[i√2], D[i] ✓, D[ω]</text>
-<text x="27" y="473" font-size="10" fill="#57606a">D[√2], D[i] in Spec/Rings.lean</text>
+<text x="27" y="457" font-size="10.5" fill="#24292f">D[√2] ✓, D[i√2] ✓, D[i] ✓, D[ω]</text>
+<text x="27" y="473" font-size="10" fill="#57606a">D[√2], D[i√2], D[i] in Spec/Rings.lean</text>
 <rect x="18" y="494" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
 <text x="27" y="511" font-size="12" font-weight="700" fill="#1f2328">Congruence mod r (§3.1 text)</text>
 <text x="27" y="527" font-size="10.5" fill="#24292f">s ≡ s′ (mod r) iff s − s′ ∈ (r)</text>
@@ -52,12 +52,12 @@
 <rect x="18" y="564" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="581" font-size="12" font-weight="700" fill="#1f2328">Prop 3.4  residue rings</text>
 <text x="27" y="597" font-size="10.5" fill="#24292f">ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)</text>
-<text x="27" y="613" font-size="10" fill="#57606a">done: ℤ[√2]/(2) (as a criterion)</text>
+<text x="27" y="613" font-size="10" fill="#57606a">done: ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2) (as criteria)</text>
 <line x1="149" y1="622" x2="149" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="18" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
-<text x="27" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 3.5  ℤ[i√2] residues</text>
+<rect x="18" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="27" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 3.5  ℤ[i√2] residues  ✓</text>
 <text x="27" y="667" font-size="10.5" fill="#24292f">u†u ≡ 0 or 1; unit residues mod 2i√2</text>
-<text x="27" y="683" font-size="10" fill="#57606a">uses: Prop 3.4</text>
+<text x="27" y="683" font-size="10" fill="#57606a">all three items, as stated</text>
 <rect x="18" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
 <text x="27" y="721" font-size="12" font-weight="700" fill="#1f2328">Prop 3.6  ℤ[i] residues  ✓</text>
 <text x="27" y="737" font-size="10.5" fill="#24292f">u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)</text>
@@ -69,7 +69,7 @@
 <rect x="18" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="2"/>
 <text x="27" y="861" font-size="12" font-weight="700" fill="#1f2328">Def 3.8  lde_p</text>
 <text x="27" y="877" font-size="10.5" fill="#24292f">least p-denominator exponent</text>
-<text x="27" y="893" font-size="10" fill="#57606a">done: p = 2, √2, 1+i (vectors)</text>
+<text x="27" y="893" font-size="10" fill="#57606a">done: p = 2, √2, i√2, 1+i (vectors)</text>
 <rect x="18" y="914" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
 <text x="27" y="931" font-size="12" font-weight="700" fill="#1f2328">Forms (1),(4),(12)</text>
 <text x="27" y="947" font-size="10.5" fill="#24292f">V = W/p^q with W over a ring R</text>
@@ -81,8 +81,8 @@
 <rect x="298" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
 <rect x="299" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
 <text x="311" y="231" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text)</text>
-<text x="311" y="247" font-size="10.5" fill="#24292f">−1 ✓, i ✓, ω ✓, P_ζ, Z, S, T, H ✓, X ✓, F</text>
-<text x="311" y="263" font-size="10" fill="#57606a">claims: F² = iH, F = SHTSHTSHSω⁻¹</text>
+<text x="311" y="247" font-size="10.5" fill="#24292f">−1 ✓, i ✓, ω ✓, P_ζ, Z, S, T, H ✓, X ✓, F ✓</text>
+<text x="311" y="263" font-size="10" fill="#57606a">claims: F² = iH ✓, F = SHTSHTSHSω⁻¹</text>
 <rect x="298" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
 <rect x="299" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
 <text x="311" y="301" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text), continued</text>
@@ -252,29 +252,29 @@
 <text x="871" y="581" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.16</text>
 <text x="871" y="597" font-size="10.5" fill="#24292f">{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])</text>
 <text x="871" y="613" font-size="10" fill="#57606a">proof omitted; uses 5.15, Prop 4.8</text>
-<rect x="858" y="634" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
-<text x="867" y="651" font-size="12" font-weight="700" fill="#1f2328">Eq. (9) generators</text>
+<rect x="858" y="634" width="262" height="58" rx="6" fill="#e3edff" stroke="#1f9d55" stroke-width="3"/>
+<text x="867" y="651" font-size="12" font-weight="700" fill="#1f2328">Eq. (9) generators  ✓</text>
 <text x="867" y="667" font-size="10.5" fill="#24292f">(−1)[a], X[a,b], F[a,b]</text>
-<text x="867" y="683" font-size="10" fill="#57606a">used by: §5.3</text>
-<rect x="858" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
-<text x="867" y="721" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.17</text>
+<text x="867" y="683" font-size="10" fill="#57606a">in Spec/Generators.lean</text>
+<rect x="858" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="867" y="721" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.17  ✓</text>
 <text x="867" y="737" font-size="10.5" fill="#24292f">F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0</text>
-<text x="867" y="753" font-size="10" fill="#57606a">uses: Prop 3.4, 3.5</text>
+<text x="867" y="753" font-size="10" fill="#57606a">uses: Prop 3.4, 3.5; F² = iH</text>
 <line x1="989" y1="762" x2="989" y2="773" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="858" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
-<text x="867" y="791" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.18</text>
+<rect x="858" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="867" y="791" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.18  ✓</text>
 <text x="867" y="807" font-size="10.5" fill="#24292f">lde_{i√2} &gt; 0 ⇒ lde decreases</text>
 <text x="867" y="823" font-size="10" fill="#a4262c">⚠ "(−2)^q" should be 2^q; q not lde</text>
 <line x1="989" y1="832" x2="989" y2="843" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="858" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
-<text x="867" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.19</text>
+<rect x="858" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#1f9d55" stroke-width="3"/>
+<text x="867" y="861" font-size="12" font-weight="700" fill="#1f2328">Lemma 5.19  ✓</text>
 <text x="867" y="877" font-size="10.5" fill="#24292f">unit vector → eⱼ</text>
-<text x="867" y="893" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<text x="867" y="893" font-size="10" fill="#57606a" font-style="italic">proof omitted; base case ±eⱼ</text>
 <line x1="989" y1="902" x2="989" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="858" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
-<text x="867" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.20</text>
+<rect x="858" y="914" width="262" height="58" rx="6" fill="#efe7ff" stroke="#1f9d55" stroke-width="3"/>
+<text x="867" y="931" font-size="12" font-weight="700" fill="#1f2328">Theorem 5.20  ✓</text>
 <text x="867" y="947" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[i√2]</text>
-<text x="867" y="963" font-size="10" fill="#57606a" font-style="italic">proof omitted</text>
+<text x="867" y="963" font-size="10" fill="#57606a" font-style="italic">proof omitted; column recursion</text>
 <line x1="989" y1="972" x2="989" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="858" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
 <rect x="859" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
