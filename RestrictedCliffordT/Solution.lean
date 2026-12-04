@@ -4,6 +4,7 @@ import RestrictedCliffordT.Solution.DISqrt2Case
 import RestrictedCliffordT.Solution.DICase
 import RestrictedCliffordT.Solution.SuperGaussian
 import RestrictedCliffordT.Solution.SuperIntegral
+import RestrictedCliffordT.Solution.Permutations
 
 /-!
 # Solution (machine-checked)
@@ -139,3 +140,16 @@ theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
     · rw [List.prod_append, List.prod_singleton, mul_assoc, hprod]
 
 #print axioms thm_5_30
+
+/-! ## E1: permutation matrices ([GS13]) -/
+
+open Sol in
+/-- E1: the result of [GS13] used in the proof of Proposition 4.1 (p. 7), restricted to
+permutation matrices. -/
+theorem gs13_permutations : GS13Permutations := by
+  intro n σ
+  obtain ⟨Gs, hGs, hσ⟩ := exists_X_pairs_mulVec σ
+  refine ⟨Gs, hGs, ext_mulVec fun x => ?_⟩
+  rw [Matrix.permMatrix_mulVec, hσ]
+
+#print axioms gs13_permutations
