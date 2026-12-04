@@ -65,3 +65,9 @@ theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
     ∃ Gs : List (Matrix (Fin n) (Fin n) ℂ),
       (∀ G ∈ Gs, G ∈ generatorsSuperGaussian n) ∧ Gs.prod * V = 1 := by
   sorry
+
+/- E1, the result of [GS13] used in the proof of Proposition 4.1 (stated and quoted in
+   `Spec/Assumptions.lean`). It is proved, not assumed.
+-/
+theorem gs13_permutations : GS13Permutations := by
+  sorry
