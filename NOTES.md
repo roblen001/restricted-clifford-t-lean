@@ -35,6 +35,21 @@ The paper states these results without proofs, or only says they are similar to 
 ## Issues found in the paper
 
 - **Def 3.7: the indices a₁, …, a_n must be distinct.** The paper only says a₁, …, a_n ∈ [n']. If two of them are equal, the defining formula is ambiguous, because one j matches two different j′. The result also need not be unitary, although the definition calls it "the n′ × n′ unitary matrix". In Lean, a is an injective map `Fin n ↪ Fin n'`, which also implies the paper's n ≤ n′. The generator set (2) and Theorem 5.5 are unaffected, because (2) already requires distinct indices. (Agreed 2026-12-01.)
+- **Proposition 4.2, proof: the circuit for n > 1 does not work when m = 0.** The proof's circuit is CⁿX (the n controls onto the clean ancilla), then CW (the ancilla controlling W's m wires), then CⁿX again, and it says "each gate on the right has at least one dirty ancilla available for use".
+  - **Why it fails for m = 0.** Each CⁿX uses the n controls and the ancilla, so its dirty ancilla has to be one of W's m wires. When m = 0, W is a 1 × 1 unitary, i.e. a phase λ, and CW = diag(1, λ) acts on one wire, so no wire is left over. For n ≥ 3, a CⁿX that may use only its own n + 1 wires cannot be built from X, CX and CCX. On four or more wires each of these gates permutes the basis states evenly, while CⁿX swaps just two of them. Every use of Proposition 4.2 in the paper has m ≥ 1.
+  - **The statement still holds for m = 0, with a different circuit.** For n = 1 the paper's argument applies: CW with the clean ancilla serving as its dirty ancilla. For n ≥ 2, on the data wires 1, …, n and the clean ancilla, use U₁ U₂ U₁ P U₁ U₂ U₁, where:
+    - U₁ = Cⁿ⁻¹X with controls data wires 1, …, n − 1 and target the ancilla. Data wire n is free to be its dirty ancilla, so E3 ([BBC95]) builds it over {X, CX, CCX}.
+    - U₂ = CCX with controls the ancilla and data wire n, and target data wire 1. CCX is in the gate set.
+    - P = CW on the ancilla. By the hypothesis it can be built with at most one dirty ancilla, and any other wire can serve.
+  - **Why the circuit is correct.** Start from |x⟩|0⟩.
+    - The first U₁ sets the ancilla to x₁⋯x_{n−1}.
+    - U₂ flips x₁ exactly when x₁⋯x_n = 1, turning it to 0. Call the new bit x₁′ = x₁ ⊕ x₁⋯x_n.
+    - The second U₁ adds x₁′x₂⋯x_{n−1} to the ancilla. This leaves the ancilla equal to x₂⋯x_{n−1}(x₁ ⊕ x₁′) = x₁x₂⋯x_n.
+    - P multiplies by λ exactly when the ancilla is 1.
+    - Each Uᵢ is its own inverse, so the last three gates undo the first three, and the result is λ^{x₁⋯x_n}|x⟩|0⟩ = (CⁿW|x⟩)|0⟩.
+
+    Before formalizing, we checked the circuit numerically on every basis state for n = 2, …, 10.
+  - **In Lean.** Proposition 4.2 is stated as in the paper, for every m. The case m = 0 is proved with the circuit above and the case m ≥ 1 with the paper's circuit. (Agreed 2026-12-05.)
 - **Lemma 5.3, proof: "q > 1" should be q ≥ 1, and q should be lde₂(v).** The proof begins "Write v as v = u/2^q where u ∈ ℤⁿ and q > 1". This has two problems.
   - **q > 1 leaves out lde₂(v) = 1.** The lemma's hypothesis lde₂(v) > 0 allows lde₂(v) = 1, which "q > 1" excludes. For example, v = (½, ½, ½, ½) is a unit vector over D with lde₂(v) = 1. The argument itself works for q = 1, since 4¹ ≡ 0 (mod 4).
   - **q is never tied to lde₂(v).** Neither eq. (3) nor Def 3.8 makes q the least exponent, and unlike Lemma 5.1's proof ("q = lde₂(v)"), Lemma 5.3's proof doesn't say so either. The argument shows that q − 1 is an exponent of v′, which gives lde₂(v′) < lde₂(v) only when q = lde₂(v). For example, writing v = (½, ½, ½, ½) as (2, 2, 2, 2)/2² gives no odd entries, so no generators are applied, and lde₂(v′) = lde₂(v) = 1.
