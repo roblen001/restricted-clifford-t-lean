@@ -50,6 +50,15 @@ The paper states these results without proofs, or only says they are similar to 
 
     Before formalizing, we checked the circuit numerically on every basis state for n = 2, …, 10.
   - **In Lean.** Proposition 4.2 is stated as in the paper, for every m. The case m = 0 is proved with the circuit above and the case m ≥ 1 with the paper's circuit. (Agreed 2026-12-05.)
+- **Corollary 4.3: false when W_[a₁,…,a_{2^m}] is only 2^m × 2^m.** The statement does not say how big the multi-level matrix W_[a] is. The proof writes W_[a] = V†(CⁿW)V with V a 2^{n+m}-dimensional permutation matrix and applies Proposition 4.2, which needs n ≥ 1. So it only covers W_[a] of size 2^{n+m} with n ≥ 1.
+  - **The case n = 0 can fail.** Take m = 1, W = H, and 𝒢 = {CH ⊗ I as a single 3-qubit gate}.
+    - The hypothesis holds: CH is represented with one dirty ancilla, by that gate itself.
+    - The conclusion fails: H_[1,2] = H on one qubit, with at most one clean ancilla, would be a circuit on at most 2 wires. Only X and CX fit there, so the circuit is a permutation matrix, and its entries (0 and 1) cannot give H's entries 1/√2.
+  - **The paper's results are not affected.** Propositions 4.4–4.9 do use the case n = 0, for example (H⊗H)_[a,b,c,d] on two qubits, and (−1)_[a] (via Z), X_[a,b], i_[a] (via S), ωH_[a,b] and F_[a,b] on one qubit. For their concrete gate sets these cases have direct circuits:
+    - (H⊗H)_[a,b,c,d] is a permutation, then the gate H⊗H, then a permutation. The clean ancilla serves as Proposition 4.1's dirty ancilla.
+    - Z on one qubit, with one clean ancilla, is (H⊗H) X (H⊗H) on the qubit and the ancilla.
+    - X_[a,b], i_[a], ωH_[a,b] and F_[a,b] on one qubit are X, S, ωH or F, conjugated by X if needed.
+  - **In Lean.** Corollary 4.3 is stated for W_[a] of size 2^{n+m} with n ≥ 1, as its proof uses it. Propositions 4.4–4.9 handle the case n = 0 with the direct circuits above. (Agreed 2026-12-05.)
 - **Lemma 5.3, proof: "q > 1" should be q ≥ 1, and q should be lde₂(v).** The proof begins "Write v as v = u/2^q where u ∈ ℤⁿ and q > 1". This has two problems.
   - **q > 1 leaves out lde₂(v) = 1.** The lemma's hypothesis lde₂(v) > 0 allows lde₂(v) = 1, which "q > 1" excludes. For example, v = (½, ½, ½, ½) is a unit vector over D with lde₂(v) = 1. The argument itself works for q = 1, since 4¹ ≡ 0 (mod 4).
   - **q is never tied to lde₂(v).** Neither eq. (3) nor Def 3.8 makes q the least exponent, and unlike Lemma 5.1's proof ("q = lde₂(v)"), Lemma 5.3's proof doesn't say so either. The argument shows that q − 1 is an exponent of v′, which gives lde₂(v′) < lde₂(v) only when q = lde₂(v). For example, writing v = (½, ½, ½, ½) as (2, 2, 2, 2)/2² gives no odd entries, so no generators are applied, and lde₂(v′) = lde₂(v) = 1.
