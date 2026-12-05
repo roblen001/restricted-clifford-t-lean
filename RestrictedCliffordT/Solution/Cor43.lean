@@ -108,6 +108,25 @@ lemma exists_perm_multiLevel (n : ℕ) {m : ℕ} (W : Matrix (Fin (2 ^ m)) (Fin 
       Equiv.Perm.inv_def]]
   rw [ctrl_eq_multiLevel, multiLevel_submatrix W a (lastEmb n m) _ h]
 
+/-- The argument of Corollary 4.3: from a circuit D for CⁿW with one clean ancilla,
+W_[a] = P_τ (CⁿW) P_τ⁻¹ has one with P_τ from Proposition 4.1 (the clean ancilla serving as
+its dirty ancilla). Here n = 0 is allowed. -/
+theorem clean_multiLevel_of_cleanFor (hGray : GrayCode) (hBBC : BBC95) {G : Set Gate}
+    (hG : toffoliGates ⊆ G) {n m : ℕ} {W : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ}
+    (hW : W ∈ unitaryGroup (Fin (2 ^ m)) ℂ)
+    {D : Matrix (Fin (2 ^ (n + m + 1))) (Fin (2 ^ (n + m + 1))) ℂ}
+    (hD : D ∈ circuitMatrices G (n + m + 1)) (hDW : CleanFor D (ctrl n W))
+    (a : Fin (2 ^ m) ↪ Fin (2 ^ (n + m))) :
+    ∃ k ≤ 1, RepresentsClean G (n + m) k (multiLevel W a) := by
+  obtain ⟨τ, hτ⟩ := exists_perm_multiLevel n W a
+  have hP : ∀ σ : Equiv.Perm (Fin (2 ^ (n + m))),
+      placed (σ.permMatrix ℂ) (Fin.castAddEmb 1) ∈ circuitMatrices G (n + m + 1) :=
+    fun σ => circuitMatrices_mono hG (placed_permMatrix_mem hGray hBBC σ)
+  refine ⟨1, le_rfl, representsClean_of_cleanFor (mL_unitary hW a)
+    (mul_mem_circuitMatrices (mul_mem_circuitMatrices (hP τ) hD) (hP τ⁻¹)) ?_⟩
+  rw [hτ]
+  exact ((cleanFor_placed _).mul hDW).mul (cleanFor_placed _)
+
 /-- Corollary 4.3 (p. 7). Let W be a 2^m × 2^m unitary matrix and let 𝒢 be a set of gates. If
 CW can be exactly represented over {X, CX, CCX} ∪ 𝒢 with at most one dirty ancilla, then
 W_[a₁, a₂, …, a_{2^m}] is representable over {X, CX, CCX} ∪ 𝒢 with at most one clean ancilla.
@@ -118,14 +137,6 @@ theorem cor_4_3 (hGray : GrayCode) (hBBC : BBC95) (G : Set Gate) (m : ℕ)
     (n : ℕ) (hn : 1 ≤ n) (a : Fin (2 ^ m) ↪ Fin (2 ^ (n + m))) :
     ∃ k ≤ 1, RepresentsClean ({⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩} ∪ G) (n + m) k (multiLevel W a) := by
   obtain ⟨D, hD, hDW⟩ := clean_ctrl hBBC Set.subset_union_left hCW n hn
-  obtain ⟨τ, hτ⟩ := exists_perm_multiLevel n W a
-  have hP : ∀ σ : Equiv.Perm (Fin (2 ^ (n + m))),
-      placed (σ.permMatrix ℂ) (Fin.castAddEmb 1) ∈
-        circuitMatrices ({⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩} ∪ G) (n + m + 1) :=
-    fun σ => circuitMatrices_mono Set.subset_union_left (placed_permMatrix_mem hGray hBBC σ)
-  refine ⟨1, le_rfl, representsClean_of_cleanFor (mL_unitary hW a)
-    (mul_mem_circuitMatrices (mul_mem_circuitMatrices (hP τ) hD) (hP τ⁻¹)) ?_⟩
-  rw [hτ]
-  exact ((cleanFor_placed _).mul hDW).mul (cleanFor_placed _)
+  exact clean_multiLevel_of_cleanFor hGray hBBC Set.subset_union_left hW hD hDW a
 
 end Sol

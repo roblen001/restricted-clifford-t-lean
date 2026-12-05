@@ -59,6 +59,14 @@ The paper states these results without proofs, or only says they are similar to 
     - Z on one qubit, with one clean ancilla, is (H⊗H) X (H⊗H) on the qubit and the ancilla.
     - X_[a,b], i_[a], ωH_[a,b] and F_[a,b] on one qubit are X, S, ωH or F, conjugated by X if needed.
   - **In Lean.** Corollary 4.3 is stated for W_[a] of size 2^{n+m} with n ≥ 1, as its proof uses it. Propositions 4.4–4.9 handle the case n = 0 with the direct circuits above. (Agreed 2026-12-05.)
+- **Proposition 4.4: false for (−1)_[a] on 0 qubits.** The statement does not say how many qubits the matrices act on. On 0 qubits, (−1)_[a] is the 1 × 1 matrix [−1]. This is the counterexample in the Corollary 5.6 entry below: with at most one clean ancilla the circuit is a single wire, the only gate of {X, CX, CCX, H⊗H} that fits there is X, and neither I nor X sends |0⟩ to −|0⟩.
+  - **The other generators are not affected.** X_[a,b] needs at least 1 qubit and (H⊗H)_[a,b,c,d] at least 2.
+  - **Propositions 4.6, 4.8 and 4.9 are not affected.** Their gate sets reach −1 on one wire.
+  - **In Lean.** Proposition 4.4 is stated for N ≥ 1 qubits. (Agreed 2026-12-05.)
+- **Proposition 4.6, proof: the CS circuit as drawn gives CS†.** The circuit uses the dirty ancilla as its third wire. In time order, the gates on that wire are S†, X (controlled by the first two wires), ωH, X (controlled), (ωH)†, S, X (controlled), with S = diag(1, i) and ω = e^{iπ/4} as in the paper. This circuit equals CS† ⊗ I = diag(1, 1, 1, −i) ⊗ I, not CS ⊗ I.
+  - **The fix.** Swapping S and S† (S first, S† after (ωH)†) gives exactly CS ⊗ I. Applying the printed circuit three times also works, since (CS†)³ = CS. Swapping only ωH and (ωH)† does not work. We checked all of this numerically on every basis state.
+  - **The paper's results are not affected.** The corrected circuit uses the same gates.
+  - **In Lean.** Proposition 4.6 is stated as in the paper and proved with the circuit with S and S† swapped. (Agreed 2026-12-05.)
 - **Lemma 5.3, proof: "q > 1" should be q ≥ 1, and q should be lde₂(v).** The proof begins "Write v as v = u/2^q where u ∈ ℤⁿ and q > 1". This has two problems.
   - **q > 1 leaves out lde₂(v) = 1.** The lemma's hypothesis lde₂(v) > 0 allows lde₂(v) = 1, which "q > 1" excludes. For example, v = (½, ½, ½, ½) is a unit vector over D with lde₂(v) = 1. The argument itself works for q = 1, since 4¹ ≡ 0 (mod 4).
   - **q is never tied to lde₂(v).** Neither eq. (3) nor Def 3.8 makes q the least exponent, and unlike Lemma 5.1's proof ("q = lde₂(v)"), Lemma 5.3's proof doesn't say so either. The argument shows that q − 1 is an exponent of v′, which gives lde₂(v′) < lde₂(v) only when q = lde₂(v). For example, writing v = (½, ½, ½, ½) as (2, 2, 2, 2)/2² gives no odd entries, so no generators are applied, and lde₂(v′) = lde₂(v) = 1.
