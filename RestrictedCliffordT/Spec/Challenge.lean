@@ -71,3 +71,159 @@ theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
 -/
 theorem gs13_permutations : GS13Permutations := by
   sorry
+
+/-! ## Circuit characterizations (§5 corollaries and §1)
+
+Readings (agreed):
+* "V can be exactly represented by an n-qubit circuit over G" is
+  `∃ m, RepresentsClean G n m V`: a circuit over G on n + m wires, m clean ancillas.
+* "a single ancilla suffices" is `RepresentsClean G n 1 V`.
+* The cited results E2 (`GrayCode`) and E3 (`BBC95`) are hypotheses (`Spec/Assumptions.lean`).
+-/
+
+/- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H⊗H} if
+    and only if V ∈ U_{2ⁿ}(D). Moreover, a single ancilla always suffices to construct a
+    circuit for V."
+-/
+-- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (NOTES.md).
+theorem cor_5_6 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
+      V ∈ unitaryOver D n) ∧
+    (1 ≤ n → (∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n 1 V) := by
+  sorry
+
+/- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H} if and
+    only if V is a 2ⁿ-dimensional unitary matrix such that V = W/√2^q for some integer
+    matrix W and some q ∈ ℕ. Moreover, a single ancilla always suffices to construct a
+    circuit for V."
+-/
+theorem cor_5_11 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
+      (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
+        ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+          (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W)) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n 1 V) := by
+  sorry
+
+/- "A matrix V can be exactly represented by an n-qubit quantum circuit over the gate set
+    {X, CX, CCX, H, CH} if and only if V ∈ U_{2ⁿ}(D[√2]). Moreover, a single ancilla always
+    suffices to construct a circuit for V."
+-/
+theorem cor_5_16 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
+      V ∈ unitaryOver DSqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n 1 V) := by
+  sorry
+
+/- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, F} if and
+    only if V ∈ U_{2ⁿ}(D[i√2]). Moreover, a single ancilla always suffices to construct a
+    circuit for V."
+-/
+theorem cor_5_21 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
+      V ∈ unitaryOver DISqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
+  sorry
+
+/- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, ωH, S} if
+    and only if V ∈ U_{2ⁿ}(D[i]). Moreover, a single ancilla always suffices to construct a
+    circuit for V."
+-/
+theorem cor_5_27 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
+      V ∈ unitaryOver DI n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
+
+/- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H, S} if
+    and only if V is a 2ⁿ-dimensional unitary matrix such V = W/√2^q for some matrix W over
+    ℤ[i] and some q ∈ ℕ. Moreover, a single ancilla always suffices to construct a circuit
+    for V."
+-/
+theorem cor_5_31 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
+      (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
+        ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+          (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W)) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
+
+/- §1, Theorem: "A 2ⁿ × 2ⁿ unitary matrix V can be exactly represented by an n-qubit
+    circuit over
+      (i) {X, CX, CCX, H⊗H} if and only if V ∈ U_{2ⁿ}(ℤ[1/2]),
+      (ii) {X, CX, CCX, H, CH} if and only if V ∈ U_{2ⁿ}(ℤ[1/√2]),
+      (iii) {X, CX, CCX, F} if and only if V ∈ U_{2ⁿ}(ℤ[1/i√2]), and
+      (iv) {X, CX, CCX, ωH, S} if and only if V ∈ U_{2ⁿ}(ℤ[1/2, i]),
+    where ω = e^{iπ/4} and F ∝ √H. Moreover, in (i)-(iv), a single ancilla is sufficient."
+-/
+-- One theorem per item, each with its single-ancilla part. In (i), n ≥ 1 is added to the
+-- single-ancilla part, as in Corollary 5.6 (NOTES.md).
+theorem thm_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
+      V ∈ unitaryOver Zhalf n) ∧
+    (1 ≤ n → (∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n 1 V) := by
+  sorry
+
+theorem thm_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
+      V ∈ unitaryOver ZinvSqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n 1 V) := by
+  sorry
+
+theorem thm_intro_iii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
+      V ∈ unitaryOver ZinvISqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
+  sorry
+
+theorem thm_intro_iv (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
+      V ∈ unitaryOver ZhalfI n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
+
+/- §1, Corollary: "A 2ⁿ × 2ⁿ unitary matrix V can be exactly represented by an n-qubit
+    circuit over
+      (i) {X, CX, CCX, H} if and only if V = W/√2^q for some matrix W over ℤ and some
+          q ∈ ℕ, and
+      (ii) {X, CX, CCX, H, S} if and only if V = W/√2^q for some matrix W over ℤ[i] and
+          some q ∈ ℕ.
+    Moreover, in (i) and (ii), a single ancilla is sufficient."
+-/
+theorem cor_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
+      ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+        (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n 1 V) := by
+  sorry
+
+theorem cor_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
+      ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+        (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
