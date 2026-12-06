@@ -89,19 +89,22 @@
 <text x="27" y="1001" font-size="12" font-weight="700" fill="#1f2328">U_n(R), unitary, det</text>
 <text x="27" y="1017" font-size="10.5" fill="#24292f">n×n unitary with entries in R</text>
 <text x="27" y="1033" font-size="10" fill="#57606a">unitary, det: Mathlib</text>
-<rect x="298" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="298" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#1a7f37" stroke-width="2.5" stroke-dasharray="6 3"/>
+<rect x="504" y="219" width="51" height="16" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/><text x="529" y="231" font-size="10" font-weight="700" fill="#1a7f37" text-anchor="middle">PARTLY</text>
 <rect x="299" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
 <text x="311" y="231" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text)</text>
-<text x="311" y="247" font-size="10.5" fill="#24292f">−1 ✓, i ✓, ω ✓, P_ζ, Z, S, T, H ✓, X ✓, F ✓</text>
+<text x="311" y="247" font-size="10.5" fill="#24292f">−1 ✓, i ✓, ω ✓, P_ζ, Z ✓, S ✓, T, H ✓, X ✓, F ✓</text>
 <text x="311" y="263" font-size="10" fill="#57606a">claims: F² = iH ✓, F = SHTSHTSHSω⁻¹</text>
-<rect x="298" y="284" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="298" y="284" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="289" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="301" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="301" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text), continued</text>
-<text x="311" y="317" font-size="10.5" fill="#24292f">H⊗H ✓, CH, CX, CCX, CⁿG, ωH ✓</text>
+<text x="311" y="301" font-size="12" font-weight="700" fill="#1f2328">Gates (§4 text), continued  ✓</text>
+<text x="311" y="317" font-size="10.5" fill="#24292f">H⊗H ✓, CH ✓, CX ✓, CCX ✓, CⁿG ✓, ωH ✓</text>
 <text x="311" y="333" font-size="10" fill="#57606a">CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X</text>
-<rect x="298" y="354" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
+<rect x="298" y="354" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="359" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="371" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="355" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="371" font-size="12" font-weight="700" fill="#1f2328">Circuit model (§4 text)</text>
+<text x="311" y="371" font-size="12" font-weight="700" fill="#1f2328">Circuit model (§4 text)  ✓</text>
 <text x="311" y="387" font-size="10.5" fill="#24292f">circuits; n qubits; clean/dirty ancillas</text>
 <text x="311" y="403" font-size="10" fill="#57606a">"composition and tensor product"</text>
 <rect x="298" y="424" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
@@ -121,53 +124,62 @@
 <text x="311" y="597" font-size="10.5" fill="#24292f">CⁿX with one dirty ancilla</text>
 <text x="311" y="613" font-size="10" fill="#57606a">E3: hypothesis in Spec/Assumptions</text>
 <line x1="429" y1="622" x2="429" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="298" y="634" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="634" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="639" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="651" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 4.1  permutations</text>
+<text x="311" y="651" font-size="12" font-weight="700" fill="#1f2328">Prop 4.1  permutations  ✓</text>
 <text x="311" y="667" font-size="10.5" fill="#24292f">over {X,CX,CCX}, ≤ 1 dirty ancilla</text>
 <text x="311" y="683" font-size="10" fill="#57606a">uses: [GS13], [NC], [BBC95]</text>
-<rect x="298" y="704" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="704" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="709" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="721" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="705" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="721" font-size="12" font-weight="700" fill="#1f2328">Prop 4.2  CW ⇒ CⁿW</text>
+<text x="311" y="721" font-size="12" font-weight="700" fill="#1f2328">Prop 4.2  CW ⇒ CⁿW  ✓</text>
 <text x="311" y="737" font-size="10.5" fill="#24292f">one clean ancilla suffices</text>
-<text x="311" y="753" font-size="10" fill="#57606a">uses: [BBC95]</text>
+<text x="311" y="753" font-size="10" fill="#a4262c">⚠ m = 0 not covered by the proof</text>
 <line x1="429" y1="762" x2="429" y2="773" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="298" y="774" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="774" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="779" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="791" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="775" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="791" font-size="12" font-weight="700" fill="#1f2328">Cor 4.3  W[a…] from CW</text>
+<text x="311" y="791" font-size="12" font-weight="700" fill="#1f2328">Cor 4.3  W[a…] from CW  ✓</text>
 <text x="311" y="807" font-size="10.5" fill="#24292f">ambient dimension 2^{n+m} implicit</text>
 <text x="311" y="823" font-size="10" fill="#a4262c">⚠ uses: Prop 4.1, 4.2</text>
 <line x1="429" y1="832" x2="429" y2="843" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="298" y="844" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="844" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="849" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="861" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="845" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="861" font-size="12" font-weight="700" fill="#1f2328">Prop 4.4  generators (2)</text>
+<text x="311" y="861" font-size="12" font-weight="700" fill="#1f2328">Prop 4.4  generators (2)  ✓</text>
 <text x="311" y="877" font-size="10.5" fill="#24292f">over {X,CX,CCX,H⊗H}, ≤ 1 clean</text>
-<text x="311" y="893" font-size="10" fill="#57606a">uses: Cor 4.3 + 2 identities</text>
+<text x="311" y="893" font-size="10" fill="#a4262c">⚠ false for (−1)[a] on 0 qubits</text>
 <line x1="429" y1="902" x2="429" y2="913" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="298" y="914" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="914" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="919" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="931" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="915" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="931" font-size="12" font-weight="700" fill="#1f2328">Cor 4.5  generators (5)</text>
+<text x="311" y="931" font-size="12" font-weight="700" fill="#1f2328">Cor 4.5  generators (5)  ✓</text>
 <text x="311" y="947" font-size="10.5" fill="#24292f">over {X,CX,CCX,H}</text>
 <text x="311" y="963" font-size="10" fill="#57606a" font-style="italic">no proof given; uses Prop 4.4</text>
-<rect x="298" y="984" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="984" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="989" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="1001" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="1001" font-size="12" font-weight="700" fill="#1f2328">Prop 4.6  generators (10)</text>
+<text x="311" y="1001" font-size="12" font-weight="700" fill="#1f2328">Prop 4.6  generators (10)  ✓</text>
 <text x="311" y="1017" font-size="10.5" fill="#24292f">over {X,CX,CCX,ωH,S}</text>
-<text x="311" y="1033" font-size="10" fill="#57606a">uses: Cor 4.3 + 2 identities</text>
+<text x="311" y="1033" font-size="10" fill="#a4262c">⚠ CS circuit as drawn gives CS†</text>
 <line x1="429" y1="1042" x2="429" y2="1053" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="298" y="1054" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="1054" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="1059" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="1071" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="1055" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="1071" font-size="12" font-weight="700" fill="#1f2328">Cor 4.7  generators (13)</text>
+<text x="311" y="1071" font-size="12" font-weight="700" fill="#1f2328">Cor 4.7  generators (13)  ✓</text>
 <text x="311" y="1087" font-size="10.5" fill="#24292f">over {X,CX,CCX,H,S}</text>
 <text x="311" y="1103" font-size="10" fill="#57606a">uses: Prop 4.6, ω = SHSHSH</text>
-<rect x="298" y="1124" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="1124" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="1129" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="1141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="1125" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="1141" font-size="12" font-weight="700" fill="#1f2328">Prop 4.8  generators (7)</text>
+<text x="311" y="1141" font-size="12" font-weight="700" fill="#1f2328">Prop 4.8  generators (7)  ✓</text>
 <text x="311" y="1157" font-size="10.5" fill="#24292f">over {X,CX,CCX,H,CH}</text>
 <text x="311" y="1173" font-size="10" fill="#57606a" font-style="italic">sketch; uses Prop 4.4, Cor 4.3</text>
-<rect x="298" y="1194" width="262" height="58" rx="6" fill="#f2f3f5" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="298" y="1194" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="510" y="1199" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="532" y="1211" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="299" y="1195" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="311" y="1211" font-size="12" font-weight="700" fill="#1f2328">Prop 4.9  generators (9)</text>
+<text x="311" y="1211" font-size="12" font-weight="700" fill="#1f2328">Prop 4.9  generators (9)  ✓</text>
 <text x="311" y="1227" font-size="10.5" fill="#24292f">over {X,CX,CCX,F}</text>
 <text x="311" y="1243" font-size="10" fill="#a4262c">⚠ "(ZXF)² and …" incomplete</text>
 <rect x="578" y="214" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
@@ -204,11 +216,12 @@
 <text x="587" y="597" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D</text>
 <text x="587" y="613" font-size="10" fill="#57606a">Challenge + Solution; comparator ✓</text>
 <line x1="709" y1="622" x2="709" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="578" y="634" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="578" y="634" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="790" y="639" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="812" y="651" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="579" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="591" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.6</text>
+<text x="591" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.6  ✓</text>
 <text x="591" y="667" font-size="10.5" fill="#24292f">{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)</text>
-<text x="591" y="683" font-size="10" fill="#57606a">uses: Thm 5.5, Prop 4.4</text>
+<text x="591" y="683" font-size="10" fill="#a4262c" font-style="italic">⚠ uses: Thm 5.5, Prop 4.4</text>
 <rect x="578" y="704" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
 <rect x="790" y="709" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="812" y="721" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <text x="587" y="721" font-size="12" font-weight="700" fill="#1f2328">Eq. (5) generators  ✓</text>
@@ -241,11 +254,12 @@
 <text x="587" y="1087" font-size="10.5" fill="#24292f">V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)</text>
 <text x="587" y="1103" font-size="10" fill="#57606a">uses: Thm 5.5, Lemma 5.9</text>
 <line x1="709" y1="1112" x2="709" y2="1123" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="578" y="1124" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="578" y="1124" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="790" y="1129" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="812" y="1141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="579" y="1125" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="591" y="1141" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.11</text>
+<text x="591" y="1141" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.11  ✓</text>
 <text x="591" y="1157" font-size="10.5" fill="#24292f">{X,CX,CCX,H} ⇔ V = W/√2^q</text>
-<text x="591" y="1173" font-size="10" fill="#57606a">uses: Thm 5.10, Cor 4.5</text>
+<text x="591" y="1173" font-size="10" fill="#57606a" font-style="italic">uses: Thm 5.10, Cor 4.5</text>
 <rect x="858" y="214" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
 <rect x="1070" y="219" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1092" y="231" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <text x="867" y="231" font-size="12" font-weight="700" fill="#1f2328">Eq. (7) generators  ✓</text>
@@ -275,11 +289,12 @@
 <text x="867" y="527" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[√2]</text>
 <text x="867" y="543" font-size="10" fill="#57606a" font-style="italic">proof omitted; column recursion</text>
 <line x1="989" y1="552" x2="989" y2="563" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="858" y="564" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="858" y="564" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1070" y="569" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1092" y="581" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="859" y="565" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="871" y="581" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.16</text>
+<text x="871" y="581" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.16  ✓</text>
 <text x="871" y="597" font-size="10.5" fill="#24292f">{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])</text>
-<text x="871" y="613" font-size="10" fill="#57606a">proof omitted; uses 5.15, Prop 4.8</text>
+<text x="871" y="613" font-size="10" fill="#57606a" font-style="italic">proof omitted; uses 5.15, Prop 4.8</text>
 <rect x="858" y="634" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
 <rect x="1070" y="639" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1092" y="651" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <text x="867" y="651" font-size="12" font-weight="700" fill="#1f2328">Eq. (9) generators  ✓</text>
@@ -309,11 +324,12 @@
 <text x="867" y="947" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[i√2]</text>
 <text x="867" y="963" font-size="10" fill="#57606a" font-style="italic">proof omitted; column recursion</text>
 <line x1="989" y1="972" x2="989" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="858" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="858" y="984" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1070" y="989" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1092" y="1001" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="859" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="871" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.21</text>
+<text x="871" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.21  ✓</text>
 <text x="871" y="1017" font-size="10.5" fill="#24292f">{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])</text>
-<text x="871" y="1033" font-size="10" fill="#57606a">uses: Thm 5.20, Prop 4.9</text>
+<text x="871" y="1033" font-size="10" fill="#57606a" font-style="italic">uses: Thm 5.20, Prop 4.9</text>
 <line x1="989" y1="1042" x2="989" y2="1053" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="858" y="1054" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
 <rect x="859" y="1055" width="6" height="56" rx="2" fill="#ee8a2a"/>
@@ -354,11 +370,12 @@
 <text x="1147" y="597" font-size="10.5" fill="#24292f">G₁⋯G_ℓ V = I, V over D[i]</text>
 <text x="1147" y="613" font-size="10" fill="#57606a" font-style="italic">proof omitted; column recursion</text>
 <line x1="1269" y1="622" x2="1269" y2="633" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="1138" y="634" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1138" y="634" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1350" y="639" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1372" y="651" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="1139" y="635" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="1151" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.27</text>
+<text x="1151" y="651" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.27  ✓</text>
 <text x="1151" y="667" font-size="10.5" fill="#24292f">{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])</text>
-<text x="1151" y="683" font-size="10" fill="#57606a">uses: Thm 5.26, Prop 4.6</text>
+<text x="1151" y="683" font-size="10" fill="#57606a" font-style="italic">uses: Thm 5.26, Prop 4.6</text>
 <line x1="1269" y1="692" x2="1269" y2="703" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="1138" y="704" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
 <rect x="1139" y="705" width="6" height="56" rx="2" fill="#ee8a2a"/>
@@ -382,11 +399,12 @@
 <text x="1147" y="947" font-size="10.5" fill="#24292f">V = W/√2^q, W over ℤ[i] ⇒ G…V = I</text>
 <text x="1147" y="963" font-size="10" fill="#57606a">uses: Thm 5.26 (ωIₙ if q odd)</text>
 <line x1="1269" y1="972" x2="1269" y2="983" stroke="#555" stroke-width="1.4" marker-end="url(#arr)"/>
-<rect x="1138" y="984" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1138" y="984" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1350" y="989" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1372" y="1001" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="1139" y="985" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="1151" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.31</text>
+<text x="1151" y="1001" font-size="12" font-weight="700" fill="#1f2328">Corollary 5.31  ✓</text>
 <text x="1151" y="1017" font-size="10.5" fill="#24292f">{X,CX,CCX,H,S} ⇔ V = W/√2^q</text>
-<text x="1151" y="1033" font-size="10" fill="#57606a">uses: Thm 5.30, Cor 4.7</text>
+<text x="1151" y="1033" font-size="10" fill="#57606a" font-style="italic">uses: Thm 5.30, Cor 4.7</text>
 <rect x="1418" y="214" width="262" height="58" rx="6" fill="#e3edff" stroke="#2f6fd6" stroke-width="1.3"/>
 <rect x="1419" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
 <text x="1431" y="231" font-size="12" font-weight="700" fill="#1f2328">Appendix A gates</text>
@@ -442,14 +460,16 @@
 <text x="1431" y="861" font-size="12" font-weight="700" fill="#1f2328">Proposition A.9</text>
 <text x="1431" y="877" font-size="10.5" fill="#24292f">two-level ωSH, ωHS (n ≠ 2)</text>
 <text x="1431" y="893" font-size="10" fill="#57606a">n = 2 needs CS added</text>
-<rect x="1698" y="214" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<rect x="1698" y="214" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1910" y="219" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1932" y="231" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="1699" y="215" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="1711" y="231" font-size="12" font-weight="700" fill="#1f2328">Theorem* (§1)</text>
+<text x="1711" y="231" font-size="12" font-weight="700" fill="#1f2328">Theorem* (§1)  ✓</text>
 <text x="1711" y="247" font-size="10.5" fill="#24292f">(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)</text>
-<text x="1711" y="263" font-size="10" fill="#57606a">restates Cor 5.6, 5.16, 5.21, 5.27</text>
-<rect x="1698" y="284" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>
+<text x="1711" y="263" font-size="10" fill="#a4262c">⚠ restates Cor 5.6, 5.16, 5.21, 5.27</text>
+<rect x="1698" y="284" width="262" height="58" rx="6" fill="#c9f0d4" stroke="#1a7f37" stroke-width="3.5"/>
+<rect x="1910" y="289" width="45" height="16" rx="8" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.5"/><text x="1932" y="301" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">DONE</text>
 <rect x="1699" y="285" width="6" height="56" rx="2" fill="#ee8a2a"/>
-<text x="1711" y="301" font-size="12" font-weight="700" fill="#1f2328">Corollary* (§1)</text>
+<text x="1711" y="301" font-size="12" font-weight="700" fill="#1f2328">Corollary* (§1)  ✓</text>
 <text x="1711" y="317" font-size="10.5" fill="#24292f">{…,H} and {…,H,S} ⇔ W/√2^q</text>
 <text x="1711" y="333" font-size="10" fill="#57606a">restates Cor 5.11, 5.31</text>
 <rect x="1698" y="354" width="262" height="58" rx="6" fill="#efe7ff" stroke="#7448d1" stroke-width="2"/>

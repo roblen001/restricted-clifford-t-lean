@@ -1,6 +1,8 @@
 {
   "challenge_module": "RestrictedCliffordT.Spec.Challenge",
   "solution_module": "RestrictedCliffordT.Solution",
-  "theorem_names": ["thm_5_5", "thm_5_10", "thm_5_15", "thm_5_20", "thm_5_26", "thm_5_30", "gs13_permutations"],
+  "theorem_names": ["thm_5_5", "thm_5_10", "thm_5_15", "thm_5_20", "thm_5_26", "thm_5_30", "gs13_permutations",
+    "cor_5_6", "cor_5_11", "cor_5_16", "cor_5_21", "cor_5_27", "cor_5_31",
+    "thm_intro_i", "thm_intro_ii", "thm_intro_iii", "thm_intro_iv", "cor_intro_i", "cor_intro_ii"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

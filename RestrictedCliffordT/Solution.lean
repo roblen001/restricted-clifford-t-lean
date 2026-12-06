@@ -5,7 +5,7 @@ import RestrictedCliffordT.Solution.DICase
 import RestrictedCliffordT.Solution.SuperGaussian
 import RestrictedCliffordT.Solution.SuperIntegral
 import RestrictedCliffordT.Solution.Permutations
-import RestrictedCliffordT.Solution.Prop49
+import RestrictedCliffordT.Solution.Characterizations
 
 /-!
 # Solution (machine-checked)
@@ -154,3 +154,234 @@ theorem gs13_permutations : GS13Permutations := by
   rw [Matrix.permMatrix_mulVec, hσ]
 
 #print axioms gs13_permutations
+
+/-! ## Circuit characterizations (§5 corollaries and §1) -/
+
+open Sol in
+/-- Corollary 5.6 (p. 10). The paper gives no proof (see `Solution/Characterizations.lean`).
+The single-ancilla part has n ≥ 1, and the case n = 0 of the "if" direction uses two clean
+ancillas (NOTES.md). -/
+theorem cor_5_6 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
+      V ∈ unitaryOver D n) ∧
+    (1 ≤ n → (∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n 1 V) := by
+  -- "only if": the gates have entries in D
+  have honly : ∀ m, RepresentsClean gatesHH n m V → V ∈ unitaryOver D n := fun m h =>
+    unitaryOver_of_represents (R := Dring) (fun g hg => by
+      simp only [gatesHH, Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+      rcases hg with rfl | rfl | rfl | rfl
+      exacts [MatIn_X, MatIn_CX, MatIn_CCX, fun i j => HH_D i j]) h
+  -- "if", n ≥ 1: Theorem 5.5 and Proposition 4.4, with one clean ancilla
+  have hif : 1 ≤ n → V ∈ unitaryOver D n → RepresentsClean gatesHH n 1 V := fun hn hV =>
+    representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := prop_4_4 hGray hBBC n hn hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsDyadicRing_order hg) hV.1 (thm_5_5 _ V hV.1 hV.2)
+  refine ⟨⟨fun ⟨m, h⟩ => honly m h, fun hV => ?_⟩, fun hn ⟨m, h⟩ => hif hn (honly m h)⟩
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · -- n = 0: Theorem 5.5 and the two-ancilla circuit for [−1] (NOTES.md)
+    refine ⟨2, representsClean_of_generators (fun g hg => ?_)
+      (fun _ hg => generatorsDyadicRing_order hg) hV.1
+      (thm_5_5 _ V hV.1 hV.2)⟩
+    rcases hg with (⟨a, rfl⟩ | ⟨a, rfl⟩) | ⟨a, rfl⟩
+    · beta_reduce
+      rw [mL_negOne_zero]
+      exact negOne_two_ancillas
+    · exact absurd (Fintype.card_le_of_embedding a) (by simp)
+    · exact absurd (Fintype.card_le_of_embedding a) (by simp)
+  · exact ⟨1, hif hn hV⟩
+
+#print axioms cor_5_6
+
+open Sol in
+/-- Corollary 5.11 (p. 12). The paper gives no proof: Theorem 5.10 and Corollary 4.5. -/
+theorem cor_5_11 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
+      (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
+        ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+          (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W)) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n 1 V) := by
+  refine charac_of (fun m h => sqrt2Denom_of_represents (R := Zring) (fun g hg => ?_) h)
+    (fun ⟨hV, hW⟩ => representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := cor_4_5 hGray hBBC n hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsSuperIntegral_order hg) hV (thm_5_10 _ V hV hW))
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  rcases hg with rfl | rfl | rfl | rfl
+  exacts [ScaledIn.of_matIn MatIn_X, ScaledIn.of_matIn MatIn_CX, ScaledIn.of_matIn MatIn_CCX,
+    scaledIn_H]
+
+#print axioms cor_5_11
+
+open Sol in
+/-- Corollary 5.16 (p. 13). The paper gives no proof: Theorem 5.15 and Proposition 4.8. -/
+theorem cor_5_16 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
+      V ∈ unitaryOver DSqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n 1 V) := by
+  refine charac_of (fun m h => unitaryOver_of_represents (R := DSqrt2ring) (fun g hg => ?_) h)
+    (fun hV => representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := prop_4_8 hGray hBBC n hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsDSqrt2_order hg) hV.1 (thm_5_15 _ V hV.1 hV.2))
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  rcases hg with rfl | rfl | rfl | rfl | rfl
+  exacts [MatIn_X, MatIn_CX, MatIn_CCX, H_DSqrt2, MatIn_directSum MatIn_one H_DSqrt2]
+
+#print axioms cor_5_16
+
+open Sol in
+/-- Corollary 5.21 (p. 14). The paper gives no proof: Theorem 5.20 and Proposition 4.9. -/
+theorem cor_5_21 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
+      V ∈ unitaryOver DISqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
+  refine charac_of (fun m h => unitaryOver_of_represents (R := DISqrt2ring) (fun g hg => ?_) h)
+    (fun hV => representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := prop_4_9 hGray hBBC n hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsDISqrt2_order hg) hV.1 (thm_5_20 _ V hV.1 hV.2))
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  rcases hg with rfl | rfl | rfl | rfl
+  exacts [MatIn_X, MatIn_CX, MatIn_CCX, F_DISqrt2]
+
+#print axioms cor_5_21
+
+open Sol in
+/-- Corollary 5.27 (p. 16). The paper gives no proof: Theorem 5.26 and Proposition 4.6. -/
+theorem cor_5_27 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
+      V ∈ unitaryOver DI n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 1 V) := by
+  refine charac_of (fun m h => unitaryOver_of_represents (R := DIring) (fun g hg => ?_) h)
+    (fun hV => representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := prop_4_6 hGray hBBC n hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsDI_order hg) hV.1 (thm_5_26 _ V hV.1 hV.2))
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  rcases hg with rfl | rfl | rfl | rfl | rfl
+  exacts [MatIn_X, MatIn_CX, MatIn_CCX, omegaH_DI, MatIn_S_DI]
+
+#print axioms cor_5_27
+
+open Sol in
+/-- Corollary 5.31 (p. 16). The paper gives no proof: Theorem 5.30 and Corollary 4.7. -/
+theorem cor_5_31 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
+      (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
+        ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+          (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W)) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n 1 V) := by
+  refine charac_of (fun m h => sqrt2Denom_of_represents (R := ZIring) (fun g hg => ?_) h)
+    (fun ⟨hV, hW⟩ => representsClean_of_generators
+      (fun g hg => by
+        obtain ⟨k, hk, hR⟩ := cor_4_7 hGray hBBC n hg
+        exact cleanCirc_of_represents hk hR)
+      (fun _ hg => generatorsSuperGaussian_order hg) hV (thm_5_30 _ V hV hW))
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+  rcases hg with rfl | rfl | rfl | rfl | rfl
+  exacts [ScaledIn.of_matIn MatIn_X, ScaledIn.of_matIn MatIn_CX, ScaledIn.of_matIn MatIn_CCX,
+    scaledIn_H, ScaledIn.of_matIn MatIn_S_ZI]
+
+#print axioms cor_5_31
+
+set_option linter.unusedVariables false in
+open Sol in
+/-- §1, Theorem (p. 2), item (i): Corollary 5.6, with ℤ[1/2] = D. -/
+theorem thm_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
+      V ∈ unitaryOver Zhalf n) ∧
+    (1 ≤ n → (∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n 1 V) := by
+  rw [Zhalf_eq]
+  exact cor_5_6 hGray hBBC n V
+
+#print axioms thm_intro_i
+
+set_option linter.unusedVariables false in
+open Sol in
+/-- §1, Theorem (p. 2), item (ii): Corollary 5.16, with ℤ[1/√2] = D[√2]. -/
+theorem thm_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
+      V ∈ unitaryOver ZinvSqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n 1 V) := by
+  rw [ZinvSqrt2_eq]
+  exact cor_5_16 hGray hBBC n V
+
+#print axioms thm_intro_ii
+
+set_option linter.unusedVariables false in
+open Sol in
+/-- §1, Theorem (p. 2), item (iii): Corollary 5.21, with ℤ[1/i√2] = D[i√2]. -/
+theorem thm_intro_iii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
+      V ∈ unitaryOver ZinvISqrt2 n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
+  rw [ZinvISqrt2_eq]
+  exact cor_5_21 hGray hBBC n V
+
+#print axioms thm_intro_iii
+
+set_option linter.unusedVariables false in
+open Sol in
+/-- §1, Theorem (p. 2), item (iv): Corollary 5.27, with ℤ[1/2, i] = D[i]. -/
+theorem thm_intro_iv (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
+      V ∈ unitaryOver ZhalfI n) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 1 V) := by
+  rw [ZhalfI_eq]
+  exact cor_5_27 hGray hBBC n V
+
+#print axioms thm_intro_iv
+
+open Sol in
+/-- §1, Corollary (p. 2), item (i): Corollary 5.11. -/
+theorem cor_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
+      ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+        (∀ i j, W i j ∈ Zint) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n 1 V) := by
+  obtain ⟨hiff, hone⟩ := cor_5_11 hGray hBBC n V
+  exact ⟨⟨fun h => (hiff.1 h).2, fun h => hiff.2 ⟨hV, h⟩⟩, hone⟩
+
+#print axioms cor_intro_i
+
+open Sol in
+/-- §1, Corollary (p. 2), item (ii): Corollary 5.31. -/
+theorem cor_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
+      ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
+        (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) ∧
+    ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) →
+      RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n 1 V) := by
+  obtain ⟨hiff, hone⟩ := cor_5_31 hGray hBBC n V
+  exact ⟨⟨fun h => (hiff.1 h).2, fun h => hiff.2 ⟨hV, h⟩⟩, hone⟩
+
+#print axioms cor_intro_ii
