@@ -19,3 +19,7 @@ name = "RestrictedCliffordT"
 
 # Build every module, including Spec/Challenge.lean, which nothing imports.
 globs = ["RestrictedCliffordT.*"]
+# Spec/Rings.lean and Spec/MultiLevel.lean import Mathlib without a `module` header. Without
+# this, Lake repeats its "consider adding `module`" warning along the import chain until the
+# build log overflows.
+allowNonModules = true

@@ -5,7 +5,7 @@ import RestrictedCliffordT.Solution.DICase
 import RestrictedCliffordT.Solution.SuperGaussian
 import RestrictedCliffordT.Solution.SuperIntegral
 import RestrictedCliffordT.Solution.Permutations
-import RestrictedCliffordT.Solution.Prop44
+import RestrictedCliffordT.Solution.Prop49
 
 /-!
 # Solution (machine-checked)

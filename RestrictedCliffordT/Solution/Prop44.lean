@@ -397,7 +397,7 @@ lemma Zg_dirty_mem :
     simpa [placed_refl] using HH_mem_gatesHH (Function.Embedding.refl (Fin 2))
   exact mul_mem_circuitMatrices (mul_mem_circuitMatrices hHH (X_mem_gatesHH _)) hHH
 
-/-- Proposition 4.4 (p. 8). The operators {(−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d]}, where a, b,
+/-- Proposition 4.4 (p. 7). The operators {(−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d]}, where a, b,
 c, d are distinct elements of [2ⁿ], can be exactly represented by quantum circuits over
 {X, CX, CCX, H ⊗ H} using at most one clean ancilla. (Here n ≥ 1; see NOTES.md.) -/
 theorem prop_4_4 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ) (hN : 1 ≤ N)
