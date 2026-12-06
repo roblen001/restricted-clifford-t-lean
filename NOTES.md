@@ -36,6 +36,18 @@ The paper states these results without proofs, or only says they are similar to 
 
   (Agreed 2026-12-02.)
 - **Lemma 5.29.** The paper's proof is "Similar to the proof of Lemma 5.7." We followed Lemma 5.7's argument. Suppose q < q′ are √2-denominator exponents of V with different parity, so q′ = q + 2m + 1. For an entry V_ij ≠ 0, a = √2^q V_ij is a nonzero element of ℤ[i], and √2^{q′} V_ij = 2^m √2 · a. That cannot be in ℤ[i] (see the issue on "√2 ∉ ℤ[i]" below), so q and q′ have the same parity. Theorem 5.30's proof does not use Lemma 5.29; we prove it because the paper states it. (Agreed 2026-12-03.)
+- **Corollaries 5.6, 5.11, 5.16, 5.21, 5.27 and 5.31, and the §1 statements.** The paper gives no proofs. In §5.1 it says only "This, together with Prop 4.4 establishes our characterization", and later sections say "As in the previous cases". Our proofs have two directions.
+  - **Circuit ⇒ matrix.** The paper's argument is one sentence: the gates "have entries in D", so any circuit "must represent a unitary matrix over D". We made it precise. A circuit's matrix is a product of gates placed on wires. Placing a gate keeps its entries in the ring, and so does a product. The matrix V that a circuit represents with clean ancillas is a block of the circuit's matrix (the rows and columns where every ancilla is 0), so V's entries are in the ring too. For Corollaries 5.11 and 5.31 the gate H has entries in (1/√2)·ℤ, so we track the form (1/√2)^q · W, with W over ℤ or ℤ[i], through products and placement.
+  - **Matrix ⇒ circuit.** Theorem 5.x gives generators G₁, …, G_k from the section's generator set with G₁⋯G_k·V = I, so V = G_k⁻¹⋯G₁⁻¹. The §4 propositions give a circuit for each generator, not for its inverse. The paper never mentions this step. We use that every generator has finite order (g^(e+1) = I), so g⁻¹ = g^e is a product of copies of g:
+    - X_[a,b], (−1)_[a], (H⊗H)_[a,b,c,d], H_[a,b] and (I⊗H)-type generators have order 2;
+    - i_[a] has order 4;
+    - ω-phase generators such as (ωH)_[a,b] have order 8;
+    - F_[a,b] has order 24.
+
+    Circuits that each use one clean ancilla compose into a circuit for the product that uses the same ancilla, because each circuit returns the ancilla to |0⟩. Where a §4 proposition needs no ancilla, we add an idle one.
+  - **The §1 statements** follow from the corollaries once the rings are identified: ℤ[1/2] = D, ℤ[1/√2] = D[√2], ℤ[1/(i√2)] = D[i√2] and ℤ[1/2, i] = D[i]. The paper states these in §1 ("we wrote D for the ring ℤ[1/2] so that the rings ℤ[1/√2], ℤ[1/i√2], ℤ[1/2,i] … are denoted by D[√2], D[i√2], D[i]"). We prove each equality.
+
+  (Agreed 2026-12-06.)
 
 ## Issues found in the paper
 
