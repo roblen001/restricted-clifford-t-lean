@@ -10,6 +10,11 @@ Changes from the paper that we agreed on, proofs the paper omits that we wrote o
   - The induction hypothesis only needs V″ = W″/√2^{q″} for one odd q″. The Lean proof gets it by tracking the exponent: the step multiplies V only by matrices with entries in D (products of generators from (2), and the conjugate transpose of one such product), and each multiplication changes the exponent by an even number.
 
   The Lean proof uses Lemma 5.7 only in the base case n = 1. (Agreed 2026-12-03.)
+- **Corollary 4.5, Propositions 4.6, 4.8 and 4.9 on 0 qubits: direct circuits for the phase generators.** The paper builds every generator with Corollary 4.3, which needs at least one control wire beyond the qubits W acts on (see the Corollary 4.3 issue below, which also covers the 1-qubit cases). On 0 qubits the only generators are the phases (−1)_[a] = [−1] and i_[a] = [i], and the paper does not say how to build them. With one clean ancilla, the circuit must apply −I or iI to that single wire. The Lean proofs use:
+  - −I = ZXZX, with Z = HXH for Corollary 4.5 and Proposition 4.8, and Z = F⁶XF² for Proposition 4.9 (which follows from the paper's identity F⁶·CX·F² = CZ);
+  - iI = XSXS for Proposition 4.6, and so also for Corollary 4.7.
+
+  The statements are the paper's; only these proof steps are ours. (Agreed 2026-12-06.)
 
 ## Omitted proofs, written by us
 
@@ -67,6 +72,7 @@ The paper states these results without proofs, or only says they are similar to 
   - **The fix.** Swapping S and S† (S first, S† after (ωH)†) gives exactly CS ⊗ I. Applying the printed circuit three times also works, since (CS†)³ = CS. Swapping only ωH and (ωH)† does not work. We checked all of this numerically on every basis state.
   - **The paper's results are not affected.** The corrected circuit uses the same gates.
   - **In Lean.** Proposition 4.6 is stated as in the paper and proved with the circuit with S and S† swapped. (Agreed 2026-12-05.)
+- **Proposition 4.9, proof: "(ZXF)^2" is missing "= I".** The proof reads "by first noting that (ZXF)^2 and X(ZXF)X(ZXF)X = ZXF". The appendix lemma on the two-level ZXF gate states both facts in full: (ZXF)² = I and X(ZXF)X(ZXF)X = ZXF. We checked both numerically. The Lean proof doesn't use them: it verifies the paper's CF circuit directly. (Agreed 2026-12-06.)
 - **Lemma 5.3, proof: "q > 1" should be q ≥ 1, and q should be lde₂(v).** The proof begins "Write v as v = u/2^q where u ∈ ℤⁿ and q > 1". This has two problems.
   - **q > 1 leaves out lde₂(v) = 1.** The lemma's hypothesis lde₂(v) > 0 allows lde₂(v) = 1, which "q > 1" excludes. For example, v = (½, ½, ½, ½) is a unit vector over D with lde₂(v) = 1. The argument itself works for q = 1, since 4¹ ≡ 0 (mod 4).
   - **q is never tied to lde₂(v).** Neither eq. (3) nor Def 3.8 makes q the least exponent, and unlike Lemma 5.1's proof ("q = lde₂(v)"), Lemma 5.3's proof doesn't say so either. The argument shows that q − 1 is an exponent of v′, which gives lde₂(v′) < lde₂(v) only when q = lde₂(v). For example, writing v = (½, ½, ½, ½) as (2, 2, 2, 2)/2² gives no odd entries, so no generators are applied, and lde₂(v′) = lde₂(v) = 1.
