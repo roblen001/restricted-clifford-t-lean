@@ -90,8 +90,8 @@ Readings (agreed):
 * "V can be exactly represented by an n-qubit circuit over G" is
   `∃ m, RepresentsClean G n m V`: a circuit over G on n + m wires, m clean ancillas.
 * "a single ancilla suffices" is `RepresentsClean G n 1 V`.
-* The cited results E2 (`GrayCode`) and E3 (`BBC95`) are hypotheses (`Spec/Assumptions.lean`),
-  discharged by the theorems `gray_code` and `bbc95` above.
+* The cited results E2 (`GrayCode`) and E3 (`BBC95`) (`Spec/Assumptions.lean`) are used in the
+  proofs. They are proved as `gray_code` and `bbc95` above, so they are not hypotheses here.
 -/
 
 /- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H⊗H} if
@@ -99,7 +99,7 @@ Readings (agreed):
     circuit for V."
 -/
 -- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (NOTES.md).
-theorem cor_5_6 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_6 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
       V ∈ unitaryOver D n) ∧
@@ -112,7 +112,7 @@ theorem cor_5_6 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
     matrix W and some q ∈ ℕ. Moreover, a single ancilla always suffices to construct a
     circuit for V."
 -/
-theorem cor_5_11 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_11 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
       (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
@@ -126,7 +126,7 @@ theorem cor_5_11 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
     {X, CX, CCX, H, CH} if and only if V ∈ U_{2ⁿ}(D[√2]). Moreover, a single ancilla always
     suffices to construct a circuit for V."
 -/
-theorem cor_5_16 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_16 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
       V ∈ unitaryOver DSqrt2 n) ∧
@@ -138,7 +138,7 @@ theorem cor_5_16 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
     only if V ∈ U_{2ⁿ}(D[i√2]). Moreover, a single ancilla always suffices to construct a
     circuit for V."
 -/
-theorem cor_5_21 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_21 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
       V ∈ unitaryOver DISqrt2 n) ∧
@@ -150,7 +150,7 @@ theorem cor_5_21 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
     and only if V ∈ U_{2ⁿ}(D[i]). Moreover, a single ancilla always suffices to construct a
     circuit for V."
 -/
-theorem cor_5_27 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_27 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
       V ∈ unitaryOver DI n) ∧
@@ -163,7 +163,7 @@ theorem cor_5_27 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
     ℤ[i] and some q ∈ ℕ. Moreover, a single ancilla always suffices to construct a circuit
     for V."
 -/
-theorem cor_5_31 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_5_31 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
       (V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ ∧
@@ -183,7 +183,7 @@ theorem cor_5_31 (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
 -/
 -- One theorem per item, each with its single-ancilla part. In (i), n ≥ 1 is added to the
 -- single-ancilla part, as in Corollary 5.6 (NOTES.md).
-theorem thm_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem thm_intro_i (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
       V ∈ unitaryOver Zhalf n) ∧
@@ -191,7 +191,7 @@ theorem thm_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n 1 V) := by
   sorry
 
-theorem thm_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem thm_intro_ii (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n m V) ↔
       V ∈ unitaryOver ZinvSqrt2 n) ∧
@@ -199,7 +199,7 @@ theorem thm_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨2, CH⟩} n 1 V) := by
   sorry
 
-theorem thm_intro_iii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem thm_intro_iii (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n m V) ↔
       V ∈ unitaryOver ZinvISqrt2 n) ∧
@@ -207,7 +207,7 @@ theorem thm_intro_iii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
   sorry
 
-theorem thm_intro_iv (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem thm_intro_iv (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) ↔
       V ∈ unitaryOver ZhalfI n) ∧
@@ -223,7 +223,7 @@ theorem thm_intro_iv (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
           some q ∈ ℕ.
     Moreover, in (i) and (ii), a single ancilla is sufficient."
 -/
-theorem cor_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_intro_i (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n m V) ↔
       ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
@@ -232,7 +232,7 @@ theorem cor_intro_i (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩} n 1 V) := by
   sorry
 
-theorem cor_intro_ii (hGray : GrayCode) (hBBC : BBC95) (n : ℕ)
+theorem cor_intro_ii (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) ↔
       ∃ (q : ℕ) (W : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
