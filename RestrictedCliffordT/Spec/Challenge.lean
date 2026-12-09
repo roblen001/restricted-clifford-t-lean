@@ -72,13 +72,26 @@ theorem thm_5_30 (n : ℕ) (V : Matrix (Fin n) (Fin n) ℂ)
 theorem gs13_permutations : GS13Permutations := by
   sorry
 
+/- E2, the Gray code construction ([NC, Sec. 4.5.2]) used in the proof of Proposition 4.1
+   (stated and quoted in `Spec/Assumptions.lean`). It is proved, not assumed.
+-/
+theorem gray_code : GrayCode := by
+  sorry
+
+/- E3, the result of [BBC95] used in the proof of Proposition 4.1 (stated and quoted in
+   `Spec/Assumptions.lean`). It is proved, not assumed.
+-/
+theorem bbc95 : BBC95 := by
+  sorry
+
 /-! ## Circuit characterizations (§5 corollaries and §1)
 
 Readings (agreed):
 * "V can be exactly represented by an n-qubit circuit over G" is
   `∃ m, RepresentsClean G n m V`: a circuit over G on n + m wires, m clean ancillas.
 * "a single ancilla suffices" is `RepresentsClean G n 1 V`.
-* The cited results E2 (`GrayCode`) and E3 (`BBC95`) are hypotheses (`Spec/Assumptions.lean`).
+* The cited results E2 (`GrayCode`) and E3 (`BBC95`) are hypotheses (`Spec/Assumptions.lean`),
+  discharged by the theorems `gray_code` and `bbc95` above.
 -/
 
 /- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H⊗H} if

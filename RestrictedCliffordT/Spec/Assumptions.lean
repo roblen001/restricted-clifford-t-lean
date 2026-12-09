@@ -6,10 +6,12 @@ import RestrictedCliffordT.Spec.Circuits
 
 Results from other papers that the paper cites without proof. Each one is a `def … : Prop`.
 
-* E1 ([GS13], permutations) is proved: `Challenge.lean` states it as a theorem, so
-  `lake comparator` checks the statement.
-* E2 (Gray code) and E3 ([BBC95]) are not proved. They are passed as hypotheses to the
-  theorems that use them, so `#print axioms` stays clean.
+All three are proved: `Challenge.lean` states each one as a theorem (`gs13_permutations`,
+`gray_code`, `bbc95`), so `lake comparator` checks the statements.
+
+* E1 ([GS13], permutations) is used inside the proof of Proposition 4.1.
+* E2 (Gray code) and E3 ([BBC95]) are passed as hypotheses to the theorems that use them.
+  `gray_code` and `bbc95` discharge those hypotheses.
 -/
 
 /- E1. From the proof of Proposition 4.1: "By the Giles-Selinger algorithm [GS13] restricted

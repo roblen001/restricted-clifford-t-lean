@@ -6,6 +6,8 @@ import RestrictedCliffordT.Solution.SuperGaussian
 import RestrictedCliffordT.Solution.SuperIntegral
 import RestrictedCliffordT.Solution.Permutations
 import RestrictedCliffordT.Solution.Characterizations
+import RestrictedCliffordT.Solution.BBC95
+import RestrictedCliffordT.Solution.GrayCode
 
 /-!
 # Solution (machine-checked)
@@ -154,6 +156,24 @@ theorem gs13_permutations : GS13Permutations := by
   rw [Matrix.permMatrix_mulVec, hσ]
 
 #print axioms gs13_permutations
+
+/-! ## E2: two-level X gates from Gray codes ([NC, Sec. 4.5.2]) -/
+
+open Sol in
+/-- E2: the Gray code construction ([NC, Sec. 4.5.2]) used in the proof of Proposition 4.1
+(p. 7). See `Solution/GrayCode.lean`. -/
+theorem gray_code : GrayCode := multiLevel_X_mem_gray
+
+#print axioms gray_code
+
+/-! ## E3: CᵏX with one dirty ancilla ([BBC95]) -/
+
+open Sol in
+/-- E3: the result of [BBC95] used in the proof of Proposition 4.1 (p. 7). Proved by repeated
+use of [BBC95], Lemma 7.3 (see `Solution/BBC95.lean`). -/
+theorem bbc95 : BBC95 := representsDirty_ctrlX
+
+#print axioms bbc95
 
 /-! ## Circuit characterizations (§5 corollaries and §1) -/
 
