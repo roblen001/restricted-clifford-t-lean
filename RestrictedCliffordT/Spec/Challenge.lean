@@ -90,6 +90,8 @@ Readings (agreed):
 * "V can be exactly represented by an n-qubit circuit over G" is
   `∃ m, RepresentsClean G n m V`: a circuit over G on n + m wires, m clean ancillas.
 * "a single ancilla suffices" is `RepresentsClean G n 1 V`.
+* "V can be exactly represented by an ancilla-free n-qubit circuit over G" is
+  `RepresentsClean G n 0 V`: a circuit over G on the n wires alone, with m = 0 ancillas.
 * The cited results E2 (`GrayCode`) and E3 (`BBC95`) (`Spec/Assumptions.lean`) are used in the
   proofs. They are proved as `gray_code` and `bbc95` above, so they are not hypotheses here.
 -/
@@ -146,6 +148,14 @@ theorem cor_5_21 (n : ℕ)
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 1 V) := by
   sorry
 
+/- "Let n ≥ 4. A matrix V ∈ U_{2ⁿ}(D[i√2]) can be exactly represented by an ancilla-free
+    n-qubit circuit over {X, CX, CCX, F} if and only if det V = 1."
+-/
+theorem cor_5_22 (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DISqrt2 n) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔ V.det = 1 := by
+  sorry
+
 /- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, ωH, S} if
     and only if V ∈ U_{2ⁿ}(D[i]). Moreover, a single ancilla always suffices to construct a
     circuit for V."
@@ -156,6 +166,14 @@ theorem cor_5_27 (n : ℕ)
       V ∈ unitaryOver DI n) ∧
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n m V) →
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
+
+/- "Let n ≥ 4. A matrix V ∈ U_{2ⁿ}(D[i]) can be exactly represented by an ancilla-free
+    n-qubit circuit over {X, CX, CCX, ωH, S} if and only if det V = 1."
+-/
+theorem cor_5_28 (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DI n) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔ V.det = 1 := by
   sorry
 
 /- "A matrix V can be exactly represented by an n-qubit circuit over {X, CX, CCX, H, S} if
@@ -239,4 +257,48 @@ theorem cor_intro_ii (n : ℕ)
         (∀ i j, W i j ∈ ZI) ∧ V = (1 / (Real.sqrt 2 : ℂ) ^ q) • W) ∧
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n m V) →
       RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, H⟩, ⟨1, S⟩} n 1 V) := by
+  sorry
+
+/- §1, Corollary: "Let n ≥ 4. A 2ⁿ × 2ⁿ unitary matrix V can be exactly represented by an
+    n-qubit ancilla-free circuit over
+      (i) {X, CX, CCX, F} if and only if V ∈ U_{2ⁿ}(ℤ[1/i√2]) and det V = 1, and
+      (ii) {X, CX, CCX, ωH, S} if and only if V ∈ U_{2ⁿ}(ℤ[1/2,i]) and det V = 1.
+    In (i) and (ii), the requirement that det V = 1 can be dropped for n < 4."
+-/
+-- One theorem per item for n ≥ 4. The last sentence (n < 4) has no proof in the paper and does
+-- not hold in every case (NOTES.md): it holds for (i) with 1 ≤ n ≤ 3 and for (ii) with n = 1,
+-- and fails for (ii) with n = 2, 3 and for n = 0. Those cases are stated after these two.
+theorem cor_intro_anc_free_i (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔
+      V ∈ unitaryOver ZinvISqrt2 n ∧ V.det = 1 := by
+  sorry
+
+theorem cor_intro_anc_free_ii (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔
+      V ∈ unitaryOver ZhalfI n ∧ V.det = 1 := by
+  sorry
+
+-- The last sentence, (i) with 1 ≤ n ≤ 3: the requirement det V = 1 is dropped.
+theorem cor_intro_anc_free_i_small (n : ℕ) (hn1 : 1 ≤ n) (hn : n < 4)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔
+      V ∈ unitaryOver ZinvISqrt2 n := by
+  sorry
+
+-- The last sentence, (ii) with n = 1: the requirement det V = 1 is dropped.
+theorem cor_intro_anc_free_ii_one (n : ℕ) (hn : n = 1)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔
+      V ∈ unitaryOver ZhalfI n := by
+  sorry
+
+-- The last sentence fails for (ii) with n = 2 and n = 3: diag(i, 1, …, 1) is a unitary over
+-- ℤ[1/2,i] with no ancilla-free circuit (every gate on 2 or 3 wires has determinant ±1).
+theorem cor_intro_anc_free_ii_counter (n : ℕ) (hn : n = 2 ∨ n = 3) :
+    Matrix.diagonal (fun j : Fin (2 ^ n) => if (j : ℕ) = 0 then Complex.I else 1) ∈
+        unitaryOver ZhalfI n ∧
+      ¬ RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0
+        (Matrix.diagonal (fun j : Fin (2 ^ n) => if (j : ℕ) = 0 then Complex.I else 1)) := by
   sorry

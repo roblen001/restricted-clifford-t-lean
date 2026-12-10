@@ -15,6 +15,13 @@ Changes from the paper that we agreed on, proofs the paper omits that we wrote o
   - iI = XSXS for Proposition 4.6, and so also for Corollary 4.7.
 
   The statements are the paper's; only these proof steps are ours. (Agreed 2026-12-06.)
+- **Corollaries 5.22 and 5.28, "if" direction: Theorems 5.20 and 5.26 are reused instead of redoing the column reduction.** The paper reruns the column-reduction lemmas (5.17–5.19, resp. 5.24–5.25) with a substitution table, so that every step uses a two-level operator of determinant 1 that has an ancilla-free circuit (Appendix A): FZ, ZF, XZ, ZX for D[i√2], and iX, iZ, ωSH, ωHS for D[i]. A diagonal matrix D is left over and then cleared. The "only if" direction (every gate has determinant 1 when n ≥ 4) is the paper's. Our "if" direction:
+  - By Theorem 5.20 (resp. 5.26), V is a product of generators from (9) (resp. (10)); inverses are written as powers.
+  - Each generator is a diagonal matrix times one of the operators above, or is diagonal: X_[a,b] = Z_[a,b]·ZX_[a,b] and F_[a,b] = Z_[a,b]·ZF_[a,b], while (−1)_[a] is diagonal; X_[a,b] = (−i)_[a,b]·iX_[a,b] and ωH_[a,b] = S³_[a,b]·ωSH_[a,b], while i_[a] is diagonal.
+  - Conjugating one of the operators by a diagonal matrix of units gives a product of the operators, for example Z·XZ·Z = ZX, Z·FZ·Z = ZF, S·iX·S† = ZX = iZ·(iX)³ and S·ωHS·S† = ωSH. So all diagonal factors can be moved to the left: V = D·A, where A is a product of the operators.
+  - A has determinant 1, so det D = det V = 1, and D is cleared to I as in the paper's last step.
+
+  Reason: Theorems 5.20 and 5.26 are already formalized, so this avoids re-proving two sets of reduction lemmas; the ingredients (Appendix A, determinants, clearing D) are the paper's. (Agreed 2026-12-10.)
 
 ## Omitted proofs, written by us
 
@@ -48,6 +55,11 @@ The paper states these results without proofs, or only says they are similar to 
   - **The §1 statements** follow from the corollaries once the rings are identified: ℤ[1/2] = D, ℤ[1/√2] = D[√2], ℤ[1/(i√2)] = D[i√2] and ℤ[1/2, i] = D[i]. The paper states these in §1 ("we wrote D for the ring ℤ[1/2] so that the rings ℤ[1/√2], ℤ[1/i√2], ℤ[1/2,i] … are denoted by D[√2], D[i√2], D[i]"). We prove each equality.
 
   (Agreed 2026-12-06.)
+- **§1 ancilla-free Corollary, last sentence, where it holds: (i) for 1 ≤ n ≤ 3 and (ii) for n = 1.** The paper says "In (i) and (ii), the requirement that det V = 1 can be dropped for n < 4" and gives no proof. (For the cases where it fails, see the issue below.)
+  - **(i), 1 ≤ n ≤ 3.** Theorem 5.20 writes V as a product of generators from (9), so it is enough to build each generator without ancillas. With k = n − 1 ≤ 2 controls, CᵏX, CᵏZ and CᵏF all have ancilla-free circuits over {X, CX, CCX, F}. X, CX and CCX are gates. CᵏZ is CᵏX with F² before it and F⁶ after it on the target. CF is the circuit from Proposition 4.9. CCF = CCZ · C²(ZF), with C²(ZF) built as in Appendix A.1. Conjugating by two-level X gates moves each one to any pair of levels, and (−1)_[a] = Z_[b,a] for any b ≠ a.
+  - **(ii), n = 1.** Theorem 5.26 writes V as a product of generators. On one qubit these are S, X and ωH, conjugated by X where needed.
+
+  (Agreed 2026-12-10.)
 
 ## Issues found in the paper
 
@@ -116,3 +128,8 @@ The paper states these results without proofs, or only says they are similar to 
   - **The characterization itself still holds for n = 0.** V = [−1] is exactly represented with two clean ancillas: X₀ (H⊗H) X₀ (H⊗H) X₀ sends |00⟩ to −|00⟩.
   - **The other corollaries are not affected.** For n = 0 their gate sets reach every allowed phase on one wire: XHXHX = diag(−1, 1) for Corollaries 5.11, 5.16 and 5.31, F²XF² = diag(−1, 1) for Corollary 5.21, and powers of XSX for Corollary 5.27.
   - The Lean statements of Corollary 5.6 and Theorem* (i) add n ≥ 1 only to the "single ancilla" part. The "if and only if" is stated for every n, and its n = 0 case is proved with the two-ancilla circuit, which the paper does not give. (Agreed 2026-12-04.)
+- **§1 ancilla-free Corollary: "the requirement that det V = 1 can be dropped for n < 4" is false for (ii) with n = 2, 3, and for n = 0.**
+  - **(ii), n = 2 and n = 3.** Placing a k-qubit gate g on w wires gives a matrix of determinant det(g)^(2^(w−k)). Here det X = det CX = det CCX = −1, det ωH = −i and det S = i. So on 2 or 3 wires every gate, and hence every circuit, has determinant ±1. But diag(i, 1, …, 1) is a unitary over ℤ[1/2, i] with determinant i, so it has no ancilla-free circuit. This agrees with Appendix A.2, which says that for n = 2 the two-level ωSH and ωHS operators "can be represented if CS is appended to the gate list".
+  - **n = 0.** No gate fits on 0 wires, so the only matrix an ancilla-free circuit represents is [1]. But [−1] is a unitary over both rings, and [i] is one over ℤ[1/2, i].
+  - The Lean statements prove the true cases (see the omitted-proofs entry above) and the counterexample for (ii) with n = 2, 3. The n = 0 case is only noted here; it is not formalized. (Agreed 2026-12-10.)
+- **Appendix A.1, the two-level XZ proposition: the circuit as drawn gives ZX.** In time order, the target wire sees Cⁿ⁻²X, then CF², then Cⁿ⁻²X, then CF⁶. With every control set to 1 this is F⁶ X F² X = Z·X = ZX, not XZ. We checked this numerically, and Lean confirms it. The results are not affected: the circuit is a circuit for two-level ZX, and XZ = (ZX)³. The Lean proof uses it that way. This is the same kind of slip as the Proposition 4.6 CS circuit. (Agreed 2026-12-10.)

@@ -52,7 +52,7 @@
 3|9|step|done,omit|Lemma 5.19  ✓|unit vector → eⱼ|proof omitted; base case ±eⱼ|1
 3|10|sthm|done,omit|Theorem 5.20  ✓|G₁⋯G_ℓ V = I, V over D[i√2]|proof omitted; column recursion|1
 3|11|sthm|c,done,omit|Corollary 5.21  ✓|{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])|uses: Thm 5.20, Prop 4.9|1
-3|12|sthm|c,issue|Corollary 5.22|n ≥ 4: ancilla-free ⇔ det V = 1|"i^m eⱼ"; uses 5.17–5.19, App A.1|1
+3|12|sthm|c,done|Corollary 5.22  ✓|n ≥ 4: ancilla-free ⇔ det V = 1|"if" reuses Thm 5.20 (NOTES.md); App A.1|1
 4|0|sdef|done|Eq. (10) generators  ✓|i[a], X[a,b], ωH[a,b]|in Spec/Generators.lean|0
 4|1|step|done|Form (11)  ✓|V = W/(1+i)^q, W over ℤ[i]|equivalence with W/2^q is shown|0
 4|2|step|done,issue|Lemma 5.23  ✓|ωH i^{m₁}i^{m₂}: ≡ 0 (mod 1+i)|proof says "u₁, u₂ ∈ ℤ"; uses Prop 3.6|0
@@ -60,24 +60,24 @@
 4|4|step|done,omit|Lemma 5.25  ✓|unit vector → eⱼ|proof omitted; base case iᵐ eⱼ|1
 4|5|sthm|done,omit|Theorem 5.26  ✓|G₁⋯G_ℓ V = I, V over D[i]|proof omitted; column recursion|1
 4|6|sthm|c,done,omit|Corollary 5.27  ✓|{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])|uses: Thm 5.26, Prop 4.6|1
-4|7|sthm|c|Corollary 5.28|n ≥ 4: ancilla-free ⇔ det V = 1|uses: 5.23–5.25, App A.2|1
+4|7|sthm|c,done|Corollary 5.28  ✓|n ≥ 4: ancilla-free ⇔ det V = 1|"if" reuses Thm 5.26 (NOTES.md); App A.2|1
 4|8|sdef|done|Eq. (13) generators  ✓|(10) plus ωIₙ|in Spec/Generators.lean|0
 4|9|step|done,omit,issue|Lemma 5.29  ✓|exponents of V ≠ 0 agree mod 2|proof omitted; needs √2 irrational|0
 4|10|sthm|done|Theorem 5.30  ✓|V = W/√2^q, W over ℤ[i] ⇒ G…V = I|uses: Thm 5.26 (ωIₙ if q odd)|1
 4|11|sthm|c,done,omit|Corollary 5.31  ✓|{X,CX,CCX,H,S} ⇔ V = W/√2^q|uses: Thm 5.30, Cor 4.7|1
-5|0|sdef|c|Appendix A gates|XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS|needed for Cor 5.22, 5.28|0
-5|1|step|c|Lemma A.1|two-level X, Z over {…,F}, 1 dirty|uses: [BBC95]|0
-5|2|step|c|Lemma A.2|two-level ZXF, 1 dirty ancilla|uses: (ZXF)² = I|1
-5|3|step|c|Proposition A.3|two-level XZ, no ancilla|uses: Lemma A.1|0
-5|4|step|c|Proposition A.4|two-level FZ and ZF, no ancilla|uses: Lemma A.2, Prop A.3|1
-5|5|step|c|Lemma A.5|two-level X, Z over {…,ωH,S}, 1 dirty|uses: [BBC95]|0
-5|6|step|c|Lemma A.6|two-level S, two dirty ancillas|deps in circuit diagrams|1
-5|7|step|c|Proposition A.7|two-level iX, no ancilla|deps in circuit diagrams|1
-5|8|step|c|Proposition A.8|two-level iZ, no ancilla|uses: Prop A.7|1
-5|9|step|c|Proposition A.9|two-level ωSH, ωHS (n ≠ 2)|n = 2 needs CS added|0
+5|0|sdef|c,done|Appendix A gates  ✓|XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS|needed for Cor 5.22, 5.28|0
+5|1|step|c,done|Lemma A.1  ✓|two-level X, Z over {…,F}, 1 dirty|uses: [BBC95]|0
+5|2|step|c,done|Lemma A.2  ✓|two-level ZXF, 1 dirty ancilla|uses: (ZXF)² = I|1
+5|3|step|c,done,issue|Proposition A.3  ✓|two-level XZ, no ancilla|circuit as drawn gives ZX; XZ = (ZX)³|0
+5|4|step|c,done|Proposition A.4  ✓|two-level FZ and ZF, no ancilla|uses: Lemma A.2, Prop A.3|1
+5|5|step|c,done|Lemma A.5  ✓|two-level X, Z over {…,ωH,S}, 1 dirty|uses: [BBC95]|0
+5|6|step|c|Lemma A.6|two-level S, two dirty ancillas|not needed: A.7 with 1 control on S; CS by Prop 4.6|1
+5|7|step|c,done|Proposition A.7  ✓|two-level iX, no ancilla|deps in circuit diagrams|1
+5|8|step|c,done|Proposition A.8  ✓|two-level iZ, no ancilla|uses: Prop A.7|1
+5|9|step|c,done|Proposition A.9  ✓|two-level ωSH, ωHS (n ≠ 2)|n = 2 needs CS added|0
 6|0|sthm|c,done,issue|Theorem* (§1)  ✓|(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)|restates Cor 5.6, 5.16, 5.21, 5.27|0
 6|1|sthm|c,done|Corollary* (§1)  ✓|{…,H} and {…,H,S} ⇔ W/√2^q|restates Cor 5.11, 5.31|0
-6|2|sthm|c,issue|Corollary* (§1), ancilla-free|n ≥ 4: (iii), (iv) ⇔ det V = 1|"can be dropped for n &lt; 4": no proof|0
+6|2|sthm|c,done,issue,omit|Corollary* (§1), ancilla-free  ✓|n ≥ 4: (iii), (iv) ⇔ det V = 1|n &lt; 4: false for (ii) at n = 2, 3 and at n = 0|0
 6|3|note||Figure 1 lattice|inclusions; "and no further" claims|not proved in the paper|0
 6|4|note|done|§2 Overview: column recursion  ✓|Giles–Selinger column recursion|generic: Solution/Framework.lean|0
 6|5|ext||D[ω] = ℤ[1/√2, i] case|full Clifford+T ([KMM], [GS13])|cited only; out of scope|0

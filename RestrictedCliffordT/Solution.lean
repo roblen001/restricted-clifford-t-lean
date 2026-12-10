@@ -8,6 +8,7 @@ import RestrictedCliffordT.Solution.Permutations
 import RestrictedCliffordT.Solution.Characterizations
 import RestrictedCliffordT.Solution.BBC95
 import RestrictedCliffordT.Solution.GrayCode
+import RestrictedCliffordT.Solution.AncillaFreeChar
 
 /-!
 # Solution (machine-checked)
@@ -280,6 +281,16 @@ theorem cor_5_21 (n : ℕ)
 #print axioms cor_5_21
 
 open Sol in
+/-- Corollary 5.22 (p. 14). "Only if" as in the paper; "if" reuses Theorem 5.20 and the
+Appendix A.1 circuits (NOTES.md, Deviations). -/
+theorem cor_5_22 (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DISqrt2 n) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔ V.det = 1 :=
+  cor_5_22_sol n hn V hV
+
+#print axioms cor_5_22
+
+open Sol in
 /-- Corollary 5.27 (p. 16). The paper gives no proof: Theorem 5.26 and Proposition 4.6. -/
 theorem cor_5_27 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
@@ -298,6 +309,16 @@ theorem cor_5_27 (n : ℕ)
   exacts [MatIn_X, MatIn_CX, MatIn_CCX, omegaH_DI, MatIn_S_DI]
 
 #print axioms cor_5_27
+
+open Sol in
+/-- Corollary 5.28 (p. 16). "Only if" as in the paper; "if" reuses Theorem 5.26 and the
+Appendix A.2 circuits (NOTES.md, Deviations). -/
+theorem cor_5_28 (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DI n) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔ V.det = 1 :=
+  cor_5_28_sol n hn V hV
+
+#print axioms cor_5_28
 
 open Sol in
 /-- Corollary 5.31 (p. 16). The paper gives no proof: Theorem 5.30 and Corollary 4.7. -/
@@ -405,3 +426,56 @@ theorem cor_intro_ii (n : ℕ)
   exact ⟨⟨fun h => (hiff.1 h).2, fun h => hiff.2 ⟨hV, h⟩⟩, hone⟩
 
 #print axioms cor_intro_ii
+
+open Sol in
+/-- §1, Corollary (p. 2), ancilla-free, item (i) for n ≥ 4: Corollary 5.22, with
+ℤ[1/i√2] = D[i√2]. -/
+theorem cor_intro_anc_free_i (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔
+      V ∈ unitaryOver ZinvISqrt2 n ∧ V.det = 1 :=
+  cor_intro_anc_free_i_sol n hn V hV
+
+#print axioms cor_intro_anc_free_i
+
+open Sol in
+/-- §1, Corollary (p. 2), ancilla-free, item (ii) for n ≥ 4: Corollary 5.28, with
+ℤ[1/2, i] = D[i]. -/
+theorem cor_intro_anc_free_ii (n : ℕ) (hn : 4 ≤ n)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔
+      V ∈ unitaryOver ZhalfI n ∧ V.det = 1 :=
+  cor_intro_anc_free_ii_sol n hn V hV
+
+#print axioms cor_intro_anc_free_ii
+
+open Sol in
+/-- §1, Corollary (p. 2), last sentence, item (i) with 1 ≤ n ≤ 3. The paper gives no proof. -/
+theorem cor_intro_anc_free_i_small (n : ℕ) (hn1 : 1 ≤ n) (hn : n < 4)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔
+      V ∈ unitaryOver ZinvISqrt2 n :=
+  cor_intro_anc_free_i_small_sol n hn1 hn V hV
+
+#print axioms cor_intro_anc_free_i_small
+
+open Sol in
+/-- §1, Corollary (p. 2), last sentence, item (ii) with n = 1. The paper gives no proof. -/
+theorem cor_intro_anc_free_ii_one (n : ℕ) (hn : n = 1)
+    (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
+    RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔
+      V ∈ unitaryOver ZhalfI n :=
+  cor_intro_anc_free_ii_one_sol n hn V hV
+
+#print axioms cor_intro_anc_free_ii_one
+
+open Sol in
+/-- §1, Corollary (p. 2), last sentence: false for item (ii) with n = 2 and n = 3. -/
+theorem cor_intro_anc_free_ii_counter (n : ℕ) (hn : n = 2 ∨ n = 3) :
+    Matrix.diagonal (fun j : Fin (2 ^ n) => if (j : ℕ) = 0 then Complex.I else 1) ∈
+        unitaryOver ZhalfI n ∧
+      ¬ RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0
+        (Matrix.diagonal (fun j : Fin (2 ^ n) => if (j : ℕ) = 0 then Complex.I else 1)) :=
+  cor_intro_anc_free_ii_counter_sol n hn
+
+#print axioms cor_intro_anc_free_ii_counter
