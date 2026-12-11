@@ -100,7 +100,7 @@ Readings (agreed):
     and only if V ∈ U_{2ⁿ}(D). Moreover, a single ancilla always suffices to construct a
     circuit for V."
 -/
--- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (FINDINGS.md, I9).
+-- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (FINDINGS.md, I10).
 theorem cor_5_6 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
@@ -200,7 +200,7 @@ theorem cor_5_31 (n : ℕ)
     where ω = e^{iπ/4} and F ∝ √H. Moreover, in (i)-(iv), a single ancilla is sufficient."
 -/
 -- One theorem per item, each with its single-ancilla part. In (i), n ≥ 1 is added to the
--- single-ancilla part, as in Corollary 5.6 (FINDINGS.md, I9).
+-- single-ancilla part, as in Corollary 5.6 (FINDINGS.md, I10).
 theorem thm_intro_i (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔

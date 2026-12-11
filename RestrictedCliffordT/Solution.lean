@@ -182,7 +182,7 @@ theorem bbc95 : BBC95 := representsDirty_ctrlX
 open Sol in
 /-- Corollary 5.6 (p. 10). The paper gives no proof (see `Solution/Characterizations.lean`).
 The single-ancilla part has n ≥ 1, and the case n = 0 of the "if" direction uses two clean
-ancillas (FINDINGS.md, I9). -/
+ancillas (FINDINGS.md, I10). -/
 theorem cor_5_6 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
@@ -204,7 +204,7 @@ theorem cor_5_6 (n : ℕ)
       (fun _ hg => generatorsDyadicRing_order hg) hV.1 (thm_5_5 _ V hV.1 hV.2)
   refine ⟨⟨fun ⟨m, h⟩ => honly m h, fun hV => ?_⟩, fun hn ⟨m, h⟩ => hif hn (honly m h)⟩
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · -- n = 0: Theorem 5.5 and the two-ancilla circuit for [−1] (FINDINGS.md, I9)
+  · -- n = 0: Theorem 5.5 and the two-ancilla circuit for [−1] (FINDINGS.md, I10)
     refine ⟨2, representsClean_of_generators (fun g hg => ?_)
       (fun _ hg => generatorsDyadicRing_order hg) hV.1
       (thm_5_5 _ V hV.1 hV.2)⟩

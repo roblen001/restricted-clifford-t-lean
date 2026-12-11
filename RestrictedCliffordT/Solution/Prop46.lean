@@ -6,7 +6,7 @@ import RestrictedCliffordT.Solution.DICase
 
 The paper's proof: by Corollary 4.3 it suffices to build CS and C(ωH) over
 {X, CX, CCX, ωH, S} with at most one dirty ancilla, using the two circuit identities of the
-proof. The CS circuit is used with S and S† swapped: as printed it gives CS† (FINDINGS.md, I6).
+proof. The CS circuit is used with S and S† swapped: as printed it gives CS† (FINDINGS.md, I7).
 S† = S³ and (ωH)† = (ωH)⁷ are circuits over the gate set. For i_[a], X_[a,b] and ωH_[a,b] on
 fewer qubits than Corollary 4.3 needs (FINDINGS.md, I4), the direct circuits are used.
 -/
@@ -162,7 +162,7 @@ lemma placed_iGate {w : ℕ} (a : Fin 0 ↪ Fin w) :
   · rw [bv_placed_of_not_agree _ _ (fun h => hxy (hag.1 h)), bv_smul, bv_one, ite_eq_right hxy,
       mul_zero]
 
-/-- The paper's first identity, with S and S† swapped (FINDINGS.md, I6): CS ⊗ I as the circuit, in
+/-- The paper's first identity, with S and S† swapped (FINDINGS.md, I7): CS ⊗ I as the circuit, in
 time order, S, CCX, ωH, CCX, (ωH)†, S†, CCX, the one-wire gates acting on the third wire (the
 dirty ancilla). Here CS = C²i on the first two wires. -/
 lemma cs_circuit :
@@ -302,7 +302,8 @@ lemma iGate_eq_S_mL {N : ℕ} (a : Fin 1 ↪ Fin N) (b : Fin N) (hb : b ≠ a 0)
 
 /-- Proposition 4.6 (p. 8). The operators {i_[a], X_[a,b], ωH_[a,b]}, where a and b are distinct
 elements of [2ⁿ], can be exactly represented by quantum circuits over {X, CX, CCX, ωH, S}
-using at most one clean ancilla. -/
+using at most one clean ancilla.
+(The paper writes [n] for [2ⁿ]; see FINDINGS.md, I5.) -/
 theorem prop_4_6 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsDI (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesWS N k M := by

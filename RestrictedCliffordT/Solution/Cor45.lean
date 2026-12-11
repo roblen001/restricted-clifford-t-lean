@@ -9,7 +9,7 @@ The paper gives no proof. It follows from Proposition 4.4:
   {X, CX, CCX, H};
 * I_{2^{n−1}} ⊗ H is the gate H on the last wire.
 
-On 0 qubits, where Proposition 4.4 does not apply (FINDINGS.md, I5), the only generator is
+On 0 qubits, where Proposition 4.4 does not apply (FINDINGS.md, I6), the only generator is
 (−1)_[a] = [−1]. It is −I on the ancilla, and −I = Z X Z X with Z = H X H (FINDINGS.md, D3).
 -/
 
@@ -148,7 +148,8 @@ lemma negOne_dirty_mem :
 
 /-- Corollary 4.5 (p. 8). The operators {(−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d], I_{2^{n−1}} ⊗ H},
 where a, b, c, d are distinct elements of [2ⁿ], can be exactly represented by quantum circuits
-over {X, CX, CCX, H} using at most one clean ancilla. -/
+over {X, CX, CCX, H} using at most one clean ancilla.
+(The paper writes [n] for [2ⁿ]; see FINDINGS.md, I5.) -/
 theorem cor_4_5 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsSuperIntegral (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesH N k M := by

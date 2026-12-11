@@ -65,9 +65,10 @@ lemma omega1_mem {w : ℕ} (b : Fin 1 ↪ Fin w) :
 
 /-! ## Corollary 4.7 -/
 
-/-- Corollary 4.7 (p. 8). The operators {i_[a], X_[a,b], ωH_[a,b], ωI_n}, where a and b are
+/-- Corollary 4.7 (p. 8). The operators {i_[a], X_[a,b], ωH_[a,b], ωI_{2ⁿ}}, where a and b are
 distinct elements of [2ⁿ], can be exactly represented by quantum circuits over
-{X, CX, CCX, H, S} using at most one clean ancilla. -/
+{X, CX, CCX, H, S} using at most one clean ancilla.
+(The paper writes [n] for [2ⁿ] and ωI_n for ωI_{2ⁿ}; see FINDINGS.md, I5.) -/
 theorem cor_4_7 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsSuperGaussian (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesHS N k M := by

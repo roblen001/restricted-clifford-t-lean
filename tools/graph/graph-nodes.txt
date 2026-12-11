@@ -14,68 +14,68 @@
 1|0|sdef||Gates (§4 text)|−1, i, ω, P_ζ, Z, S, T, H, X, F|P_ζ, T: Lean only; F² = iH, F = SHTSHTSHSω⁻¹|0
 1|1|sdef||Gates (§4 text), continued|H⊗H, CH, CX, CCX, CⁿG, ωH|CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X|0
 1|2|sdef||Circuit model (§4 text)|circuits; n qubits; clean/dirty ancillas|in Spec/Circuits.lean|0
-1|3|ext||[GS13] Giles–Selinger|permutations via two-level X gates|E1: statement in Spec, proof in Lean|0
+1|3|ext||[GS13] Giles–Selinger|permutations via two-level X gates|E1: statement in Spec, proof in Lean|0|D6
 1|4|ext||[NC §4.5.2] Gray codes|two-level X from controlled X gates|E2: statement in Spec, proof in Lean|0
 1|5|ext||[BBC95] Barenco et al.|CⁿX with one dirty ancilla|E3: proved via their Lemma 7.3|0
 1|6|step||Prop 4.1  permutations|over {X,CX,CCX}, ≤ 1 dirty ancilla|uses: [GS13], [NC], [BBC95]|1
-1|7|step|issue|Prop 4.2  CW ⇒ CⁿW|one clean ancilla suffices|m = 0 not covered by the proof|0|I3
+1|7|step|issue|Prop 4.2  CW ⇒ CⁿW|one clean ancilla suffices|m = 0, n ≥ 3 not covered by the proof|0|I3
 1|8|step|issue|Cor 4.3  W[a…] from CW|ambient dimension 2^{n+m} implicit|uses: Prop 4.1, 4.2|1|I4
-1|9|step|issue|Prop 4.4  generators (2)|over {X,CX,CCX,H⊗H}, ≤ 1 clean|false for (−1)[a] on 0 qubits|1|I5
-1|10|step|omit|Cor 4.5  generators (5)|over {X,CX,CCX,H}|no proof given; uses Prop 4.4|1|P1, D3
-1|11|step|issue|Prop 4.6  generators (10)|over {X,CX,CCX,ωH,S}|CS circuit as drawn gives CS†|0|I6, D3
-1|12|step||Cor 4.7  generators (13)|over {X,CX,CCX,H,S}|uses: Prop 4.6, ω = SHSHSH|1
-1|13|step||Prop 4.8  generators (7)|over {X,CX,CCX,H,CH}|sketch; uses Prop 4.4, Cor 4.3|0|D3
-1|14|step|issue|Prop 4.9  generators (9)|over {X,CX,CCX,F}|"(ZXF)² and …" incomplete|0|I7, D3
+1|9|step|issue|Prop 4.4  generators (2)|over {X,CX,CCX,H⊗H}, ≤ 1 clean|false for (−1)[a] on 0 qubits|1|I5, I6
+1|10|step|omit|Cor 4.5  generators (5)|over {X,CX,CCX,H}|no proof given; uses Prop 4.4|1|I5, P1, D3
+1|11|step|issue|Prop 4.6  generators (10)|over {X,CX,CCX,ωH,S}|CS circuit as drawn gives CS†|0|I5, I7, D3
+1|12|step||Cor 4.7  generators (13)|over {X,CX,CCX,H,S}|uses: Prop 4.6, ω = SHSHSH|1|I5
+1|13|step||Prop 4.8  generators (7)|over {X,CX,CCX,H,CH}|sketch; uses Prop 4.4, Cor 4.3|0|I5, D3
+1|14|step|issue|Prop 4.9  generators (9)|over {X,CX,CCX,F}|"(ZXF)² and …" incomplete|0|I5, I8, D3
 2|0|sdef||Eq. (2) generators|(−1)[a], X[a,b], (H⊗H)[a,b,c,d]|in Spec/Generators.lean|0
 2|1|step||Lemma 5.1|n &lt; 4: unit vector → eⱼ|base case of Lemma 5.4|0
 2|2|step||Lemma 5.2|signs + H⊗H make 4 entries even|used by Lemma 5.3|0
-2|3|step|issue|Lemma 5.3|lde₂ &gt; 0 ⇒ lde₂ decreases|proof: q &gt; 1, q ≠ lde|1|I8
+2|3|step|issue|Lemma 5.3|lde₂ &gt; 0 ⇒ lde₂ decreases|proof: q &gt; 1, q ≠ lde|1|I9
 2|4|step||Lemma 5.4|unit vector → eⱼ|uses: Lemma 5.1, 5.3|1
 2|5|sthm||Theorem 5.5|G₁⋯G_ℓ V = I, V over D|statement in Spec/Challenge.lean|1
-2|6|sthm|issue,omit|Corollary 5.6|{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)|uses: Thm 5.5, Prop 4.4|1|I9, P6
+2|6|sthm|issue,omit|Corollary 5.6|{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)|uses: Thm 5.5, Prop 4.4|1|I10, P6
 2|7|sdef||Eq. (5) generators|(2) plus I_{n/2}⊗H (n even only)|in Spec/Generators.lean|0
-2|8|step|issue|Lemma 5.7|√2-exponents of V ≠ 0 agree mod 2|"√2 ∉ ℤ" not enough; needs √2 irrational|0|I23
-2|9|step|issue|Lemma 5.8|q odd: v → (1,1,0,…)/√2|X[0,j], X[a,a]; 2^q ≠ 4^{q′}|1|I10, I11
-2|10|note|issue|Remark after Lemma 5.8|no unit u/√2^q, odd q ≥ 3, n &lt; 4|false unless q is the least exponent|0|I12
-2|11|step|issue|Lemma 5.9|no odd-dim V = W/√2^q with q odd|unit-condition gap, filled with Lemma 5.4|0|I13, I14, D2
+2|8|step|issue|Lemma 5.7|√2-exponents of V ≠ 0 agree mod 2|"√2 ∉ ℤ" not enough; needs √2 irrational|0|I24
+2|9|step|issue|Lemma 5.8|q odd: v → (1,1,0,…)/√2|X[0,j], X[a,a]; 2^q ≠ 4^{q′}|1|I11, I12
+2|10|note|issue|Remark after Lemma 5.8|no unit u/√2^q, odd q ≥ 3, n &lt; 4|false unless q is the least exponent|0|I13
+2|11|step|issue|Lemma 5.9|no odd-dim V = W/√2^q with q odd|unit-condition gap, filled with Lemma 5.4|0|I14, I15, D2
 2|12|sthm||Theorem 5.10|V = W/√2^q ⇒ G₁⋯G_ℓ V = I, gens (5)|uses: Thm 5.5, Lemma 5.9|1
 2|13|sthm|omit|Corollary 5.11|{X,CX,CCX,H} ⇔ V = W/√2^q|uses: Thm 5.10, Cor 4.5|1|P6
 3|0|sdef||Eq. (7) generators|(−1)[a], X[a,b], H[a,b]|in Spec/Generators.lean|0
-3|1|step|issue|Lemma 5.12|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0|I15
-3|2|step|issue|Lemma 5.13|lde_√2 &gt; 0 ⇒ lde decreases|q not tied to lde; uses 5.12, Prop 3.4|1|I16, I17
+3|1|step|issue|Lemma 5.12|u₁ ≡ u₂ (mod 2) ⇒ H gives ≡ 0 (mod √2)|proof concludes "mod 2"|0|I16
+3|2|step|issue|Lemma 5.13|lde_√2 &gt; 0 ⇒ lde decreases|q not tied to lde; uses 5.12, Prop 3.4|1|I17, I18
 3|3|step|omit|Lemma 5.14|unit vector → eⱼ|proof omitted; written like Lemma 5.4|1|P2
 3|4|sthm|omit|Theorem 5.15|G₁⋯G_ℓ V = I, V over D[√2]|proof omitted; column recursion|1|P2
 3|5|sthm|omit|Corollary 5.16|{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])|proof omitted; uses 5.15, Prop 4.8|1|P6
 3|6|sdef||Eq. (9) generators|(−1)[a], X[a,b], F[a,b]|in Spec/Generators.lean|0
 3|7|step||Lemma 5.17|F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0|uses: Prop 3.4, 3.5; F² = iH|0
-3|8|step|issue|Lemma 5.18|lde_{i√2} &gt; 0 ⇒ lde decreases|"(−2)^q" should be 2^q; q not lde|1|I18, I19
+3|8|step|issue|Lemma 5.18|lde_{i√2} &gt; 0 ⇒ lde decreases|"(−2)^q" should be 2^q; q not lde|1|I19, I20
 3|9|step|omit|Lemma 5.19|unit vector → eⱼ|proof omitted; base case ±eⱼ|1|P3
 3|10|sthm|omit|Theorem 5.20|G₁⋯G_ℓ V = I, V over D[i√2]|proof omitted; column recursion|1|P3
 3|11|sthm|omit|Corollary 5.21|{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])|uses: Thm 5.20, Prop 4.9|1|P6
-3|12|sthm|issue|Corollary 5.22|n ≥ 4: ancilla-free ⇔ det V = 1|reuses Thm 5.20; "iᵐeⱼ" should be ±eⱼ|1|I20, D4
+3|12|sthm|issue|Corollary 5.22|n ≥ 4: ancilla-free ⇔ det V = 1|reuses Thm 5.20; "iᵐeⱼ" should be ±eⱼ|1|I21, D4
 4|0|sdef||Eq. (10) generators|i[a], X[a,b], ωH[a,b]|in Spec/Generators.lean|0
 4|1|step||Form (11)|V = W/(1+i)^q, W over ℤ[i]|equivalent to W/2^q|0
-4|2|step|issue|Lemma 5.23|ωH i^{m₁}i^{m₂}: ≡ 0 (mod 1+i)|proof says "u₁, u₂ ∈ ℤ"; uses Prop 3.6|0|I21
-4|3|step|issue|Lemma 5.24|lde_{1+i} &gt; 0 ⇒ lde decreases|proof: q &gt; 1, q not tied to lde|1|I22
+4|2|step|issue|Lemma 5.23|ωH i^{m₁}i^{m₂}: ≡ 0 (mod 1+i)|proof says "u₁, u₂ ∈ ℤ"; uses Prop 3.6|0|I22
+4|3|step|issue|Lemma 5.24|lde_{1+i} &gt; 0 ⇒ lde decreases|proof: q &gt; 1, q not tied to lde|1|I23
 4|4|step|omit|Lemma 5.25|unit vector → eⱼ|proof omitted; base case iᵐ eⱼ|1|P4
 4|5|sthm|omit|Theorem 5.26|G₁⋯G_ℓ V = I, V over D[i]|proof omitted; column recursion|1|P4
 4|6|sthm|omit|Corollary 5.27|{X,CX,CCX,ωH,S} ⇔ U_{2ⁿ}(D[i])|uses: Thm 5.26, Prop 4.6|1|P6
 4|7|sthm||Corollary 5.28|n ≥ 4: ancilla-free ⇔ det V = 1|"if" reuses Thm 5.26; App A.2|1|D4
 4|8|sdef||Eq. (13) generators|(10) plus ωIₙ|in Spec/Generators.lean|0
-4|9|step|omit,issue|Lemma 5.29|exponents of V ≠ 0 agree mod 2|proof omitted; needs √2 irrational|0|P5, I23
+4|9|step|omit,issue|Lemma 5.29|exponents of V ≠ 0 agree mod 2|proof omitted; needs √2 irrational|0|P5, I24
 4|10|sthm||Theorem 5.30|V = W/√2^q, W over ℤ[i] ⇒ G…V = I|uses: Thm 5.26 (ωIₙ if q odd)|1
 4|11|sthm|omit|Corollary 5.31|{X,CX,CCX,H,S} ⇔ V = W/√2^q|uses: Thm 5.30, Cor 4.7|1|P6
 5|0|step||Appendix A gates|XZ, ZX, FZ, ZF, iX, iZ, ωSH, ωHS, CS|needed for Cor 5.22, 5.28|0
 5|1|step||Lemma A.1|two-level X, Z over {…,F}, 1 dirty|uses: [BBC95]|0
 5|2|step||Lemma A.2|two-level ZXF, 1 dirty ancilla|uses: (ZXF)² = I|1
-5|3|step|issue|Proposition A.3|two-level XZ, no ancilla|circuit as drawn gives ZX; XZ = (ZX)³|0|I24
+5|3|step|issue|Proposition A.3|two-level XZ, no ancilla|circuit as drawn gives ZX; XZ = (ZX)³|0|I25
 5|4|step||Proposition A.4|two-level FZ and ZF, no ancilla|uses: Lemma A.2, Prop A.3|1
 5|5|step||Lemma A.5|two-level X, Z over {…,ωH,S}, 1 dirty|uses: [BBC95]|0
 5|6|step||Lemma A.6|two-level S, two dirty ancillas|not used by later results|1
 5|7|step||Proposition A.7|two-level iX, no ancilla|deps in circuit diagrams|1
 5|8|step||Proposition A.8|two-level iZ, no ancilla|uses: Prop A.7|1
 5|9|step|omit|Proposition A.9|two-level ωSH, ωHS (n ≠ 2)|n = 2: with CS; without CS only Clifford|0|P8
-6|0|sthm|issue|Theorem* (§1)|(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)|restates Cor 5.6, 5.16, 5.21, 5.27|0|I9, P6
+6|0|sthm|issue|Theorem* (§1)|(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)|restates Cor 5.6, 5.16, 5.21, 5.27|0|I10, P6
 6|1|sthm||Corollary* (§1)|{…,H} and {…,H,S} ⇔ W/√2^q|restates Cor 5.11, 5.31|0
 6|2|sthm|issue,omit|Corollary* (§1), ancilla-free|n ≥ 4: (i), (ii) ⇔ det V = 1|n &lt; 4: false for (ii) at n = 0, 2, 3|0|I1, P7
 6|3|note||§2 Overview: column recursion|Giles–Selinger column recursion|generic: Solution/Framework.lean|0

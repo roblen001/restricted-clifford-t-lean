@@ -6,7 +6,7 @@ import RestrictedCliffordT.Solution.Cor47
 The paper's proof: (−1)_[a] by Proposition 4.4, since circuits over {X, CX, CCX, H ⊗ H} are
 circuits over {X, CX, CCX, H, CH} (H ⊗ H is H on each of its two wires); X_[a,b] and H_[a,b] by
 Corollary 4.3 from the gates CX and CH. On 0 qubits, where Proposition 4.4 does not apply
-(FINDINGS.md, I5), (−1)_[a] = [−1] is −I = ZXZX on the ancilla, as in Corollary 4.5. For X_[a,b] and
+(FINDINGS.md, I6), (−1)_[a] = [−1] is −I = ZXZX on the ancilla, as in Corollary 4.5. For X_[a,b] and
 H_[a,b] on one qubit (FINDINGS.md, I4), the gates X and H are used directly.
 -/
 
@@ -34,7 +34,8 @@ lemma CH_eq_ctrl : CH = ctrl 1 (m := 1) H := by
 
 /-- Proposition 4.8 (p. 8). The operators {(−1)_[a], X_[a,b], H_[a,b]}, where a and b are
 distinct elements of [2ⁿ], can be exactly represented by quantum circuits over
-{X, CX, CCX, H, CH} using at most one clean ancilla. -/
+{X, CX, CCX, H, CH} using at most one clean ancilla.
+(The paper writes [n] for [2ⁿ]; see FINDINGS.md, I5.) -/
 theorem prop_4_8 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsDSqrt2 (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesHCH N k M := by

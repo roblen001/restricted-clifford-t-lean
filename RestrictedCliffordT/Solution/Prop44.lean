@@ -399,7 +399,8 @@ lemma Zg_dirty_mem :
 
 /-- Proposition 4.4 (p. 7). The operators {(−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d]}, where a, b,
 c, d are distinct elements of [2ⁿ], can be exactly represented by quantum circuits over
-{X, CX, CCX, H ⊗ H} using at most one clean ancilla. (Here n ≥ 1; see FINDINGS.md, I5.) -/
+{X, CX, CCX, H ⊗ H} using at most one clean ancilla. (Here n ≥ 1; see FINDINGS.md, I6. The
+paper writes [n] for [2ⁿ]; see FINDINGS.md, I5.) -/
 theorem prop_4_4 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ) (hN : 1 ≤ N)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsDyadicRing (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesHH N k M := by

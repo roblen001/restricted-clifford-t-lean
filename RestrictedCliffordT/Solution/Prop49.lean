@@ -199,7 +199,8 @@ lemma negOne_dirty_mem_F :
 
 /-- Proposition 4.9 (p. 9). The operators {(−1)_[a], X_[a,b], F_[a,b]}, where a and b are
 distinct elements of [2ⁿ], can be exactly represented by quantum circuits over {X, CX, CCX, F}
-using at most one clean ancilla. -/
+using at most one clean ancilla.
+(The paper writes [n] for [2ⁿ]; see FINDINGS.md, I5.) -/
 theorem prop_4_9 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsDISqrt2 (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesF N k M := by
