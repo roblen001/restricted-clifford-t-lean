@@ -6,7 +6,7 @@ import RestrictedCliffordT.Solution.AncillaFreeChar
 Statements the paper makes in its running text or as unnumbered remarks, which no numbered
 result depends on:
 
-* Prop 3.4 (p. 4) as the paper states it, R/(r) = {…}: every element is congruent to one of
+* Prop 3.4 (p. 5) as the paper states it, R/(r) = {…}: every element is congruent to one of
   the listed residues, and the listed residues are pairwise incongruent. (The case files use
   the coordinate criteria from the paper's proof.)
 * §4 (p. 7): "a clean ancilla can always be used in place of a dirty ancilla".
@@ -69,7 +69,7 @@ lemma residueSystem_of_coords {R : Set ℂ} {cong : ℂ → ℂ → Prop} {S : S
       exact h2
     rw [ea, eb]
 
-/-- Prop 3.4 (p. 4), first item: ℤ[√2]/(2) = {0, 1, √2, 1+√2}. -/
+/-- Prop 3.4 (p. 5), first item: ℤ[√2]/(2) = {0, 1, √2, 1+√2}. -/
 theorem prop_3_4_a : ResidueSystem ZSqrt2 (ModZS2 2) {0, 1, s2, 1 + s2} := by
   refine residueSystem_of_coords (fun x y : ℤ => (x : ℂ) + y * s2) (p := 2) (q := 2)
     (by norm_num) (by norm_num) ZSqrt2_mk (fun u hu => ?_) modZS2_two_iff ?_ ?_
@@ -85,7 +85,7 @@ theorem prop_3_4_a : ResidueSystem ZSqrt2 (ModZS2 2) {0, 1, s2, 1 + s2} := by
   · intro a b ha0 hap hb0 hbq
     interval_cases a <;> interval_cases b <;> simp
 
-/-- Prop 3.4 (p. 4), second item: ℤ[i√2]/(2) = {0, 1, i√2, 1+i√2}. -/
+/-- Prop 3.4 (p. 5), second item: ℤ[i√2]/(2) = {0, 1, i√2, 1+i√2}. -/
 theorem prop_3_4_b : ResidueSystem ZISqrt2 (ModZIS2 2) {0, 1, r2, 1 + r2} := by
   refine residueSystem_of_coords (fun x y : ℤ => (x : ℂ) + y * r2) (p := 2) (q := 2)
     (by norm_num) (by norm_num) ZISqrt2_mk (fun u hu => ?_) modZIS2_two_iff ?_ ?_
@@ -101,7 +101,7 @@ theorem prop_3_4_b : ResidueSystem ZISqrt2 (ModZIS2 2) {0, 1, r2, 1 + r2} := by
   · intro a b ha0 hap hb0 hbq
     interval_cases a <;> interval_cases b <;> simp
 
-/-- Prop 3.4 (p. 4), third item: ℤ[i√2]/(2i√2) =
+/-- Prop 3.4 (p. 5), third item: ℤ[i√2]/(2i√2) =
 {0, 1, 2, 3, i√2, 1+i√2, 2+i√2, 3+i√2}. -/
 theorem prop_3_4_c : ResidueSystem ZISqrt2 (ModZIS2 (2 * r2))
     {0, 1, 2, 3, r2, 1 + r2, 2 + r2, 3 + r2} := by
@@ -123,7 +123,7 @@ theorem prop_3_4_c : ResidueSystem ZISqrt2 (ModZIS2 (2 * r2))
   · intro a b ha0 hap hb0 hbq
     interval_cases a <;> interval_cases b <;> simp
 
-/-- Prop 3.4 (p. 4), fourth item: ℤ[i]/(2) = {0, 1, i, 1+i}. -/
+/-- Prop 3.4 (p. 5), fourth item: ℤ[i]/(2) = {0, 1, i, 1+i}. -/
 theorem prop_3_4_d : ResidueSystem ZI (ModZI 2) {0, 1, 𝐢, 1 + 𝐢} := by
   refine residueSystem_of_coords (fun x y : ℤ => (x : ℂ) + y * 𝐢) (p := 2) (q := 2)
     (by norm_num) (by norm_num) ZI_mk (fun u hu => ?_) modZI_two_iff ?_ ?_
@@ -150,10 +150,10 @@ theorem representsClean_of_representsDirty {G : Set Gate} {n m : ℕ}
 
 /-! ## §3.1: congruences and residues in the running text -/
 
-/-- §3.1 (p. 4): s ≡ s′ (mod r) in a ring R if s − s′ belongs to the ideal (r). -/
+/-- §3.1 (p. 5): s ≡ s′ (mod r) in a ring R if s − s′ belongs to the ideal (r). -/
 def ModIn (R : Set ℂ) (r a b : ℂ) : Prop := ∃ t ∈ R, a - b = r * t
 
-/-- §3.1 (p. 4): "ℤ/(2) = {0, 1}". -/
+/-- §3.1 (p. 5): "ℤ/(2) = {0, 1}". -/
 theorem Z_mod_two : ResidueSystem Zint (ModIn Zint 2) {0, 1} := by
   refine residueSystem_of_coords (fun x _ : ℤ => (x : ℂ)) (p := 2) (q := 1)
     (by norm_num) (by norm_num) (fun x _ => ⟨x, rfl⟩) (fun u hu => ?_) (fun x _ x' _ => ?_) ?_ ?_
@@ -176,7 +176,7 @@ theorem Z_mod_two : ResidueSystem Zint (ModIn Zint 2) {0, 1} := by
   · intro a b ha0 hap _ _
     interval_cases a <;> simp
 
-/-- §3.1 (p. 4): "ℤ/(4) = {0, 1, 2, 3}". -/
+/-- §3.1 (p. 5): "ℤ/(4) = {0, 1, 2, 3}". -/
 theorem Z_mod_four : ResidueSystem Zint (ModIn Zint 4) {0, 1, 2, 3} := by
   refine residueSystem_of_coords (fun x _ : ℤ => (x : ℂ)) (p := 4) (q := 1)
     (by norm_num) (by norm_num) (fun x _ => ⟨x, rfl⟩) (fun u hu => ?_) (fun x _ x' _ => ?_) ?_ ?_
@@ -201,14 +201,14 @@ theorem Z_mod_four : ResidueSystem Zint (ModIn Zint 4) {0, 1, 2, 3} := by
   · intro a b ha0 hap _ _
     interval_cases a <;> simp
 
-/-- §3.1 (p. 4): "if u and v are two elements of a ring R and u ≡ v (mod 2), then
+/-- §3.1 (p. 5): "if u and v are two elements of a ring R and u ≡ v (mod 2), then
 u ± v ≡ 0 (mod 2)". -/
 theorem add_sub_cong_zero (R : Subring ℂ) {u v : ℂ} (hv : v ∈ R) (h : ModIn R 2 u v) :
     ModIn R 2 (u + v) 0 ∧ ModIn R 2 (u - v) 0 := by
   obtain ⟨t, ht, e⟩ := h
   exact ⟨⟨t + v, R.add_mem ht hv, by linear_combination e⟩, ⟨t, ht, by linear_combination e⟩⟩
 
-/-- §3.1 (p. 4): "an integer u ∈ ℤ is odd if and only if u² ≡ 1 (mod 4)". -/
+/-- §3.1 (p. 5): "an integer u ∈ ℤ is odd if and only if u² ≡ 1 (mod 4)". -/
 theorem odd_iff_sq_mod_four (u : ℤ) : Odd u ↔ u ^ 2 ≡ 1 [ZMOD 4] := by
   rw [Int.ModEq, Int.odd_iff]
   have h := Int.emod_emod_of_dvd u (by norm_num : (2 : ℤ) ∣ 4)
@@ -216,7 +216,7 @@ theorem odd_iff_sq_mod_four (u : ℤ) : Odd u ↔ u ^ 2 ≡ 1 [ZMOD 4] := by
   rcases h4 with h4 | h4 | h4 | h4 <;>
     simp [pow_two, Int.mul_emod, h4] <;> omega
 
-/-- §3.1 (p. 4): "for an integer u ∈ ℤ, we have u ≡ 3 (mod 4) if and only if −u ≡ 1 (mod 4)". -/
+/-- §3.1 (p. 5): "for an integer u ∈ ℤ, we have u ≡ 3 (mod 4) if and only if −u ≡ 1 (mod 4)". -/
 theorem three_iff_neg_one_mod_four (u : ℤ) : u ≡ 3 [ZMOD 4] ↔ -u ≡ 1 [ZMOD 4] := by
   simp only [Int.ModEq]
   omega
@@ -310,7 +310,7 @@ theorem H_strictly_outside :
   · rw [pow_one s2]
     rfl
 
-/-- §5.4.1 (p. 17): "Replacing ωH with H yields a slightly larger set of unitaries": every
+/-- §5.4.1 (p. 16): "Replacing ωH with H yields a slightly larger set of unitaries": every
 unitary over D[i] has the form W/√2^q with W over ℤ[i], and H has that form but is not over
 D[i]. -/
 theorem DI_slightly_smaller :

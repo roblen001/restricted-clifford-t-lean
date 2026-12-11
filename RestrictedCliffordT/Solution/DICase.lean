@@ -102,7 +102,7 @@ lemma generatorsDI_genFamily : GenFamily DIring generatorsDI :=
 
 /-! ## ℤ[i] and congruences (§3.1); ℤ[i] is the Spec definition `ZI` (Def 3.1) -/
 
-/-- §3.1 (p. 4): s ≡ s′ (mod r) in ℤ[i] if s − s′ belongs to the ideal (r), i.e.
+/-- §3.1 (p. 5): s ≡ s′ (mod r) in ℤ[i] if s − s′ belongs to the ideal (r), i.e.
 s − s′ = r t for some t ∈ ℤ[i]. -/
 def ModZI (r a b : ℂ) : Prop := ∃ t ∈ ZI, a - b = r * t
 

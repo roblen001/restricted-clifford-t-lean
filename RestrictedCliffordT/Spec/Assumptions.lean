@@ -13,9 +13,12 @@ All three are proved: `Challenge.lean` states each one as a theorem (`gs13_permu
 * E2 (Gray code) and E3 ([BBC95]) are used inside the proofs of Propositions 4.1 and 4.2, on
   which the §5 corollaries build. The statements in `Challenge.lean` do not take them as
   hypotheses.
+
+The quotes keep the paper's reference numbers: [17] is [GS13] (Giles–Selinger), [31] is [NC]
+(Nielsen–Chuang) and [9] is [BBC95] (Barenco et al.).
 -/
 
-/- E1. From the proof of Proposition 4.1: "By the Giles-Selinger algorithm [GS13] restricted
+/- E1. From the proof of Proposition 4.1: "By the Giles-Selinger algorithm [17] restricted
     to permutation matrices, V can be represented by a circuit over two-level X gates."
     Here V is "Any 2ⁿ × 2ⁿ permutation matrix" (statement of Proposition 4.1).
 
@@ -40,7 +43,7 @@ def GS13Permutations : Prop :=
 
 /- E2. From the proof of Proposition 4.1: "each two-level X gate can be implemented over
     fully-controlled X and single-qubit gates by using a Gray code
-    (see, e.g., [NC, Sec. 4.5.2])."
+    (see, e.g., [31, Sec. 4.5.2])."
 -/
 -- On w = k + 1 qubits: every two-level X gate X_[a,b] (a ≠ b) is the matrix of a circuit,
 -- without ancillas, over X (the only single-qubit gate of Proposition 4.1's gate set) and
@@ -50,7 +53,7 @@ def GrayCode : Prop :=
     multiLevel X a ∈ circuitMatrices {⟨1, X⟩, ⟨k + 1, ctrl k (m := 1) X⟩} (k + 1)
 
 /- E3. From the proof of Proposition 4.1: "Each fully-controlled X gate can be implemented with
-    one dirty ancilla by [BBC95]"
+    one dirty ancilla by [9]"
 -/
 -- On w = k + 1 qubits: the fully-controlled X gate CᵏX is exactly represented over
 -- {X, CX, CCX} (the gate set of Proposition 4.1) using 1 dirty ancilla.

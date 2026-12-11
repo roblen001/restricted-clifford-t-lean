@@ -817,7 +817,7 @@ lemma tW_not_mem_embZ : tW c ∉ Set.range (embZ c) :=
 
 end Wires2
 
-/-! ## Appendix A.1: the two-level operators on c + 2 ≥ 3 wires -/
+/-! ## Appendix A.1: the two-level operators on c + 2 ≥ 2 wires -/
 
 section A1Circuits
 
@@ -829,7 +829,8 @@ lemma cfF_placed {w : ℕ} (e : Fin 2 ↪ Fin w) (n : ℕ) :
   exact pow_mem_circuitMatrices (placed_mem_of_mem cfF_mem e) n
 
 /-- Proposition (Appendix A.1): the fully controlled ZX (the paper's circuit for XZ, which in
-time order is Cᶜ⁻¹X, CF², Cᶜ⁻¹X, CF⁶ and so gives F⁶XF²X = ZX) on c + 2 wires. -/
+time order is CᶜX, CF², CᶜX, CF⁶, i.e. Cⁿ⁻²X with n = c + 2, and so gives F⁶XF²X = ZX) on c + 2
+wires. -/
 lemma ctrl_ZX_eq : ctrl (c + 1) (m := 1) (Zg * X) =
     placed (ctrl 1 (m := 1) (F ^ 6)) (embQT c) * placed (ctrl c (m := 1) X) (embP c) *
       placed (ctrl 1 (m := 1) (F ^ 2)) (embQT c) * placed (ctrl c (m := 1) X) (embP c) := by

@@ -12,8 +12,8 @@ Definition 3.7 of the paper (§3.2).
       (W_[a₁,…,a_n])_{j,k} = W_{j',k'}   if j = a_{j'} and k = a_{k'}
                              I_{j,k}     otherwise."
 -/
--- The hypothesis "W is unitary" is dropped. The formula never uses it, and the
--- definition is only applied to the unitary gates −1, X and H ⊗ H.
+-- The hypothesis "W is unitary" is dropped. The formula never uses it, and W_[a] is unitary
+-- whenever W is (`mL_unitary` in Solution/MultiLevel.lean).
 -- a is injective (a₁, …, a_n distinct), which also gives n ≤ n'.
 def multiLevel {n n' : ℕ} (W : Matrix (Fin n) (Fin n) ℂ) (a : Fin n ↪ Fin n') :
     Matrix (Fin n') (Fin n') ℂ :=

@@ -106,7 +106,7 @@ lemma generatorsDSqrt2_genFamily : GenFamily DSqrt2ring generatorsDSqrt2 :=
 /-- Def 3.1 (p. 4), first item: ℤ[√2] = {x₀ + x₁√2 | x₀, x₁ ∈ ℤ}, as a subset of ℂ. -/
 def ZSqrt2 : Set ℂ := { (x₀ : ℂ) + x₁ * s2 | (x₀ : ℤ) (x₁ : ℤ) }
 
-/-- §3.1 (p. 4): s ≡ s′ (mod r) in ℤ[√2] if s − s′ belongs to the ideal (r), i.e.
+/-- §3.1 (p. 5): s ≡ s′ (mod r) in ℤ[√2] if s − s′ belongs to the ideal (r), i.e.
 s − s′ = r t for some t ∈ ℤ[√2]. -/
 def ModZS2 (r a b : ℂ) : Prop := ∃ t ∈ ZSqrt2, a - b = r * t
 
@@ -121,7 +121,7 @@ lemma ZSqrt2_s2_mul {a : ℂ} (ha : a ∈ ZSqrt2) : s2 * a ∈ ZSqrt2 := by
   obtain ⟨x, y, rfl⟩ := ha
   exact ⟨2 * y, x, by push_cast; linear_combination (-(y : ℂ)) * s2_mul_self⟩
 
-/-- Prop 3.4 (p. 4), first item, ℤ[√2]/(2) = {0, 1, √2, 1+√2}, in the form the paper's
+/-- Prop 3.4 (p. 5), first item, ℤ[√2]/(2) = {0, 1, √2, 1+√2}, in the form the paper's
 proof gives: two elements of ℤ[√2] are congruent modulo 2 if and only if their
 coordinates are congruent modulo 2. -/
 lemma modZS2_two_iff (x y x' y' : ℤ) :

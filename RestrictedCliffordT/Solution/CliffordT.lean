@@ -31,7 +31,7 @@ def Zomega : Set ℂ :=
 def Domega : Set ℂ :=
   { x₀ + x₁ * omega + x₂ * omega ^ 2 + x₃ * omega ^ 3 | (x₀ ∈ D) (x₁ ∈ D) (x₂ ∈ D) (x₃ ∈ D) }
 
-/-- §3.1 (p. 4): s ≡ s′ (mod r) in ℤ[ω]. -/
+/-- §3.1 (p. 5): s ≡ s′ (mod r) in ℤ[ω]. -/
 def ModZomega (r a b : ℂ) : Prop := ModIn Zomega r a b
 
 lemma omega_sq' : omega ^ 2 = 𝐢 := by rw [sq, omega_mul_self]
@@ -277,7 +277,7 @@ lemma D_pow (x : ℂ) (hx : x ∈ D) : ∃ p : ℕ, ∀ P ≥ p, ∃ a : ℤ, x 
   rw [show (2 : ℂ) ^ P = 2 ^ p * 2 ^ (P - p) by rw [← pow_add, Nat.add_sub_cancel' hP]]
   field_simp
 
-/-- §3.1 (p. 4): "If v ∈ D[√2], then v can be written as v = u/2^q for some q ∈ ℕ and some
+/-- §3.1 (p. 5): "If v ∈ D[√2], then v can be written as v = u/2^q for some q ∈ ℕ and some
 u ∈ ℤ[√2]." -/
 theorem DSqrt2_form {v : ℂ} (hv : v ∈ DSqrt2) : ∃ (q : ℕ), ∃ u ∈ ZSqrt2, v = u / 2 ^ q := by
   obtain ⟨x₀, h₀, x₁, h₁, rfl⟩ := hv
@@ -287,7 +287,8 @@ theorem DSqrt2_form {v : ℂ} (hv : v ∈ DSqrt2) : ∃ (q : ℕ), ∃ u ∈ ZSq
   obtain ⟨b, hb⟩ := hp₁ (p₀ + p₁) (by omega)
   exact ⟨p₀ + p₁, a + b * s2, ⟨a, b, rfl⟩, by rw [ha, hb]; ring⟩
 
-/-- "A similar property holds for elements of D[i√2]". -/
+/-- §3.1 (p. 5): "A similar property holds for elements of D[i√2], D[i], and D[ω]", here for
+D[i√2]. -/
 theorem DISqrt2_form {v : ℂ} (hv : v ∈ DISqrt2) : ∃ (q : ℕ), ∃ u ∈ ZISqrt2, v = u / 2 ^ q := by
   obtain ⟨x₀, h₀, x₁, h₁, rfl⟩ := hv
   obtain ⟨p₀, hp₀⟩ := D_pow x₀ h₀
@@ -296,7 +297,8 @@ theorem DISqrt2_form {v : ℂ} (hv : v ∈ DISqrt2) : ∃ (q : ℕ), ∃ u ∈ Z
   obtain ⟨b, hb⟩ := hp₁ (p₀ + p₁) (by omega)
   exact ⟨p₀ + p₁, a + b * r2, ⟨a, b, rfl⟩, by rw [ha, hb]; ring⟩
 
-/-- "A similar property holds for elements of D[i]". -/
+/-- §3.1 (p. 5): "A similar property holds for elements of D[i√2], D[i], and D[ω]", here for
+D[i]. -/
 theorem DI_form {v : ℂ} (hv : v ∈ DI) : ∃ (q : ℕ), ∃ u ∈ ZI, v = u / 2 ^ q := by
   obtain ⟨x₀, h₀, x₁, h₁, rfl⟩ := hv
   obtain ⟨p₀, hp₀⟩ := D_pow x₀ h₀
@@ -305,7 +307,8 @@ theorem DI_form {v : ℂ} (hv : v ∈ DI) : ∃ (q : ℕ), ∃ u ∈ ZI, v = u /
   obtain ⟨b, hb⟩ := hp₁ (p₀ + p₁) (by omega)
   exact ⟨p₀ + p₁, a + b * 𝐢, ⟨a, b, rfl⟩, by rw [ha, hb]; ring⟩
 
-/-- "A similar property holds for elements of D[ω]". -/
+/-- §3.1 (p. 5): "A similar property holds for elements of D[i√2], D[i], and D[ω]", here for
+D[ω]. -/
 theorem Domega_form {v : ℂ} (hv : v ∈ Domega) : ∃ (q : ℕ), ∃ u ∈ Zomega, v = u / 2 ^ q := by
   obtain ⟨x₀, h₀, x₁, h₁, x₂, h₂, x₃, h₃, rfl⟩ := hv
   obtain ⟨p₀, hp₀⟩ := D_pow x₀ h₀
@@ -400,7 +403,7 @@ lemma phase_orders : (-1 : ℂ) ^ 2 = 1 ∧ 𝐢 ^ 4 = 1 ∧ omega ^ 8 = 1 ∧
   · rw [Complex.I_sq]; norm_num
   · rw [omega_pow_four]; norm_num
 
-/-- §4 (p. 7): "F = SHTSHTSHSω⁻¹" (Matsumoto–Amano normal form). -/
+/-- §4 (p. 6): "F = SHTSHTSHSω⁻¹" (Matsumoto–Amano normal form). -/
 theorem F_eq_SHT : F = omega⁻¹ • (S * H * Tgate * S * H * Tgate * S * H * S) := by
   have hw : omega ≠ 0 := by
     intro h; have := omega_pow_eight'; rw [h] at this; norm_num at this
@@ -420,12 +423,12 @@ theorem F_eq_SHT : F = omega⁻¹ • (S * H * Tgate * S * H * Tgate * S * H * S
 
 /-! ## §2: Clifford+T circuits represent matrices over D[ω] -/
 
-/-- §2 (p. 3): the Clifford+T gates H, CX and T. -/
+/-- §2 (p. 2): the Clifford+T gates H, CX and T. -/
 noncomputable def cliffordTGates : Set Gate := {⟨1, H⟩, ⟨2, CX⟩, ⟨1, Tgate⟩}
 
-/-- §2 (p. 3): "Since ω = (1+i)/√2, the entries of all the generators belong to the ring D[ω].
-Hence, if a matrix V can be represented exactly by an n-qubit Clifford+T circuit, then
-V ∈ U_{2ⁿ}(D[ω])." -/
+/-- §2 (p. 3): "Since ω = (1+i)/√2, the entries of all the generators belong to the ring
+ℤ[1/√2, ω] = ℤ[1/√2, i] = D[ω]. Hence, if a matrix V can be represented exactly by an n-qubit
+Clifford+T circuit, then V ∈ U_{2ⁿ}(D[ω])". -/
 theorem cliffordT_only_if {n m : ℕ} {V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ}
     (h : RepresentsClean cliffordTGates n m V) : V ∈ unitaryOver Domega n := by
   refine unitaryOver_of_represents (R := Domegaring) ?_ h

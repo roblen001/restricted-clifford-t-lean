@@ -88,7 +88,7 @@ lemma generatorsDISqrt2_genFamily : GenFamily DISqrt2ring generatorsDISqrt2 :=
 /-- Def 3.1 (p. 4), second item: ℤ[i√2] = {x₀ + x₁i√2 | x₀, x₁ ∈ ℤ}, as a subset of ℂ. -/
 def ZISqrt2 : Set ℂ := { (x₀ : ℂ) + x₁ * r2 | (x₀ : ℤ) (x₁ : ℤ) }
 
-/-- §3.1 (p. 4): s ≡ s′ (mod r) in ℤ[i√2] if s − s′ belongs to the ideal (r), i.e.
+/-- §3.1 (p. 5): s ≡ s′ (mod r) in ℤ[i√2] if s − s′ belongs to the ideal (r), i.e.
 s − s′ = r t for some t ∈ ℤ[i√2]. -/
 def ModZIS2 (r a b : ℂ) : Prop := ∃ t ∈ ZISqrt2, a - b = r * t
 
@@ -227,7 +227,7 @@ lemma prop_3_5_c {u : ℂ} (hu : u ∈ ZISqrt2) :
 
 /-! ## Lemma 5.17 -/
 
-/-- §4 (p. 7): "We note that F² = iH". -/
+/-- §4 (p. 6): "We note that F² = iH". -/
 lemma F_sq : F ^ 2 = Complex.I • H := by
   have hinv : s2 * s2⁻¹ = 1 := mul_inv_cancel₀ sqrt2_ne_zero
   rw [sq]

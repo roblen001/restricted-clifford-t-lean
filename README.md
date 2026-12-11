@@ -8,8 +8,8 @@ A Lean 4 / Mathlib formalization of
 
 Every result the paper proves is formalized, along with the three results from other papers
 that its proofs rely on ([GS13], [NC §4.5.2], [BBC95]). Where the paper has a gap or an error,
-we prove a corrected version; [FINDINGS.md](FINDINGS.md) lists every correction and deviation,
-and [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives each one in a single line.
+we prove a corrected version; [FINDINGS.md](FINDINGS.md) lists the corrections and deviations we
+found, and [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives each one in a single line.
 
 ## Repository layout
 
@@ -25,18 +25,21 @@ and [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives each one in a single line.
 ## Review process
 
 Lean checks every proof, so we did not review the proofs. What Lean cannot check is whether the
-statements match the paper. That part is kept small: it is the `Spec/` folder. We reviewed the
-formalization by reading `Spec/` against the paper, with `FINDINGS.md` alongside.
+statements match the paper. That part is kept small: the `Spec/` folder, with the definitions and
+the main theorems, and the statements of the paper's remaining claims in
+`Solution/Background.lean` and `Solution/CliffordT.lean`. We reviewed the formalization by
+reading these against the paper, with `FINDINGS.md` alongside.
 
 We then ran `lake comparator --paranoid`. It confirms that each theorem in `Solution.lean` has
 exactly the statement in `Challenge.lean`, uses only the standard axioms (`propext`,
 `Quot.sound`, `Classical.choice`), and is accepted by the kernel; `--paranoid` also checks it
 with the other kernels bundled with Lean.
 
-Statements outside `Spec/` (lemmas and the smaller claims) carry a docstring naming where they
-appear in the paper.
+Outside `Spec/`, every lemma or claim that states a result of the paper carries a docstring
+naming where it appears in the paper. The other lemmas are steps of our own proofs.
 
-The graph shows every result of the paper, where its statement lives, and what it depends on.
+The graph shows the paper's numbered results and the other claims we formalized, where each
+statement lives, and what it depends on.
 
 ![Dependency graph](scope-dependencies.svg)
 
