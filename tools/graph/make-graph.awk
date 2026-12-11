@@ -19,12 +19,12 @@ BEGIN {
   print "<defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs>"
   printf "<rect x=\"0\" y=\"0\" width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", CW, CH
   print "<text x=\"18\" y=\"34\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2328\">Number-Theoretic Characterizations of Some Restricted Clifford+T Circuits (arXiv:1908.06076): dependency graph</text>"
-  print "<text x=\"18\" y=\"58\" font-size=\"13\" fill=\"#444\">Every theorem, lemma and claim in the graph is proved in Lean. Box colour = where its statement lives; the statements in Spec/ are the ones to review against the paper. An arrow means the box below uses the box above; other uses are listed in each box.</text>"
+  print "<text x=\"18\" y=\"58\" font-size=\"13\" fill=\"#444\">Every theorem, lemma and claim in the graph is proved in Lean. Box colour = where its statement lives; the statements in Spec/ were verified against the paper by a human. An arrow means the box below uses the box above; other uses are listed in each box.</text>"
   # legend
   ly = 82
-  leg(18,  ly, "sdef", "Definition in Spec/ (to review)")
-  leg(400, ly, "sthm", "Theorem: statement in Spec/Challenge.lean (to review), proved in Lean")
-  leg(940, ly, "ext", "Result from another paper: statement in Spec/Challenge.lean (to review), proved in Lean")
+  leg(18,  ly, "sdef", "Definition in Spec/ (human verified)")
+  leg(400, ly, "sthm", "Theorem: statement in Spec/Challenge.lean (human verified), proved in Lean")
+  leg(940, ly, "ext", "Result from another paper: statement in Spec/Challenge.lean (human verified), proved in Lean")
   leg(18,  ly + 26, "step", "Lemma, or definition outside Spec/: proved in Lean")
   leg(400, ly + 26, "note", "Claim in the text (not numbered): proved in Lean")
   printf "<text x=\"18\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#333\">Corrections of the paper and deviations from it are described in NOTES.md.</text>\n", ly+69

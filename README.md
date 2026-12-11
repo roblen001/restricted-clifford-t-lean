@@ -46,6 +46,25 @@ lake build
 lake comparator      # needs bubblewrap (Linux only; on Windows, use WSL)
 ```
 
+## AI contributions
+
+This formalization was written with an AI assistant.
+
+**Verified by a human, against the paper:**
+- every definition and theorem statement in `Spec/`, including `Spec/Challenge.lean`;
+- the statements of the paper's remaining claims in `Solution/Background.lean` and
+  `Solution/CliffordT.lean`;
+- every entry in `NOTES.md`.
+
+**Written by the AI:** all the Lean proofs (`Solution.lean` and `Solution/`) and the lemma
+statements they use.
+
+**What this does and does not guarantee.** The statements above were checked against the paper
+by a human. Lean has checked every proof, so each statement is proved as written. The proofs,
+however, were written by the AI and do not always follow the paper's proofs step by step. We
+recorded every deviation we found in `NOTES.md`, but with AI-written proofs some differences may
+have gone unnoticed. Treat `NOTES.md` as a careful list, not a guaranteed complete one.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
