@@ -26,14 +26,15 @@ lemma dyadic_sub_superIntegral {n : ℕ} {G : Matrix (Fin n) (Fin n) ℂ}
 /-! ## √2-denominator exponents over ℤ (Def 3.8 with p = √2, R = ℤ; form (4)) -/
 
 /-- Def 3.8 (p. 6), p = √2 and R = ℤ: `q` is a √2-denominator exponent of `V`. -/
-def IsDenomExpSI {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (q : ℕ) : Prop :=
+def IsDenomExpSI {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (q : ℕ) : Prop :=
   ∀ i j, s2 ^ q * V i j ∈ Zint
 
 /-! ## Lemma 5.7 -/
 
 /-- Lemma 5.7 (p. 11). If q < q′ are exponents, then √2^{q′−q} W is an integer matrix, which
-for q′ − q odd is impossible at a nonzero entry, since √2 is irrational. -/
-theorem lemma_5_7 {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (hV0 : V ≠ 0) {q q' : ℕ}
+for q′ − q odd is impossible at a nonzero entry, since √2 is irrational. V is any m × n matrix:
+the paper also applies the lemma to a column of a matrix, in the proof of Lemma 5.9. -/
+theorem lemma_5_7 {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (hV0 : V ≠ 0) {q q' : ℕ}
     (hq : IsDenomExpSI V q) (hq' : IsDenomExpSI V q') : q % 2 = q' % 2 := by
   suffices H : ∀ q q', q ≤ q' → IsDenomExpSI V q → IsDenomExpSI V q' → q % 2 = q' % 2 by
     rcases le_total q q' with h | h

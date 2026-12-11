@@ -15,7 +15,9 @@ result depends on:
 * §3: the congruence examples (ℤ/(2), ℤ/(4)), Definition 3.8 for a general ring and
   denominator, form (1), and the claims that H is not over D and that D[i] is "slightly
   smaller" than the Gaussian Clifford+T matrices.
-* Lemma A.6 (p. 21), which no other result uses.
+* §5.2–§5.4: matrices over D[√2], D[i√2] and D[i] have the forms (6), (8) and (11).
+* Lemmas A.1, A.2, A.5 and A.6 (pp. 19–21), on any pair of levels. The proofs of the
+  propositions of Appendix A use the fully controlled forms in `AncillaFree.lean`.
 * The small n that Propositions A.3, A.4 and A.9 cover but their proofs leave out, and the
   n = 2 claim in the proof of Proposition A.9 that without CS only Clifford operators are
   reachable.
@@ -274,12 +276,69 @@ lemma isDenomExpI_eq {n : ℕ} (v : Fin n → ℂ) (q : ℕ) :
     IsDenomExpI v q ↔ IsDenomExpR ZI (1 + 𝐢) (colV v) q := (isDenomExpR_colV v q).symm
 
 /-- p = √2 over ℤ (matrices, form (4)). -/
-lemma isDenomExpSI_eq {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (q : ℕ) :
+lemma isDenomExpSI_eq {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (q : ℕ) :
     IsDenomExpSI V q ↔ IsDenomExpR Zint s2 V q := Iff.rfl
 
 /-- p = √2 over ℤ[i] (matrices, form (12)). -/
-lemma isDenomExpSG_eq {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (q : ℕ) :
+lemma isDenomExpSG_eq {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (q : ℕ) :
     IsDenomExpSG V q ↔ IsDenomExpR ZI s2 V q := Iff.rfl
+
+/-! ## Forms (6), (8) and (11) for matrices -/
+
+/-- A matrix with a p-denominator exponent q, p ≠ 0, has form (1): V = (p^q V)/p^q. -/
+lemma hasForm_of_isDenomExpR {R : Set ℂ} {p : ℂ} (hp : p ≠ 0) {m n : ℕ}
+    {V : Matrix (Fin m) (Fin n) ℂ} {q : ℕ} (h : IsDenomExpR R p V q) : HasForm R p V :=
+  ⟨q, p ^ q • V, fun i j => h i j, by
+    rw [smul_smul, one_div_mul_cancel (pow_ne_zero q hp), one_smul]⟩
+
+/-- The entries of an m × n matrix as one vector of length m · n, so that the vector lemmas of
+the case files apply to matrices. -/
+def matEntries {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) : Fin (m * n) → ℂ :=
+  fun k => V (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2
+
+lemma matEntries_apply {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (i : Fin m) (j : Fin n) :
+    matEntries V (finProdFinEquiv (i, j)) = V i j := by
+  simp [matEntries]
+
+/-- §5.2 (p. 12): "We now focus on the group of n × n unitary matrices with entries in D[√2].
+The elements of this group can be written as V = W/√2^q (6) where q ∈ ℕ and W is a matrix over
+ℤ[√2]." -/
+theorem form_6 {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (_hU : V ∈ unitaryGroup (Fin n) ℂ)
+    (hV : ∀ i j, V i j ∈ DSqrt2) : HasForm ZSqrt2 s2 V := by
+  obtain ⟨q, hq⟩ := exists_denomExpS2 (v := matEntries V) (fun k => hV _ _)
+  exact hasForm_of_isDenomExpR sqrt2_ne_zero (q := q) fun i j => by
+    simpa only [matEntries_apply] using hq (finProdFinEquiv (i, j))
+
+/-- §5.3 (p. 13): "We now consider the group of n × n unitary matrices with entries in D[i√2].
+Such matrices can be written as V = W/(i√2)^q (8) where q ∈ ℕ and W is a matrix over
+ℤ[i√2]." -/
+theorem form_8 {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (_hU : V ∈ unitaryGroup (Fin n) ℂ)
+    (hV : ∀ i j, V i j ∈ DISqrt2) : HasForm ZISqrt2 r2 V := by
+  obtain ⟨q, hq⟩ := exists_denomExpIS2 (v := matEntries V) (fun k => hV _ _)
+  exact hasForm_of_isDenomExpR r2_ne_zero (q := q) fun i j => by
+    simpa only [matEntries_apply] using hq (finProdFinEquiv (i, j))
+
+/-- §5.4 (p. 15): "If V is a matrix over D[i], then V can be written as V = W/2^q where q ∈ ℕ
+and W is a matrix over ℤ[i]. For our purposes, however, it is more convenient to express these
+matrices as V = W/(1 + i)^q (11) where q ∈ ℕ and W is a matrix over ℤ[i]." -/
+theorem form_11 {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (hV : ∀ i j, V i j ∈ DI) :
+    HasForm ZI 2 V ∧ HasForm ZI (1 + 𝐢) V := by
+  refine ⟨?_, ?_⟩
+  · have hD : ∀ i j, ∃ a ∈ D, ∃ b ∈ D, a + b * 𝐢 = V i j := hV
+    choose a ha b hb hab using hD
+    obtain ⟨qa, hqa⟩ := exists_denomExp (v := matEntries (Matrix.of a)) (fun k => ha _ _)
+    obtain ⟨qb, hqb⟩ := exists_denomExp (v := matEntries (Matrix.of b)) (fun k => hb _ _)
+    refine hasForm_of_isDenomExpR two_ne_zero (q := qa + qb) fun i j => ?_
+    obtain ⟨za, hza⟩ := IsDenomExp_mono qb hqa (finProdFinEquiv (i, j))
+    obtain ⟨zb, hzb⟩ := IsDenomExp_mono qa hqb (finProdFinEquiv (i, j))
+    rw [matEntries_apply, Matrix.of_apply] at hza hzb
+    rw [add_comm qb qa] at hzb
+    refine ⟨za, zb, ?_⟩
+    rw [← hab i j]
+    linear_combination -hza - 𝐢 * hzb
+  · obtain ⟨q, hq⟩ := exists_denomExpI (v := matEntries V) (fun k => hV _ _)
+    exact hasForm_of_isDenomExpR one_add_I_ne_zero (q := q) fun i j => by
+      simpa only [matEntries_apply] using hq (finProdFinEquiv (i, j))
 
 /-! ## "Strictly outside" and "slightly larger" (§5.1.1, §5.4.1) -/
 
@@ -524,10 +583,10 @@ lemma ctrlS_circuit (c : Fin k ↪ Fin w) {T d : Fin w} (hT : T ∉ Set.range c)
     · rw [if_neg (by rw [h0]; decide), if_neg (by rw [h0]; decide), one_mul, one_mul]
     · rw [if_pos h1, if_pos h1, S_pow_three_mul_S, one_mul]
 
-/-- Lemma A.6 (p. 21): the n-qubit two-level S operator, as Cⁿ⁻¹S on n = k + 1 qubits, is
-represented over {X, CX, CCX, ωH, S} with two dirty ancillas. -/
-theorem lemma_A_6 (k : ℕ) : RepresentsDirty gatesWS (k + 1) 2 (ctrl k (m := 1) S) := by
-  refine representsDirty_of_placed (ctrl_mem_unitaryGroup k S_unitary) ?_
+/-- The proof of Lemma A.6 (p. 21): the fully controlled S, Cⁿ⁻¹S on n = k + 1 qubits, as a
+circuit over {X, CX, CCX, ωH, S} on the two dirty ancillas. -/
+lemma placed_ctrlS_mem (k : ℕ) :
+    placed (ctrl k (m := 1) S) (Fin.castAddEmb 2) ∈ circuitMatrices gatesWS (k + 1 + 2) := by
   -- wires: controls 0, …, k − 1, target k, dirty ancillas d = k + 1 and r = k + 2
   set c : Fin k ↪ Fin (k + 1 + 2) := Fin.castSuccEmb.trans (Fin.castAddEmb 2) with hc
   set T : Fin (k + 1 + 2) := Fin.castAdd 2 (Fin.last k) with hT
@@ -582,6 +641,114 @@ theorem lemma_A_6 (k : ℕ) : RepresentsDirty gatesWS (k + 1) 2 (ctrl k (m := 1)
     (ctrlX_mem_gatesWS _ hTd)) hS1) (ctrlX_mem_gatesWS _ hTd)
 
 end A6
+
+/-! ## Lemmas A.1, A.2, A.5 and A.6 on any pair of levels
+
+The paper's proofs draw each two-level gate on the last pair of levels, as a fully controlled
+gate. On any other pair of levels a, W_[a] = P_τ (CᵏW) P_τ⁻¹ for a permutation matrix P_τ
+(`exists_perm_multiLevel`, the argument of Corollary 4.3), and Proposition 4.1 gives P_τ over
+{X, CX, CCX} with the same dirty ancilla. -/
+
+section AppLevels
+
+/-- A circuit for CᵏW with d ≥ 1 dirty ancillas gives one for W_[a] on any pair of levels a:
+W_[a] = P_τ (CᵏW) P_τ⁻¹, with P_τ from Proposition 4.1 on the first ancilla. -/
+lemma representsDirty_twoLevel {G : Set Gate} (hG : toffoliGates ⊆ G) {k d : ℕ} (hd : 1 ≤ d)
+    {W : Matrix (Fin 2) (Fin 2) ℂ} (hW : W ∈ unitaryGroup (Fin 2) ℂ)
+    (hC : placed (ctrl k (m := 1) W) (Fin.castAddEmb d) ∈ circuitMatrices G (k + 1 + d))
+    (a : Fin 2 ↪ Fin (2 ^ (k + 1))) :
+    RepresentsDirty G (k + 1) d (multiLevel W a) := by
+  obtain ⟨τ, hτ⟩ := exists_perm_multiLevel k (m := 1) W a
+  have hτ' : multiLevel W a = τ.permMatrix ℂ * ctrl k (m := 1) W * τ⁻¹.permMatrix ℂ := hτ
+  have hP : ∀ σ : Equiv.Perm (Fin (2 ^ (k + 1))),
+      placed (σ.permMatrix ℂ) (Fin.castAddEmb d) ∈ circuitMatrices G (k + 1 + d) := by
+    intro σ
+    have he : (Fin.castAddEmb d : Fin (k + 1) ↪ Fin (k + 1 + d)) =
+        (Fin.castAddEmb 1).trans ⟨Fin.castLE (by omega), Fin.castLE_injective _⟩ := by
+      ext i
+      rfl
+    rw [he, ← placed_placed]
+    exact placed_mem_of_mem (circuitMatrices_mono hG
+      (placed_permMatrix_mem multiLevel_X_mem_gray representsDirty_ctrlX σ)) _
+  refine representsDirty_of_placed (mL_unitary hW a) ?_
+  rw [hτ', placed_mul, placed_mul]
+  exact mul_mem_circuitMatrices (mul_mem_circuitMatrices (hP τ) hC) (hP τ⁻¹)
+
+/-- There is no pair of levels on 0 qubits. -/
+lemma no_pair_zero (a : Fin 2 ↪ Fin (2 ^ 0)) : False := by
+  have h01 : a 0 = a 1 := by
+    apply Fin.ext
+    have h0 := (a 0).isLt
+    have h1 := (a 1).isLt
+    simp only [pow_zero] at h0 h1
+    omega
+  exact absurd (a.injective h01) (by decide)
+
+/-- The last wire is outside the first k + 1. -/
+lemma last_not_mem_castAdd (k : ℕ) :
+    Fin.last (k + 1) ∉ Set.range (Fin.castAddEmb 1 : Fin (k + 1) ↪ Fin (k + 1 + 1)) := by
+  rintro ⟨i, hi⟩
+  have := congrArg Fin.val hi
+  simp only [Fin.castAddEmb_apply, Fin.val_castAdd, Fin.val_last] at this
+  omega
+
+/-- Lemma A.1 (p. 19). For any n, the n-qubit two-level X and Z gates can be represented over
+the gate set {X, CX, CCX, F} with a single dirty ancilla. -/
+theorem lemma_A_1 (n : ℕ) (a : Fin 2 ↪ Fin (2 ^ n)) :
+    RepresentsDirty gatesF n 1 (multiLevel X a) ∧ RepresentsDirty gatesF n 1 (multiLevel Zg a) := by
+  -- "Recall that the two-level X gate is representable over {X, CX, CCX} with a single dirty
+  -- ancilla [9]"
+  refine ⟨representsDirty_of_placed (mL_unitary X_unitary a) (circuitMatrices_mono
+    toffoliGates_sub_gatesF (placed_X_pair_mem multiLevel_X_mem_gray representsDirty_ctrlX a)), ?_⟩
+  cases n with
+  | zero => exact (no_pair_zero a).elim
+  | succ k =>
+    -- Z = F⁶ X F² on the target of CᵏX
+    exact representsDirty_twoLevel toffoliGates_sub_gatesF le_rfl Zg_unitary
+      (ctrlZ_mem_gatesF _ (ctrlX_mem_gatesF _ (last_not_mem_castAdd k))) a
+
+lemma ZXF_unitary : ZXF ∈ unitaryGroup (Fin 2) ℂ :=
+  Submonoid.mul_mem _ (Submonoid.mul_mem _ Zg_unitary X_unitary) F_unitary
+
+/-- Lemma A.2 (p. 19). For any n, the n-qubit two-level ZXF gate can be represented over
+{X, CX, CCX, F} with a single dirty ancilla. -/
+theorem lemma_A_2 (n : ℕ) (a : Fin 2 ↪ Fin (2 ^ n)) :
+    RepresentsDirty gatesF n 1 (multiLevel ZXF a) := by
+  cases n with
+  | zero => exact (no_pair_zero a).elim
+  | succ k =>
+    -- ZXF = X(ZXF) · X · (ZXF)X on the target of CᵏX
+    exact representsDirty_twoLevel toffoliGates_sub_gatesF le_rfl ZXF_unitary
+      (ctrlZXF_mem_gatesF _ (ctrlX_mem_gatesF _ (last_not_mem_castAdd k))) a
+
+/-- Lemma A.5 (p. 21). For any n, the n-qubit two-level X and Z gates can be represented over
+the gate set {X, CX, CCX, ωH, S} with a single dirty ancilla. -/
+theorem lemma_A_5 (n : ℕ) (a : Fin 2 ↪ Fin (2 ^ n)) :
+    RepresentsDirty gatesWS n 1 (multiLevel X a) ∧
+      RepresentsDirty gatesWS n 1 (multiLevel Zg a) := by
+  -- "Recall that the two-level X gate is representable over {X, CX, CCX} with a single dirty
+  -- ancilla [9]"
+  refine ⟨representsDirty_of_placed (mL_unitary X_unitary a) (circuitMatrices_mono
+    toffoliGates_sub_gatesWS (placed_X_pair_mem multiLevel_X_mem_gray representsDirty_ctrlX a)),
+    ?_⟩
+  cases n with
+  | zero => exact (no_pair_zero a).elim
+  | succ k =>
+    -- Z = (ωH)† X (ωH) on the target of CᵏX
+    exact representsDirty_twoLevel toffoliGates_sub_gatesWS le_rfl Zg_unitary
+      (ctrlZ_mem_gatesWS _ (ctrlX_mem_gatesWS _ (last_not_mem_castAdd k))) a
+
+/-- Lemma A.6 (p. 21). For any n, the n-qubit two-level S operators can be represented over
+{X, CX, CCX, ωH, S} with two dirty ancillas. -/
+theorem lemma_A_6 (n : ℕ) (a : Fin 2 ↪ Fin (2 ^ n)) :
+    RepresentsDirty gatesWS n 2 (multiLevel S a) := by
+  cases n with
+  | zero => exact (no_pair_zero a).elim
+  | succ k =>
+    exact representsDirty_twoLevel toffoliGates_sub_gatesWS (by norm_num) S_unitary
+      (placed_ctrlS_mem k) a
+
+end AppLevels
 
 /-! ## Appendix A for the small n that the main lemmas leave out -/
 

@@ -18,7 +18,7 @@ local notation "s2" => ((Real.sqrt 2 : ℝ) : ℂ)
 /-! ## √2-denominator exponents over ℤ[i] (Def 3.8 with p = √2, R = ℤ[i]; form (12)) -/
 
 /-- Def 3.8 (p. 6), p = √2 and R = ℤ[i]: `q` is a √2-denominator exponent of `V`. -/
-def IsDenomExpSG {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (q : ℕ) : Prop :=
+def IsDenomExpSG {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (q : ℕ) : Prop :=
   ∀ i j, s2 ^ q * V i j ∈ ZI
 
 /-- 2^m √2 a ∉ ℤ[i] for a nonzero a ∈ ℤ[i], since √2 is irrational ("√2 ∉ ℤ[i]"). -/
@@ -60,8 +60,8 @@ lemma pow_two_sqrt2_mul_notMem {m : ℕ} {a : ℂ} (ha : a ∈ ZI) (ha0 : a ≠ 
 
 /-- Lemma 5.29 (p. 16). "Similar to the proof of Lemma 5.7": if q < q′ are exponents of
 different parity, then √2^{q′} V = 2^m √2 · √2^q V, which is impossible for a nonzero entry
-since √2 ∉ ℤ[i]. -/
-theorem lemma_5_29 {n : ℕ} (V : Matrix (Fin n) (Fin n) ℂ) (hV0 : V ≠ 0) {q q' : ℕ}
+since √2 ∉ ℤ[i]. V is any m × n matrix, as in Lemma 5.7. -/
+theorem lemma_5_29 {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (hV0 : V ≠ 0) {q q' : ℕ}
     (hq : IsDenomExpSG V q) (hq' : IsDenomExpSG V q') : q % 2 = q' % 2 := by
   suffices H : ∀ q q', q ≤ q' → IsDenomExpSG V q → IsDenomExpSG V q' → q % 2 = q' % 2 by
     rcases le_total q q' with h | h

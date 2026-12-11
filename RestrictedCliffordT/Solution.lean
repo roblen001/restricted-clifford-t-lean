@@ -484,9 +484,9 @@ theorem cor_intro_anc_free_ii_counter (n : ℕ) (hn : n = 2 ∨ n = 3) :
 /-! ## Further statements of the paper
 
 These are not restated in `Spec/Challenge.lean`. They cover the paper's other claims:
-the definitions and examples of §2–§3, the remark after Lemma 5.8, Lemma A.6, and the
-small-n cases of Propositions A.3, A.4 and A.9. The proofs are in `Solution/Background.lean`
-and `Solution/CliffordT.lean`. -/
+the definitions and examples of §2–§3, the remark after Lemma 5.8, the forms (6), (8) and
+(11), Lemmas A.1, A.2, A.5 and A.6, and the small-n cases of Propositions A.3, A.4 and A.9. The
+proofs are in `Solution/Background.lean` and `Solution/CliffordT.lean`. -/
 
 #print axioms Sol.prop_3_4_a
 #print axioms Sol.prop_3_4_b
@@ -500,6 +500,12 @@ and `Solution/CliffordT.lean`. -/
 #print axioms Sol.DI_slightly_smaller
 #print axioms Sol.remark_5_8_counterexample
 #print axioms Sol.remark_5_8
+#print axioms Sol.form_6
+#print axioms Sol.form_8
+#print axioms Sol.form_11
+#print axioms Sol.lemma_A_1
+#print axioms Sol.lemma_A_2
+#print axioms Sol.lemma_A_5
 #print axioms Sol.lemma_A_6
 #print axioms Sol.prop_A_3_one
 #print axioms Sol.prop_A_4_two
