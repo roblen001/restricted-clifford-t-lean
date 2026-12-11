@@ -1,7 +1,7 @@
 # Summary of FINDINGS.md
 
-One line per entry. Each tag links to the full entry in [FINDINGS.md](FINDINGS.md), which gives
-the details, counterexamples and the arguments we used.
+One line per entry; closely related entries share a line. Each tag links to the full entry in
+[FINDINGS.md](FINDINGS.md), which gives the details, counterexamples and the arguments we used.
 
 ## Issues in the paper
 
@@ -19,8 +19,8 @@ the details, counterexamples and the arguments we used.
 
 ### Proof steps that do not work as written
 
-- [I3](FINDINGS.md#i3) Prop 4.2: the circuit fails for m = 0 and n ≥ 3 (no wire is left as the
-  dirty ancilla); a different circuit works.
+- [I3](FINDINGS.md#i3) Prop 4.2: for m = 0 and n ≥ 3 the proof does not justify building CⁿX (no
+  wire is left as its dirty ancilla); a different circuit works.
 - [I7](FINDINGS.md#i7) Prop 4.6: the CS circuit as drawn gives CS†. Swapping S and S† gives CS.
 - [I9](FINDINGS.md#i9), [I17](FINDINGS.md#i17), [I20](FINDINGS.md#i20), [I23](FINDINGS.md#i23)
   Lemmas 5.3, 5.13, 5.18, 5.24: q is not tied to the least denominator exponent. In 5.3 and
@@ -50,14 +50,16 @@ the details, counterexamples and the arguments we used.
 ## Proofs not given in the paper
 
 - [P1](FINDINGS.md#p1) Cor 4.5: from Prop 4.4, since H ⊗ H is H on each of its wires.
-- [P2](FINDINGS.md#p2) Lemma 5.14, Thm 5.15: as Lemma 5.4; the base case uses that √2 is
-  irrational; no n < 4 split.
-- [P3](FINDINGS.md#p3) Lemma 5.19, Thm 5.20: as Lemma 5.4; no n < 4 split.
-- [P4](FINDINGS.md#p4) Lemma 5.25, Thm 5.26: as Lemma 5.4; the base case is iᵐ e_j, cleared by
-  i_[j′] applied 3m times.
+- [P2](FINDINGS.md#p2) Lemma 5.14, Thm 5.15: vector induction as in Lemma 5.4, column recursion
+  as in Thm 5.5; the base case uses that √2 is irrational; no n < 4 split.
+- [P3](FINDINGS.md#p3) Lemma 5.19, Thm 5.20: vector induction as in Lemma 5.4, column recursion
+  as in Thm 5.5; no n < 4 split.
+- [P4](FINDINGS.md#p4) Lemma 5.25, Thm 5.26: vector induction as in Lemma 5.4, column recursion
+  as in Thm 5.5; the base case is iᵐ e_j, cleared by i_[j′] applied 3m times.
 - [P5](FINDINGS.md#p5) Lemma 5.29: as Lemma 5.7.
 - [P6](FINDINGS.md#p6) Cors 5.6, 5.11, 5.16, 5.21, 5.27, 5.31 and §1: gate entries stay in the
-  ring; a generator's inverse is a power of it (orders 2, 4 and 8).
+  ring (in 5.11 and 5.31, in the form (1/√2)^q W with one common q); a generator's inverse is a
+  power of it (orders 2, 4 and 8).
 - [P7](FINDINGS.md#p7) §1 ancilla-free Corollary: dropping det V = 1 holds for (i) with
   1 ≤ n ≤ 3 and for (ii) with n = 1.
 - [P8](FINDINGS.md#p8) Prop A.9, n = 2: no two-level ωSH or ωHS is Clifford.

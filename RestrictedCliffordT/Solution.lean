@@ -495,6 +495,8 @@ proofs are in `Solution/Background.lean` and `Solution/CliffordT.lean`. -/
 #print axioms Sol.representsClean_of_representsDirty
 #print axioms Sol.Z_mod_four
 #print axioms Sol.odd_iff_sq_mod_four
+#print axioms Sol.add_sub_cong_zero_ring
+#print axioms Sol.ldeR_spec_of_exists
 #print axioms Sol.HasForm.ldeR_spec
 #print axioms Sol.H_strictly_outside
 #print axioms Sol.DI_slightly_smaller

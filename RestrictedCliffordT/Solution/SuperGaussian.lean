@@ -59,8 +59,9 @@ lemma pow_two_sqrt2_mul_notMem {m : ℕ} {a : ℂ} (ha : a ∈ ZI) (ha0 : a ≠ 
 /-! ## Lemma 5.29 -/
 
 /-- Lemma 5.29 (p. 16). "Similar to the proof of Lemma 5.7": if q < q′ are exponents of
-different parity, then √2^{q′} V = 2^m √2 · √2^q V, which is impossible for a nonzero entry
-since √2 ∉ ℤ[i]. V is any m × n matrix, as in Lemma 5.7. -/
+different parity, then √2^{q′} V = 2^k √2 · √2^q V. That is impossible at a nonzero entry:
+2^k √2 a ∉ ℤ[i] for a nonzero a ∈ ℤ[i], since √2 is irrational. "√2 ∉ ℤ[i]" alone is not
+enough (FINDINGS.md, I24). V is any m × n matrix, as in Lemma 5.7. -/
 theorem lemma_5_29 {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) (hV0 : V ≠ 0) {q q' : ℕ}
     (hq : IsDenomExpSG V q) (hq' : IsDenomExpSG V q') : q % 2 = q' % 2 := by
   suffices H : ∀ q q', q ≤ q' → IsDenomExpSG V q → IsDenomExpSG V q' → q % 2 = q' % 2 by

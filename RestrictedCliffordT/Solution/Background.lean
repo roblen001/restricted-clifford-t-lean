@@ -3,8 +3,9 @@ import RestrictedCliffordT.Solution.AncillaFreeChar
 /-!
 # Background statements of §3–§4 and remarks (machine-checked)
 
-Statements the paper makes in its running text or as unnumbered remarks, which no numbered
-result depends on:
+Statements of the paper that are not main theorems in `Spec/Challenge.lean` and that no main
+theorem depends on: numbered results of §3 and Appendix A, claims in the running text, and
+unnumbered remarks.
 
 * Prop 3.4 (p. 5) as the paper states it, R/(r) = {…}: every element is congruent to one of
   the listed residues, and the listed residues are pairwise incongruent. (The case files use
@@ -12,7 +13,8 @@ result depends on:
 * §4 (p. 7): "a clean ancilla can always be used in place of a dirty ancilla".
 * The remark after Lemma 5.8 (p. 11), with the counterexample and the corrected reading
   (FINDINGS.md, I13).
-* §3: the congruence examples (ℤ/(2), ℤ/(4)), Definition 3.8 for a general ring and
+* §3: the congruence examples (ℤ/(2), ℤ/(4)), "u ≡ v (mod 2) gives u ± v ≡ 0 (mod 2)" for
+  subrings of ℂ and for any commutative ring, Definition 3.8 for a general ring and
   denominator, form (1), and the claims that H is not over D and that D[i] is "slightly
   smaller" than the Gaussian Clifford+T matrices.
 * §5.2–§5.4: matrices over D[√2], D[i√2] and D[i] have the forms (6), (8) and (11).
@@ -210,6 +212,18 @@ theorem add_sub_cong_zero (R : Subring ℂ) {u v : ℂ} (hv : v ∈ R) (h : ModI
   obtain ⟨t, ht, e⟩ := h
   exact ⟨⟨t + v, R.add_mem ht hv, by linear_combination e⟩, ⟨t, ht, by linear_combination e⟩⟩
 
+/-- §3.1 (p. 5), for any commutative ring R: "if u and v are two elements of a ring R and
+u ≡ v (mod 2), then u ± v ≡ 0 (mod 2)", with congruence modulo the ideal (2): "s ≡ s′ (mod r)
+if s − s′ ∈ (r)". -/
+theorem add_sub_cong_zero_ring {R : Type*} [CommRing R] {u v : R}
+    (h : u ≡ v [SMOD Ideal.span {(2 : R)}]) :
+    u + v ≡ 0 [SMOD Ideal.span {(2 : R)}] ∧ u - v ≡ 0 [SMOD Ideal.span {(2 : R)}] := by
+  rw [SModEq.sub_mem] at h
+  rw [SModEq.sub_mem, SModEq.sub_mem, sub_zero, sub_zero]
+  refine ⟨?_, h⟩
+  rw [show u + v = (u - v) + v * 2 by ring]
+  exact Ideal.add_mem _ h (Ideal.mul_mem_left _ v (Ideal.subset_span rfl))
+
 /-- §3.1 (p. 5): "an integer u ∈ ℤ is odd if and only if u² ≡ 1 (mod 4)". -/
 theorem odd_iff_sq_mod_four (u : ℤ) : Odd u ↔ u ^ 2 ≡ 1 [ZMOD 4] := by
   rw [Int.ModEq, Int.odd_iff]
@@ -237,17 +251,23 @@ def IsDenomExpR (R : Set ℂ) (p : ℂ) {m n : ℕ} (V : Matrix (Fin m) (Fin n) 
 noncomputable def ldeR (R : Set ℂ) (p : ℂ) {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℂ) : ℕ :=
   sInf {q | IsDenomExpR R p V q}
 
+/-- If V has a p-denominator exponent, then lde_p(V) is defined: it is a p-denominator exponent
+and at most every other one. This covers p = 0 too, where V = W with q = 0 is form (1). -/
+theorem ldeR_spec_of_exists {R : Set ℂ} {p : ℂ} {m n : ℕ} {V : Matrix (Fin m) (Fin n) ℂ}
+    (h : ∃ q, IsDenomExpR R p V q) :
+    IsDenomExpR R p V (ldeR R p V) ∧ ∀ q, IsDenomExpR R p V q → ldeR R p V ≤ q :=
+  ⟨Nat.sInf_mem (s := {k | IsDenomExpR R p V k}) h, fun _ hk => Nat.sInf_le hk⟩
+
 /-- A matrix of form (1) with p ≠ 0 has q as a p-denominator exponent, so lde_p(V) is defined:
 it is a p-denominator exponent and at most every other one. -/
 theorem HasForm.ldeR_spec {R : Set ℂ} {p : ℂ} (hp : p ≠ 0) {m n : ℕ}
     {V : Matrix (Fin m) (Fin n) ℂ} (h : HasForm R p V) :
     IsDenomExpR R p V (ldeR R p V) ∧ ∀ q, IsDenomExpR R p V q → ldeR R p V ≤ q := by
   obtain ⟨q, W, hW, hV⟩ := h
-  have hq : IsDenomExpR R p V q := fun i j => by
-    rw [hV, Matrix.smul_apply, smul_eq_mul, ← mul_assoc, mul_one_div_cancel (pow_ne_zero q hp),
-      one_mul]
-    exact hW i j
-  exact ⟨Nat.sInf_mem (s := {k | IsDenomExpR R p V k}) ⟨q, hq⟩, fun k hk => Nat.sInf_le hk⟩
+  refine ldeR_spec_of_exists ⟨q, fun i j => ?_⟩
+  rw [hV, Matrix.smul_apply, smul_eq_mul, ← mul_assoc, mul_one_div_cancel (pow_ne_zero q hp),
+    one_mul]
+  exact hW i j
 
 /-- The vector as an n × 1 matrix ("we can therefore talk about the denominator exponent of a
 vector"). -/

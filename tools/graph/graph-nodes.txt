@@ -3,13 +3,13 @@
 0|1|sdef||Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|ℤ[i] in Spec; ℤ[√2], ℤ[i√2], ℤ[ω]: Lean only|1
 0|2|sdef||Def 3.2  D|D = {u/2^q : u ∈ ℤ, q ∈ ℕ}|in Spec/Rings.lean|0
 0|3|sdef||Def 3.3  dyadic rings|D[√2], D[i√2], D[i], D[ω]|D[√2], D[i√2], D[i] in Spec; D[ω]: Lean only|1
-0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|R a subring of ℂ; examples ℤ/(2), ℤ/(4)|0
+0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|R ⊆ ℂ (u ± v ≡ 0: any ring); ℤ/(2), ℤ/(4)|0
 0|5|step||Prop 3.4  residue rings|ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)|as criteria and as R/(r) = {…}|1|D5
 0|6|step||Prop 3.5  ℤ[i√2] residues|u†u ≡ 0 or 1; unit residues mod 2i√2|all three items|1
 0|7|step||Prop 3.6  ℤ[i] residues|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|both items|0
-0|8|sdef||Def 3.7  W[a₁,…,aₙ]|n-level matrix of type W|in Spec; distinct aᵢ|0|I2
+0|8|sdef||Def 3.7  W[a₁,…,aₙ]|n-level matrix of type W|in Spec; distinct aᵢ|0|I2, D1
 0|9|step||Def 3.8  lde_p|least p-denominator exponent|general (R, p); agrees with each case|0
-0|10|sdef||Forms (1),(4),(12)|V = W/p^q with W over a ring R|(4), (12) in Spec; (1): Lean only|0
+0|10|sdef||Forms (1),(4),(6),(8),(12)|V = W/p^q with W over a ring R|(4), (12) in Spec; (1), (6), (8): Lean only|0
 0|11|sdef||U_n(R), unitary, det|n×n unitary with entries in R|unitaryOver in Spec; unitary, det: Mathlib|0
 1|0|sdef||Gates (§4 text)|−1, i, ω, P_ζ, Z, S, T, H, X, F|P_ζ, T: Lean only; F² = iH, F = SHTSHTSHSω⁻¹|0
 1|1|sdef||Gates (§4 text), continued|H⊗H, CH, CX, CCX, CⁿG, ωH|CH = I₂⊕H, CX = I₂⊕X, CCX = I₆⊕X|0
@@ -29,7 +29,7 @@
 2|0|sdef||Eq. (2) generators|(−1)[a], X[a,b], (H⊗H)[a,b,c,d]|in Spec/Generators.lean|0
 2|1|step||Lemma 5.1|n &lt; 4: unit vector → eⱼ|base case of Lemma 5.4|0
 2|2|step||Lemma 5.2|signs + H⊗H make 4 entries even|used by Lemma 5.3|0
-2|3|step|issue|Lemma 5.3|lde₂ &gt; 0 ⇒ lde₂ decreases|proof: q &gt; 1, q ≠ lde|1|I9
+2|3|step|issue|Lemma 5.3|lde₂ &gt; 0 ⇒ lde₂ decreases|proof: q &gt; 1, q not tied to lde|1|I9
 2|4|step||Lemma 5.4|unit vector → eⱼ|uses: Lemma 5.1, 5.3|1
 2|5|sthm||Theorem 5.5|G₁⋯G_ℓ V = I, V over D|statement in Spec/Challenge.lean|1
 2|6|sthm|issue,omit|Corollary 5.6|{X,CX,CCX,H⊗H} ⇔ U_{2ⁿ}(D)|uses: Thm 5.5, Prop 4.4|1|I10, P6
@@ -48,7 +48,7 @@
 3|5|sthm|omit|Corollary 5.16|{X,CX,CCX,H,CH} ⇔ U_{2ⁿ}(D[√2])|proof omitted; uses 5.15, Prop 4.8|1|P6
 3|6|sdef||Eq. (9) generators|(−1)[a], X[a,b], F[a,b]|in Spec/Generators.lean|0
 3|7|step||Lemma 5.17|F^{m₀}(−1)^{m₁}(−1)^{m₂}X^{m₃}: ≡ 0|uses: Prop 3.4, 3.5; F² = iH|0
-3|8|step|issue|Lemma 5.18|lde_{i√2} &gt; 0 ⇒ lde decreases|"(−2)^q" should be 2^q; q not lde|1|I19, I20
+3|8|step|issue|Lemma 5.18|lde_{i√2} &gt; 0 ⇒ lde decreases|"(−2)^q" should be 2^q; q not tied to lde|1|I19, I20
 3|9|step|omit|Lemma 5.19|unit vector → eⱼ|proof omitted; base case ±eⱼ|1|P3
 3|10|sthm|omit|Theorem 5.20|G₁⋯G_ℓ V = I, V over D[i√2]|proof omitted; column recursion|1|P3
 3|11|sthm|omit|Corollary 5.21|{X,CX,CCX,F} ⇔ U_{2ⁿ}(D[i√2])|uses: Thm 5.20, Prop 4.9|1|P6
@@ -76,7 +76,7 @@
 5|8|step||Proposition A.8|two-level iZ, no ancilla|uses: Prop A.7|1
 5|9|step|omit|Proposition A.9|two-level ωSH, ωHS (n ≠ 2)|n = 2: with CS; without CS only Clifford|0|P8
 6|0|sthm|issue|Theorem* (§1)|(i)–(iv): gate sets ⇔ U_{2ⁿ}(R)|restates Cor 5.6, 5.16, 5.21, 5.27|0|I10, P6
-6|1|sthm||Corollary* (§1)|{…,H} and {…,H,S} ⇔ W/√2^q|restates Cor 5.11, 5.31|0
+6|1|sthm||Corollary* (§1)|{…,H} and {…,H,S} ⇔ W/√2^q|restates Cor 5.11, 5.31|0|P6
 6|2|sthm|issue,omit|Corollary* (§1), ancilla-free|n ≥ 4: (i), (ii) ⇔ det V = 1|n &lt; 4: false at n = 0, and for (ii) at n = 2, 3|0|I1, P7
 6|3|note||§2 Overview: column recursion|Giles–Selinger column recursion|generic: Solution/Framework.lean|0
 6|4|note||§2 Clifford+T ⇒ D[ω]|circuits over {H, CX, T} give U(D[ω])|the converse is cited ([KMM], [GS13])|0

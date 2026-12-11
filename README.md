@@ -20,7 +20,7 @@ found, and [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives each one in a single
 | `RestrictedCliffordT/Solution.lean` | The same theorems, with proofs |
 | `RestrictedCliffordT/Solution/` | Lemmas, one file per part of the paper, and the paper's remaining claims (`Background.lean`, `CliffordT.lean`) |
 | `FINDINGS.md` | Corrections of the paper, deviations from it, and the proofs it omits |
-| `FINDINGS-SUMMARY.md` | One line per entry of `FINDINGS.md`, with links to it |
+| `FINDINGS-SUMMARY.md` | A short line for each entry of `FINDINGS.md`, with links to it |
 
 ## Review process
 
