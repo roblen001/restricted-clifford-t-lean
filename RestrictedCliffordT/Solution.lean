@@ -9,6 +9,7 @@ import RestrictedCliffordT.Solution.Characterizations
 import RestrictedCliffordT.Solution.BBC95
 import RestrictedCliffordT.Solution.GrayCode
 import RestrictedCliffordT.Solution.AncillaFreeChar
+import RestrictedCliffordT.Solution.CliffordT
 
 /-!
 # Solution (machine-checked)
@@ -479,3 +480,33 @@ theorem cor_intro_anc_free_ii_counter (n : ℕ) (hn : n = 2 ∨ n = 3) :
   cor_intro_anc_free_ii_counter_sol n hn
 
 #print axioms cor_intro_anc_free_ii_counter
+
+/-! ## Further statements of the paper
+
+These are not restated in `Spec/Challenge.lean`. They cover the paper's other claims:
+the definitions and examples of §2–§3, the remark after Lemma 5.8, Lemma A.6, and the
+small-n cases of Propositions A.3, A.4 and A.9. The proofs are in `Solution/Background.lean`
+and `Solution/CliffordT.lean`. -/
+
+#print axioms Sol.prop_3_4_a
+#print axioms Sol.prop_3_4_b
+#print axioms Sol.prop_3_4_c
+#print axioms Sol.prop_3_4_d
+#print axioms Sol.representsClean_of_representsDirty
+#print axioms Sol.Z_mod_four
+#print axioms Sol.odd_iff_sq_mod_four
+#print axioms Sol.HasForm.ldeR_spec
+#print axioms Sol.H_strictly_outside
+#print axioms Sol.DI_slightly_smaller
+#print axioms Sol.remark_5_8_counterexample
+#print axioms Sol.remark_5_8
+#print axioms Sol.lemma_A_6
+#print axioms Sol.prop_A_3_one
+#print axioms Sol.prop_A_4_two
+#print axioms Sol.prop_A_9_two
+#print axioms Sol.prop_A_9_two_not_without_CS
+#print axioms Sol.rings_lattice
+#print axioms Sol.Domega_form
+#print axioms Sol.rings_overview
+#print axioms Sol.F_eq_SHT
+#print axioms Sol.cliffordT_only_if

@@ -1,53 +1,51 @@
 # Restricted Clifford+T: a Lean formalization
 
-A Lean 4 / Mathlib formalization of results from
+A Lean 4 / Mathlib formalization of
 
 > M. Amy, A. N. Glaudell, N. J. Ross, *Number-Theoretic Characterizations of Some
 > Restricted Clifford+T Circuits*, Quantum 4, 252 (2020).
 > [arXiv:1908.06076](https://arxiv.org/abs/1908.06076)
 
-## Scope
+Every result the paper proves is formalized, along with the three results from other papers
+that its proofs rely on ([GS13], [NC §4.5.2], [BBC95]). Where the paper has a gap or an error,
+we prove a corrected version; [NOTES.md](NOTES.md) lists every correction and deviation.
 
-**Current target:** Theorem 5.5, the case D = ℤ[1/2] (§5.1):
+## Repository layout
 
-> "If V is an n-dimensional unitary matrix with entries in D, then there exist
-> generators G₁, …, G_ℓ from (2) such that G₁ ⋯ G_ℓ V = I."
+| Path | Contents |
+|---|---|
+| `RestrictedCliffordT/Spec/` | The definitions used to state the results |
+| `RestrictedCliffordT/Spec/Challenge.lean` | The main theorems and the three external results, stated with `sorry` |
+| `RestrictedCliffordT/Solution.lean` | The same theorems, with proofs |
+| `RestrictedCliffordT/Solution/` | Lemmas, one file per part of the paper, and the paper's remaining claims (`Background.lean`, `CliffordT.lean`) |
+| `NOTES.md` | Corrections of the paper, deviations from it, and the proofs it omits |
 
-The repository is laid out so that more results from the paper can be added later.
+## What to review
 
-### Dependency graph of the full paper
+Lean checks every proof, so the proofs need no review. What Lean cannot check is whether the
+statements match the paper. That part is kept small: it is the `Spec/` folder. To review the
+formalization, read `Spec/` against the paper, with `NOTES.md` alongside.
 
-The plan is to extend the formalization to the whole paper. The graph shows every
-definition and result, how they depend on each other, and which ones a human has to
-check (the Spec files) and which ones only Lean checks. Results marked ✓ are done.
+`lake comparator` then confirms that each theorem in `Solution.lean` has exactly the statement
+in `Challenge.lean`, uses only the standard axioms (`propext`, `Quot.sound`,
+`Classical.choice`), and is accepted by the kernel. Add `--paranoid` to also run the other
+kernels bundled with Lean.
 
-![Dependency graph of the full paper](scope-dependencies.svg)
+Statements outside `Spec/` (lemmas and the smaller claims) carry a docstring naming where they
+appear in the paper.
 
-## How to review
+The graph shows every result of the paper, where its statement lives, and what it depends on.
 
-| Path | What it contains | Trust |
-|---|---|---|
-| `RestrictedCliffordT/Spec/Rings.lean`, `MultiLevel.lean`, `Gates.lean`, `Generators.lean` | Definitions needed to state the results, one file per part of the paper (`Spec/Defs.lean` imports them all) | **Read by a human** |
-| `RestrictedCliffordT/Spec/Challenge.lean` | The main theorems, stated with `sorry` | **Read by a human** |
-| `RestrictedCliffordT/Solution.lean` | The same theorems with full proofs, written with AI help | Checked by Lean |
-| `RestrictedCliffordT/Solution/` | The lemmas those proofs use, one file per part of the paper | Checked by Lean |
-| `comparator.json` | Configuration for `lake comparator` | |
-| `NOTES.md` | Changes from the paper we agreed on, and problems we found in it | Read by a human |
-
-To check the result:
-
-1. Confirm that `Spec/` says what the paper says. No tool can check this.
-2. Confirm that the project builds.
-3. Run `lake comparator`. It checks that every theorem in `Solution.lean` has exactly
-   the statement given in `Challenge.lean`, uses only `propext`, `Quot.sound` and
-   `Classical.choice`, and is accepted by the kernel. Add `--paranoid` to also run
-   the other kernels bundled with Lean.
+![Dependency graph](scope-dependencies.svg)
 
 ## Building
 
 ```
 lake exe cache get   # download prebuilt Mathlib
 lake build
+lake comparator      # needs bubblewrap (Linux only; on Windows, use WSL)
 ```
 
-`lake comparator` requires `bubblewrap`, which only runs on Linux. On Windows, use WSL.
+## License
+
+MIT. See [LICENSE](LICENSE).
