@@ -753,9 +753,30 @@ def pauli1 : Set (Matrix (Fin 2) (Fin 2) ℂ) := {1, X, Zg, X * Zg}
 def Pauli2 : Set (Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ) :=
   {M | ∃ c ∈ phase4, ∃ A ∈ pauli1, ∃ B ∈ pauli1, M = c • (P2 0 A * P2 1 B)}
 
-/-- U is in the Clifford group: conjugation by U maps the Pauli group into itself. -/
+/-- U is in the Clifford group: U is unitary, and conjugation by U maps the Pauli group into
+itself. -/
 def Clifford2 (U : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ) : Prop :=
-  ∀ M ∈ Pauli2, ∃ M' ∈ Pauli2, U * M = M' * U
+  U ∈ unitaryGroup (Fin (2 ^ 2)) ℂ ∧ ∀ M ∈ Pauli2, ∃ M' ∈ Pauli2, U * M = M' * U
+
+lemma placed_conjTranspose {k w : ℕ} (g : Matrix (Fin (2 ^ k)) (Fin (2 ^ k)) ℂ)
+    (a : Fin k ↪ Fin w) : (placed g a)ᴴ = placed gᴴ a := by
+  ext i j
+  simp only [conjTranspose_apply, placed]
+  split_ifs with h1 h2 h2
+  · rfl
+  · exact absurd (fun t ht => (h1 t ht).symm) h2
+  · exact absurd (fun t ht => (h2 t ht).symm) h1
+  · exact star_zero _
+
+/-- A unitary gate placed on wires is unitary. -/
+lemma placed_mem_unitaryGroup {k w : ℕ} {g : Matrix (Fin (2 ^ k)) (Fin (2 ^ k)) ℂ}
+    (hg : g ∈ unitaryGroup (Fin (2 ^ k)) ℂ) (a : Fin k ↪ Fin w) :
+    placed g a ∈ unitaryGroup (Fin (2 ^ w)) ℂ := by
+  rw [mem_unitaryGroup_iff', star_eq_conjTranspose] at hg ⊢
+  rw [placed_conjTranspose, ← placed_mul, hg, placed_one]
+
+lemma CX_unitary : CX ∈ unitaryGroup (Fin 4) ℂ := by
+  rw [CX_eq_ctrl]; exact ctrl_mem_unitaryGroup 1 X_unitary
 
 lemma phase4_mul {c d : ℂ} (hc : c ∈ phase4) (hd : d ∈ phase4) : c * d ∈ phase4 := by
   simp only [phase4, Set.mem_insert_iff, Set.mem_singleton_iff] at hc hd ⊢
@@ -812,16 +833,18 @@ lemma P2_mem (t : Fin 2) {A} (hA : A ∈ pauli1) : P2 t A ∈ Pauli2 := by
   · exact ⟨1, by simp [phase4], A, hA, 1, h1, by simp only [P2, placed_one, mul_one, one_smul]; rfl⟩
   · exact ⟨1, by simp [phase4], 1, h1, A, hA, by simp only [P2, placed_one, one_mul, one_smul]; rfl⟩
 
-lemma Clifford2_one : Clifford2 1 := fun M hM => ⟨M, hM, by rw [one_mul, mul_one]⟩
+lemma Clifford2_one : Clifford2 1 :=
+  ⟨one_mem _, fun M hM => ⟨M, hM, by rw [one_mul, mul_one]⟩⟩
 
 lemma Clifford2_mul {U V} (hU : Clifford2 U) (hV : Clifford2 V) : Clifford2 (U * V) := by
-  intro M hM
-  obtain ⟨M₁, hM₁, h₁⟩ := hV M hM
-  obtain ⟨M₂, hM₂, h₂⟩ := hU M₁ hM₁
+  refine ⟨mul_mem hU.1 hV.1, fun M hM => ?_⟩
+  obtain ⟨M₁, hM₁, h₁⟩ := hV.2 M hM
+  obtain ⟨M₂, hM₂, h₂⟩ := hU.2 M₁ hM₁
   exact ⟨M₂, hM₂, by rw [mul_assoc, h₁, ← mul_assoc, h₂, mul_assoc]⟩
 
-/-- It suffices to check X and Z on each wire. -/
+/-- For a unitary U, it suffices to check X and Z on each wire. -/
 lemma Clifford2_of_gen {U : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ}
+    (hU : U ∈ unitaryGroup (Fin (2 ^ 2)) ℂ)
     (h : ∀ s : Fin 2, ∀ A ∈ ({X, Zg} : Set (Matrix (Fin 2) (Fin 2) ℂ)),
       ∃ M' ∈ Pauli2, U * P2 s A = M' * U) : Clifford2 U := by
   have h1 : ∀ s : Fin 2, ∀ A ∈ pauli1, ∃ M' ∈ Pauli2, U * P2 s A = M' * U := by
@@ -835,18 +858,19 @@ lemma Clifford2_of_gen {U : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ}
       obtain ⟨M₂, hM₂, h₂⟩ := h s Zg (by simp)
       refine ⟨M₁ * M₂, Pauli2_mul hM₁ hM₂, ?_⟩
       rw [P2, placed_mul, ← mul_assoc, ← P2, h₁, mul_assoc, ← P2, h₂, mul_assoc]
-  intro M hM
+  refine ⟨hU, fun M hM => ?_⟩
   obtain ⟨c, hc, A, hA, B, hB, rfl⟩ := hM
   obtain ⟨M₁, hM₁, h₁⟩ := h1 0 A hA
   obtain ⟨M₂, hM₂, h₂⟩ := h1 1 B hB
   refine ⟨c • (M₁ * M₂), Pauli2_smul hc (Pauli2_mul hM₁ hM₂), ?_⟩
   rw [mul_smul_comm, ← mul_assoc, h₁, mul_assoc, h₂, smul_mul_assoc, mul_assoc]
 
-/-- A one-qubit gate g on wire t is Clifford if g X g⁻¹ and g Z g⁻¹ are Paulis up to phase. -/
-lemma Clifford2_P2 (g : Matrix (Fin 2) (Fin 2) ℂ) (t : Fin 2)
+/-- A unitary one-qubit gate g on wire t is Clifford if g X g⁻¹ and g Z g⁻¹ are Paulis up to
+phase. -/
+lemma Clifford2_P2 (g : Matrix (Fin 2) (Fin 2) ℂ) (t : Fin 2) (hu : g ∈ unitaryGroup (Fin 2) ℂ)
     (hg : ∀ A ∈ ({X, Zg} : Set (Matrix (Fin 2) (Fin 2) ℂ)),
       ∃ e ∈ phase4, ∃ A' ∈ pauli1, g * A = e • (A' * g)) : Clifford2 (P2 t g) := by
-  apply Clifford2_of_gen
+  refine Clifford2_of_gen (placed_mem_unitaryGroup (k := 1) hu (pt t)) ?_
   intro s A hA
   by_cases hst : s = t
   · subst hst
@@ -901,7 +925,7 @@ lemma Clifford2_CX (a : Fin 2 ↪ Fin 2) : Clifford2 (placed (k := 2) CX a) := b
   have hCX : placed (k := 2) CX a = placed CX2 a := by
     rw [CX2, placed_placed]; rfl
   rw [hCX]
-  apply Clifford2_of_gen
+  refine Clifford2_of_gen (placed_mem_unitaryGroup (placed_mem_unitaryGroup CX_unitary _) a) ?_
   intro s A hA
   obtain ⟨i, rfl⟩ := Finite.surjective_of_injective a.injective s
   have pX : X ∈ pauli1 := by simp [pauli1]
@@ -926,11 +950,11 @@ lemma Clifford2_placed {M} (hM : M ∈ placedGates gatesWS 2) : Clifford2 M := b
   obtain ⟨g, hg, a, rfl⟩ := hM
   simp only [gatesWS, Set.mem_insert_iff, Set.mem_singleton_iff] at hg
   rcases hg with rfl | rfl | rfl | rfl | rfl
-  · rw [emb_one a]; exact Clifford2_P2 X _ X_cliff
+  · rw [emb_one a]; exact Clifford2_P2 X _ X_unitary X_cliff
   · exact Clifford2_CX a
   · exact absurd (Fintype.card_le_of_embedding a) (by simp)
-  · rw [emb_one a]; exact Clifford2_P2 omegaH _ omegaH_cliff
-  · rw [emb_one a]; exact Clifford2_P2 S _ S_cliff
+  · rw [emb_one a]; exact Clifford2_P2 omegaH _ omegaH_unitary omegaH_cliff
+  · rw [emb_one a]; exact Clifford2_P2 S _ S_unitary S_cliff
 
 lemma Clifford2_of_mem {U} (hU : U ∈ circuitMatrices gatesWS 2) : Clifford2 U := by
   obtain ⟨Gs, hGs, rfl⟩ := hU
@@ -1008,7 +1032,7 @@ lemma not_Clifford2_mL (W : Matrix (Fin 2) (Fin 2) ℂ) (hW0 : W 0 0 ≠ 0)
     · have h1 : u 1 ≠ v 1 := fun h1 => huv (by rw [bits2_eta u, bits2_eta v, h0, h1])
       rw [ite_eq_right (show ¬ (u + f) 1 = v 1 + f 1 by simpa using h1), mul_zero]
     · rw [ite_eq_right (show ¬ (u + f) 0 = v 0 + f 0 by simpa using h0), zero_mul]
-  obtain ⟨M', hM', h⟩ := hU M hM
+  obtain ⟨M', hM', h⟩ := hU.2 M hM
   have lhs : (multiLevel W a * M) (a 0) c = W 0 0 := by
     have e := mL_mulVec_emb W a (fun k => M k c) 0
     simp only [mulVec, dotProduct, Function.comp_apply, Fin.sum_univ_two] at e
