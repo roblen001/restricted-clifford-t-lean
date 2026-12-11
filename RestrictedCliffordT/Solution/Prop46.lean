@@ -6,9 +6,9 @@ import RestrictedCliffordT.Solution.DICase
 
 The paper's proof: by Corollary 4.3 it suffices to build CS and C(ωH) over
 {X, CX, CCX, ωH, S} with at most one dirty ancilla, using the two circuit identities of the
-proof. The CS circuit is used with S and S† swapped: as printed it gives CS† (NOTES.md).
+proof. The CS circuit is used with S and S† swapped: as printed it gives CS† (FINDINGS.md, I6).
 S† = S³ and (ωH)† = (ωH)⁷ are circuits over the gate set. For i_[a], X_[a,b] and ωH_[a,b] on
-fewer qubits than Corollary 4.3 needs (NOTES.md, Corollary 4.3), the direct circuits are used.
+fewer qubits than Corollary 4.3 needs (FINDINGS.md, I4), the direct circuits are used.
 -/
 
 open Matrix
@@ -162,7 +162,7 @@ lemma placed_iGate {w : ℕ} (a : Fin 0 ↪ Fin w) :
   · rw [bv_placed_of_not_agree _ _ (fun h => hxy (hag.1 h)), bv_smul, bv_one, ite_eq_right hxy,
       mul_zero]
 
-/-- The paper's first identity, with S and S† swapped (NOTES.md): CS ⊗ I as the circuit, in
+/-- The paper's first identity, with S and S† swapped (FINDINGS.md, I6): CS ⊗ I as the circuit, in
 time order, S, CCX, ωH, CCX, (ωH)†, S†, CCX, the one-wire gates acting on the third wire (the
 dirty ancilla). Here CS = C²i on the first two wires. -/
 lemma cs_circuit :

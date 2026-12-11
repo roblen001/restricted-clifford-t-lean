@@ -4,7 +4,7 @@ import RestrictedCliffordT.Solution.Prop42
 # §4: Corollary 4.3 (machine-checked)
 
 W_[a] = V†(CⁿW)V for a permutation matrix V (the paper's proof), with CⁿW from Proposition 4.2
-and V from Proposition 4.1. As agreed (NOTES.md), W_[a] is 2^{n+m} × 2^{n+m} with n ≥ 1.
+and V from Proposition 4.1. As agreed (FINDINGS.md, I4), W_[a] is 2^{n+m} × 2^{n+m} with n ≥ 1.
 -/
 
 open Matrix
@@ -130,7 +130,7 @@ theorem clean_multiLevel_of_cleanFor (hGray : GrayCode) (hBBC : BBC95) {G : Set 
 /-- Corollary 4.3 (p. 7). Let W be a 2^m × 2^m unitary matrix and let 𝒢 be a set of gates. If
 CW can be exactly represented over {X, CX, CCX} ∪ 𝒢 with at most one dirty ancilla, then
 W_[a₁, a₂, …, a_{2^m}] is representable over {X, CX, CCX} ∪ 𝒢 with at most one clean ancilla.
-(Here W_[a] is 2^{n+m} × 2^{n+m} with n ≥ 1, as in the paper's proof; see NOTES.md.) -/
+(Here W_[a] is 2^{n+m} × 2^{n+m} with n ≥ 1, as in the paper's proof; see FINDINGS.md, I4.) -/
 theorem cor_4_3 (hGray : GrayCode) (hBBC : BBC95) (G : Set Gate) (m : ℕ)
     (W : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) (hW : W ∈ unitaryGroup (Fin (2 ^ m)) ℂ)
     (hCW : ∃ k ≤ 1, RepresentsDirty ({⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩} ∪ G) (1 + m) k (ctrl 1 W))

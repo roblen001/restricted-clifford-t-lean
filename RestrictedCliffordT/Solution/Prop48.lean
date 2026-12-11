@@ -6,8 +6,8 @@ import RestrictedCliffordT.Solution.Cor47
 The paper's proof: (−1)_[a] by Proposition 4.4, since circuits over {X, CX, CCX, H ⊗ H} are
 circuits over {X, CX, CCX, H, CH} (H ⊗ H is H on each of its two wires); X_[a,b] and H_[a,b] by
 Corollary 4.3 from the gates CX and CH. On 0 qubits, where Proposition 4.4 does not apply
-(NOTES.md), (−1)_[a] = [−1] is −I = ZXZX on the ancilla, as in Corollary 4.5. For X_[a,b] and
-H_[a,b] on one qubit (NOTES.md, Corollary 4.3), the gates X and H are used directly.
+(FINDINGS.md, I5), (−1)_[a] = [−1] is −I = ZXZX on the ancilla, as in Corollary 4.5. For X_[a,b] and
+H_[a,b] on one qubit (FINDINGS.md, I4), the gates X and H are used directly.
 -/
 
 open Matrix

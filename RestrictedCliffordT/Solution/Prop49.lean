@@ -11,7 +11,7 @@ The paper's proof: by Corollary 4.3 it suffices to build CZ (for (−1)_[a] = Z_
   the control set to 1) and whose CZ gate is the circuit above. The circuit is checked directly,
   one 2 × 2 identity for each value of the control.
 
-For the generators on fewer qubits than Corollary 4.3 needs (NOTES.md, Corollary 4.3), the
+For the generators on fewer qubits than Corollary 4.3 needs (FINDINGS.md, I4), the
 direct circuits are used: on 0 qubits (−1)_[a] = [−1] is −I = ZXZX on the ancilla.
 -/
 

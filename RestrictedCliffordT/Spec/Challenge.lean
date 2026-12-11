@@ -100,7 +100,7 @@ Readings (agreed):
     and only if V ∈ U_{2ⁿ}(D). Moreover, a single ancilla always suffices to construct a
     circuit for V."
 -/
--- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (NOTES.md).
+-- n ≥ 1 is added to the single-ancilla part: for n = 0 it fails for V = −1 (FINDINGS.md, I9).
 theorem cor_5_6 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
@@ -200,7 +200,7 @@ theorem cor_5_31 (n : ℕ)
     where ω = e^{iπ/4} and F ∝ √H. Moreover, in (i)-(iv), a single ancilla is sufficient."
 -/
 -- One theorem per item, each with its single-ancilla part. In (i), n ≥ 1 is added to the
--- single-ancilla part, as in Corollary 5.6 (NOTES.md).
+-- single-ancilla part, as in Corollary 5.6 (FINDINGS.md, I9).
 theorem thm_intro_i (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
@@ -266,8 +266,9 @@ theorem cor_intro_ii (n : ℕ)
     In (i) and (ii), the requirement that det V = 1 can be dropped for n < 4."
 -/
 -- One theorem per item for n ≥ 4. The last sentence (n < 4) has no proof in the paper and does
--- not hold in every case (NOTES.md): it holds for (i) with 1 ≤ n ≤ 3 and for (ii) with n = 1,
--- and fails for (ii) with n = 2, 3 and for n = 0. Those cases are stated after these two.
+-- not hold in every case (FINDINGS.md, I1 and P7): it holds for (i) with 1 ≤ n ≤ 3 and for
+-- (ii) with n = 1, and fails for (ii) with n = 2, 3 and for n = 0. Those cases are stated after
+-- these two.
 theorem cor_intro_anc_free_i (n : ℕ) (hn : 4 ≤ n)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ) :
     RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔

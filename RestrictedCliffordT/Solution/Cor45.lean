@@ -9,8 +9,8 @@ The paper gives no proof. It follows from Proposition 4.4:
   {X, CX, CCX, H};
 * I_{2^{n−1}} ⊗ H is the gate H on the last wire.
 
-On 0 qubits, where Proposition 4.4 does not apply (NOTES.md), the only generator is
-(−1)_[a] = [−1]. It is −I on the ancilla, and −I = Z X Z X with Z = H X H.
+On 0 qubits, where Proposition 4.4 does not apply (FINDINGS.md, I5), the only generator is
+(−1)_[a] = [−1]. It is −I on the ancilla, and −I = Z X Z X with Z = H X H (FINDINGS.md, D3).
 -/
 
 open Matrix

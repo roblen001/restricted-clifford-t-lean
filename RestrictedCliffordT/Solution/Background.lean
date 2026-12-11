@@ -11,7 +11,7 @@ result depends on:
   the coordinate criteria from the paper's proof.)
 * §4 (p. 7): "a clean ancilla can always be used in place of a dirty ancilla".
 * The remark after Lemma 5.8 (p. 11), with the counterexample and the corrected reading
-  (NOTES.md, Issues).
+  (FINDINGS.md, I12).
 * §3: the congruence examples (ℤ/(2), ℤ/(4)), Definition 3.8 for a general ring and
   denominator, form (1), and the claims that H is not over D and that D[i] is "slightly
   smaller" than the Gaussian Clifford+T matrices.
@@ -375,7 +375,7 @@ theorem DI_slightly_smaller :
 
 /-- The remark after Lemma 5.8 (p. 11), as written, is false: v = (2, 2)/√2³ = (1, 1)/√2 is a
 unit vector of the form u/√2^q with u an integer vector, q = 3 odd and dimension n = 2 < 4
-(NOTES.md, Issues). -/
+(FINDINGS.md, I12). -/
 theorem remark_5_8_counterexample :
     let u : Fin 2 → ℤ := fun _ => 2
     let v : Fin 2 → ℂ := (1 / s2) ^ 3 • (fun i => (u i : ℂ))
@@ -394,7 +394,7 @@ theorem remark_5_8_counterexample :
 
 /-- The remark after Lemma 5.8 (p. 11), with q the least √2-denominator exponent, as Lemma
 5.8's proof needs: there is no unit vector v = u/√2^q with u an integer vector, q odd, q ≥ 3,
-q least, and dimension n < 4. (NOTES.md, Issues.) -/
+q least, and dimension n < 4. (FINDINGS.md, I12.) -/
 theorem remark_5_8 {n : ℕ} (hn : n < 4) (v : Fin n → ℂ) (hunit : star v ⬝ᵥ v = 1) {q : ℕ}
     (hq : Odd q) (hq3 : 3 ≤ q) (u : Fin n → ℤ) (hv : v = (1 / s2) ^ q • (fun i => (u i : ℂ)))
     (hleast : ∀ q' < q, ¬ ∃ u' : Fin n → ℤ, v = (1 / s2) ^ q' • (fun i => (u' i : ℂ))) :

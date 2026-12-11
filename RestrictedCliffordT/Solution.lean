@@ -182,7 +182,7 @@ theorem bbc95 : BBC95 := representsDirty_ctrlX
 open Sol in
 /-- Corollary 5.6 (p. 10). The paper gives no proof (see `Solution/Characterizations.lean`).
 The single-ancilla part has n ≥ 1, and the case n = 0 of the "if" direction uses two clean
-ancillas (NOTES.md). -/
+ancillas (FINDINGS.md, I9). -/
 theorem cor_5_6 (n : ℕ)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :
     ((∃ m, RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨2, HH⟩} n m V) ↔
@@ -204,7 +204,7 @@ theorem cor_5_6 (n : ℕ)
       (fun _ hg => generatorsDyadicRing_order hg) hV.1 (thm_5_5 _ V hV.1 hV.2)
   refine ⟨⟨fun ⟨m, h⟩ => honly m h, fun hV => ?_⟩, fun hn ⟨m, h⟩ => hif hn (honly m h)⟩
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · -- n = 0: Theorem 5.5 and the two-ancilla circuit for [−1] (NOTES.md)
+  · -- n = 0: Theorem 5.5 and the two-ancilla circuit for [−1] (FINDINGS.md, I9)
     refine ⟨2, representsClean_of_generators (fun g hg => ?_)
       (fun _ hg => generatorsDyadicRing_order hg) hV.1
       (thm_5_5 _ V hV.1 hV.2)⟩
@@ -283,7 +283,7 @@ theorem cor_5_21 (n : ℕ)
 
 open Sol in
 /-- Corollary 5.22 (p. 14). "Only if" as in the paper; "if" reuses Theorem 5.20 and the
-Appendix A.1 circuits (NOTES.md, Deviations). -/
+Appendix A.1 circuits (FINDINGS.md, D4). -/
 theorem cor_5_22 (n : ℕ) (hn : 4 ≤ n)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DISqrt2 n) :
     RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, F⟩} n 0 V ↔ V.det = 1 :=
@@ -313,7 +313,7 @@ theorem cor_5_27 (n : ℕ)
 
 open Sol in
 /-- Corollary 5.28 (p. 16). "Only if" as in the paper; "if" reuses Theorem 5.26 and the
-Appendix A.2 circuits (NOTES.md, Deviations). -/
+Appendix A.2 circuits (FINDINGS.md, D4). -/
 theorem cor_5_28 (n : ℕ) (hn : 4 ≤ n)
     (V : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) (hV : V ∈ unitaryOver DI n) :
     RepresentsClean {⟨1, X⟩, ⟨2, CX⟩, ⟨3, CCX⟩, ⟨1, omegaH⟩, ⟨1, S⟩} n 0 V ↔ V.det = 1 :=

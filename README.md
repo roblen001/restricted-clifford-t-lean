@@ -8,7 +8,8 @@ A Lean 4 / Mathlib formalization of
 
 Every result the paper proves is formalized, along with the three results from other papers
 that its proofs rely on ([GS13], [NC §4.5.2], [BBC95]). Where the paper has a gap or an error,
-we prove a corrected version; [NOTES.md](NOTES.md) lists every correction and deviation.
+we prove a corrected version; [FINDINGS.md](FINDINGS.md) lists every correction and deviation,
+and [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives each one in a single line.
 
 ## Repository layout
 
@@ -18,13 +19,14 @@ we prove a corrected version; [NOTES.md](NOTES.md) lists every correction and de
 | `RestrictedCliffordT/Spec/Challenge.lean` | The main theorems and the three external results, stated with `sorry` |
 | `RestrictedCliffordT/Solution.lean` | The same theorems, with proofs |
 | `RestrictedCliffordT/Solution/` | Lemmas, one file per part of the paper, and the paper's remaining claims (`Background.lean`, `CliffordT.lean`) |
-| `NOTES.md` | Corrections of the paper, deviations from it, and the proofs it omits |
+| `FINDINGS.md` | Corrections of the paper, deviations from it, and the proofs it omits |
+| `FINDINGS-SUMMARY.md` | One line per entry of `FINDINGS.md`, with links to it |
 
 ## Review process
 
 Lean checks every proof, so we did not review the proofs. What Lean cannot check is whether the
 statements match the paper. That part is kept small: it is the `Spec/` folder. We reviewed the
-formalization by reading `Spec/` against the paper, with `NOTES.md` alongside.
+formalization by reading `Spec/` against the paper, with `FINDINGS.md` alongside.
 
 We then ran `lake comparator --paranoid`. It confirms that each theorem in `Solution.lean` has
 exactly the statement in `Challenge.lean`, uses only the standard axioms (`propext`,
@@ -54,7 +56,7 @@ This formalization was written with an AI assistant.
 - every definition and theorem statement in `Spec/`, including `Spec/Challenge.lean`;
 - the statements of the paper's remaining claims in `Solution/Background.lean` and
   `Solution/CliffordT.lean`;
-- every entry in `NOTES.md`.
+- every entry in `FINDINGS.md`.
 
 **Written by the AI:** all the Lean proofs (`Solution.lean` and `Solution/`) and the lemma
 statements they use.
@@ -62,8 +64,8 @@ statements they use.
 **What this does and does not guarantee.** The statements above were checked against the paper
 by a human. Lean has checked every proof, so each statement is proved as written. The proofs,
 however, were written by the AI and do not always follow the paper's proofs step by step. We
-recorded every deviation we found in `NOTES.md`, but with AI-written proofs some differences may
-have gone unnoticed. Treat `NOTES.md` as a careful list, not a guaranteed complete one.
+recorded every deviation we found in `FINDINGS.md`, but with AI-written proofs some differences may
+have gone unnoticed. Treat `FINDINGS.md` as a careful list, not a guaranteed complete one.
 
 ## License
 

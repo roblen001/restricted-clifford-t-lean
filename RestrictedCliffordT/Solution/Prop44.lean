@@ -5,7 +5,7 @@ import RestrictedCliffordT.Solution.Blocks
 
 The paper's proof: by Corollary 4.3 it suffices to build CZ and C(H⊗H) over
 {X, CX, CCX, H⊗H} with at most one dirty ancilla, using the two circuit identities of the
-proof. For W_[a] on fewer qubits than Corollary 4.3 needs (NOTES.md, Corollary 4.3), the
+proof. For W_[a] on fewer qubits than Corollary 4.3 needs (FINDINGS.md, I4), the
 direct circuits are used.
 -/
 
@@ -399,7 +399,7 @@ lemma Zg_dirty_mem :
 
 /-- Proposition 4.4 (p. 7). The operators {(−1)_[a], X_[a,b], (H ⊗ H)_[a,b,c,d]}, where a, b,
 c, d are distinct elements of [2ⁿ], can be exactly represented by quantum circuits over
-{X, CX, CCX, H ⊗ H} using at most one clean ancilla. (Here n ≥ 1; see NOTES.md.) -/
+{X, CX, CCX, H ⊗ H} using at most one clean ancilla. (Here n ≥ 1; see FINDINGS.md, I5.) -/
 theorem prop_4_4 (hGray : GrayCode) (hBBC : BBC95) (N : ℕ) (hN : 1 ≤ N)
     {M : Matrix (Fin (2 ^ N)) (Fin (2 ^ N)) ℂ} (hM : M ∈ generatorsDyadicRing (2 ^ N)) :
     ∃ k ≤ 1, RepresentsClean gatesHH N k M := by

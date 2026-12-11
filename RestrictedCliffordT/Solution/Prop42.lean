@@ -8,10 +8,10 @@ CⁿW from CW, with one clean ancilla, over {X, CX, CCX} ∪ G. E3 (`BBC95`) giv
 * n = 1: CW itself, with the clean ancilla as its dirty ancilla (the paper's argument).
 * n ≥ 2 and m ≥ 1: the paper's circuit CⁿX · CW · CⁿX, where CⁿX goes from the n controls to
   the ancilla and uses one of W's wires as its dirty ancilla.
-* n ≥ 2 and m = 0: the paper's circuit has no wire left for CⁿX's dirty ancilla (see NOTES.md).
-  We use U₁ · U₂ · U₁ · P · U₁ · U₂ · U₁ instead, with U₁ = Cⁿ⁻¹X (controls 0, …, n − 2, target
-  the ancilla; wire n − 1 is its dirty ancilla), U₂ = CCX (controls the ancilla and wire n − 1,
-  target wire 0) and P = CW on the ancilla.
+* n ≥ 2 and m = 0: the paper's circuit has no wire left for CⁿX's dirty ancilla
+  (see FINDINGS.md, I3). We use U₁ · U₂ · U₁ · P · U₁ · U₂ · U₁ instead, with U₁ = Cⁿ⁻¹X
+  (controls 0, …, n − 2, target the ancilla; wire n − 1 is its dirty ancilla), U₂ = CCX
+  (controls the ancilla and wire n − 1, target wire 0) and P = CW on the ancilla.
 -/
 
 open Matrix

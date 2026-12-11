@@ -19,7 +19,7 @@ characterization". The two directions:
   its inverse is a power of itself, and V = G_ℓ⁻¹ ⋯ G₁⁻¹ is a product of generators. Each
   generator has a circuit with one clean ancilla (Propositions 4.4–4.9, Corollaries 4.5 and
   4.7), and since the ancilla is returned to |0⟩ the circuits can be composed.
-For Corollary 5.6 on 0 qubits, [−1] uses two clean ancillas (NOTES.md).
+For Corollary 5.6 on 0 qubits, [−1] uses two clean ancillas (FINDINGS.md, I9).
 
 For §1, the rings ℤ[1/2], ℤ[1/√2], ℤ[1/i√2] and ℤ[1/2, i] equal D, D[√2], D[i√2] and D[i].
 -/
@@ -332,7 +332,7 @@ lemma mL_negOne_zero (a : Fin 1 ↪ Fin (2 ^ 0)) :
   rw [hall i, hall j, mL_apply_emb]
   simp [negOne]
 
-/-- The two-ancilla circuit for [−1] (NOTES.md, Corollary 5.6): X₀ (H ⊗ H) X₀ (H ⊗ H) X₀ sends
+/-- The two-ancilla circuit for [−1] (FINDINGS.md, I9): X₀ (H ⊗ H) X₀ (H ⊗ H) X₀ sends
 |00⟩ to −|00⟩. -/
 lemma negOne_two_ancillas :
     ((-1 : ℂ) • 1 : Matrix (Fin (2 ^ 0)) (Fin (2 ^ 0)) ℂ) ∈ CleanCirc gatesHH 0 2 := by

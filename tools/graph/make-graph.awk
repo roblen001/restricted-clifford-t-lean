@@ -27,8 +27,8 @@ BEGIN {
   leg(940, ly, "ext", "Result from another paper: statement in Spec/Challenge.lean (human verified), proved in Lean")
   leg(18,  ly + 26, "step", "Lemma, or definition outside Spec/: proved in Lean")
   leg(400, ly + 26, "note", "Claim in the text (not numbered): proved in Lean")
-  printf "<text x=\"18\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#333\">Corrections of the paper and deviations from it are described in NOTES.md.</text>\n", ly+69
-  printf "<text x=\"560\" y=\"%d\" font-size=\"12\" fill=\"#333\" font-style=\"italic\">italic last line = the paper omits or only sketches the proof; ours is described in NOTES.md</text>\n", ly+69
+  printf "<text x=\"18\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#333\">Corrections of the paper and deviations from it are described in FINDINGS.md; the tag in a box (I3, P2, D4) names the entry.</text>\n", ly+69
+  printf "<text x=\"880\" y=\"%d\" font-size=\"12\" fill=\"#333\" font-style=\"italic\">italic last line = the paper omits or only sketches the proof; ours is described in FINDINGS.md</text>\n", ly+69
   for (l = 0; l < 7; l++) {
     lx = X0 + l * LP
     printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"8\" fill=\"#fafbfc\" stroke=\"#e1e4e8\"/>\n", lx - 6, Y0 - 44, NW + 12, CH - Y0 - 20
@@ -41,7 +41,7 @@ function leg(x, y, r, label) {
 }
 /^#/ || NF < 8 { next }
 {
-  l = $1; r = $2; role = $3; flags = "," $4 ","; title = $5; l2 = $6; l3 = $7; arrow = $8
+  l = $1; r = $2; role = $3; flags = "," $4 ","; title = $5; l2 = $6; l3 = $7; arrow = $8; tags = $9
   x = X0 + l * LP; y = Y0 + r * PITCH
   omit = index(flags, ",omit,") > 0
   sw = (role == "sthm") ? 2 : 1.3
@@ -54,6 +54,7 @@ function leg(x, y, r, label) {
   printf "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"6\" fill=\"%s\" stroke=\"%s\" stroke-width=\"%s\"%s/>\n", x, y, NW, NH, fc, sc, sw, dash
   tx = x + 9
   printf "<text x=\"%d\" y=\"%d\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2328\">%s</text>\n", tx, y + 17, title
+  if (tags != "") printf "<text x=\"%d\" y=\"%d\" font-size=\"11\" font-weight=\"700\" fill=\"#9a6700\" text-anchor=\"end\">%s</text>\n", x + NW - 8, y + 17, tags
   printf "<text x=\"%d\" y=\"%d\" font-size=\"10.5\" fill=\"#24292f\">%s</text>\n", tx, y + 33, l2
   col = "#57606a"
   sty = omit ? " font-style=\"italic\"" : ""
@@ -61,6 +62,6 @@ function leg(x, y, r, label) {
   printf "<text x=\"%d\" y=\"%d\" font-size=\"10\" fill=\"%s\"%s>%s</text>\n", tx, y + 49, col, sty, l3
 }
 END {
-  printf "<text x=\"18\" y=\"%d\" font-size=\"12\" fill=\"#555\">Source: arXiv:1908.06076v3. Numbering follows the paper. Dependencies are those of the proofs; where the Lean proof differs from the paper, NOTES.md says how.</text>\n", CH - 14
+  printf "<text x=\"18\" y=\"%d\" font-size=\"12\" fill=\"#555\">Source: arXiv:1908.06076v3. Numbering follows the paper. Dependencies are those of the proofs; where the Lean proof differs from the paper, FINDINGS.md says how.</text>\n", CH - 14
   print "</svg>"
 }

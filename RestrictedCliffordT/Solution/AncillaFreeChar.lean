@@ -6,7 +6,7 @@ import RestrictedCliffordT.Solution.AncillaFree
 "Only if": every gate placed on n ≥ 4 wires has determinant 1 (`det_placed'`:
 det(placed g a) = det(g)^(2^(w−k))), so every ancilla-free circuit does.
 
-"If" (NOTES.md, Deviations): Theorem 5.20 (resp. 5.26) writes V as a product of generators.
+"If" (FINDINGS.md, D4): Theorem 5.20 (resp. 5.26) writes V as a product of generators.
 Each generator is a diagonal matrix times a two-level operator of Appendix A with an ancilla-free
 circuit (ZX, XZ, ZF, FZ, resp. iX, iZ, ωSH, ωHS). Conjugating these operators by diagonal
 matrices gives products of them, so the diagonal factors move to the left (`push_diagonals`):
