@@ -20,16 +20,16 @@ we prove a corrected version; [NOTES.md](NOTES.md) lists every correction and de
 | `RestrictedCliffordT/Solution/` | Lemmas, one file per part of the paper, and the paper's remaining claims (`Background.lean`, `CliffordT.lean`) |
 | `NOTES.md` | Corrections of the paper, deviations from it, and the proofs it omits |
 
-## What to review
+## Review process
 
-Lean checks every proof, so the proofs need no review. What Lean cannot check is whether the
-statements match the paper. That part is kept small: it is the `Spec/` folder. To review the
-formalization, read `Spec/` against the paper, with `NOTES.md` alongside.
+Lean checks every proof, so we did not review the proofs. What Lean cannot check is whether the
+statements match the paper. That part is kept small: it is the `Spec/` folder. We reviewed the
+formalization by reading `Spec/` against the paper, with `NOTES.md` alongside.
 
-`lake comparator` then confirms that each theorem in `Solution.lean` has exactly the statement
-in `Challenge.lean`, uses only the standard axioms (`propext`, `Quot.sound`,
-`Classical.choice`), and is accepted by the kernel. Add `--paranoid` to also run the other
-kernels bundled with Lean.
+We then ran `lake comparator --paranoid`. It confirms that each theorem in `Solution.lean` has
+exactly the statement in `Challenge.lean`, uses only the standard axioms (`propext`,
+`Quot.sound`, `Classical.choice`), and is accepted by the kernel; `--paranoid` also checks it
+with the other kernels bundled with Lean.
 
 Statements outside `Spec/` (lemmas and the smaller claims) carry a docstring naming where they
 appear in the paper.
@@ -43,7 +43,7 @@ The graph shows every result of the paper, where its statement lives, and what i
 ```
 lake exe cache get   # download prebuilt Mathlib
 lake build
-lake comparator      # needs bubblewrap (Linux only; on Windows, use WSL)
+lake comparator --paranoid   # needs bubblewrap (Linux only; on Windows, use WSL)
 ```
 
 ## AI contributions
