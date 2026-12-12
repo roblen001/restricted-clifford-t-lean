@@ -55,7 +55,7 @@ One line per entry; closely related entries share a line. Each tag links to the 
 - [P3](FINDINGS.md#p3) Lemma 5.19, Thm 5.20: vector induction as in Lemma 5.4, column recursion
   as in Thm 5.5; no n < 4 split.
 - [P4](FINDINGS.md#p4) Lemma 5.25, Thm 5.26: vector induction as in Lemma 5.4, column recursion
-  as in Thm 5.5; the base case is iᵐ e_j, cleared by i_[j′] applied 3m times.
+  as in Thm 5.5; the base case is iᵐ e_{j′}, cleared by i_[j′] applied 3m times.
 - [P5](FINDINGS.md#p5) Lemma 5.29: as Lemma 5.7.
 - [P6](FINDINGS.md#p6) Cors 5.6, 5.11, 5.16, 5.21, 5.27, 5.31 and §1: gate entries stay in the
   ring (in 5.11 and 5.31, in the form (1/√2)^q W with one common q); a generator's inverse is a

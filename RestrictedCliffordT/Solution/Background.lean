@@ -213,8 +213,8 @@ theorem add_sub_cong_zero (R : Subring ℂ) {u v : ℂ} (hv : v ∈ R) (h : ModI
   exact ⟨⟨t + v, R.add_mem ht hv, by linear_combination e⟩, ⟨t, ht, by linear_combination e⟩⟩
 
 /-- §3.1 (p. 5), for any commutative ring R: "if u and v are two elements of a ring R and
-u ≡ v (mod 2), then u ± v ≡ 0 (mod 2)", with congruence modulo the ideal (2): "s ≡ s′ (mod r)
-if s − s′ ∈ (r)". -/
+u ≡ v (mod 2), then u ± v ≡ 0 (mod 2)", with congruence modulo the ideal (2): "Two elements s
+and s′ of R are congruent modulo r if s − s′ belongs to the ideal (r)". -/
 theorem add_sub_cong_zero_ring {R : Type*} [CommRing R] {u v : R}
     (h : u ≡ v [SMOD Ideal.span {(2 : R)}]) :
     u + v ≡ 0 [SMOD Ideal.span {(2 : R)}] ∧ u - v ≡ 0 [SMOD Ideal.span {(2 : R)}] := by

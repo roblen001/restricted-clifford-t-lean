@@ -3,7 +3,7 @@
 0|1|sdef||Def 3.1  integer rings|ℤ[√2], ℤ[i√2], ℤ[i], ℤ[ω] ⊆ ℂ|ℤ[i] in Spec; ℤ[√2], ℤ[i√2], ℤ[ω]: Lean only|1
 0|2|sdef||Def 3.2  D|D = {u/2^q : u ∈ ℤ, q ∈ ℕ}|in Spec/Rings.lean|0
 0|3|sdef||Def 3.3  dyadic rings|D[√2], D[i√2], D[i], D[ω]|D[√2], D[i√2], D[i] in Spec; D[ω]: Lean only|1
-0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|R ⊆ ℂ (u ± v ≡ 0: any ring); ℤ/(2), ℤ/(4)|0
+0|4|step||Congruence mod r (§3.1 text)|s ≡ s′ (mod r) iff s − s′ ∈ (r)|R ⊆ ℂ (u ± v ≡ 0: any comm. ring); ℤ/(2), ℤ/(4)|0
 0|5|step||Prop 3.4  residue rings|ℤ[√2]/(2), ℤ[i√2]/(2), /(2i√2), ℤ[i]/(2)|as criteria and as R/(r) = {…}|1|D5
 0|6|step||Prop 3.5  ℤ[i√2] residues|u†u ≡ 0 or 1; unit residues mod 2i√2|all three items|1
 0|7|step||Prop 3.6  ℤ[i] residues|u² ≡ 1 ⇒ u ≡ 1 or i (mod 2)|both items|0
