@@ -7,9 +7,8 @@ One line per entry; closely related entries share a line. Each tag links to the 
 
 ### Statements that do not hold as written
 
-- [I1](FINDINGS.md#i1) §1 ancilla-free Corollary: det V = 1 cannot be dropped for n < 4 in (ii)
-  with n = 2, 3 (diag(i, 1, …, 1)), nor for n = 0.
-- [I2](FINDINGS.md#i2) Def 3.7: the indices a₁, …, aₙ are not required to be distinct.
+- [I1](FINDINGS.md#i1) §1 ancilla-free Corollary: det V = 1 cannot be dropped for n < 4 in (ii) with n = 2, 3 (diag(i, 1, …, 1)), nor in either part for n = 0.
+- [I2](FINDINGS.md#i2) Def 3.7: the indices a₁, …, aₙ are not required to be distinct. But they must be.
 - [I4](FINDINGS.md#i4) Cor 4.3: can fail when W_[a] is only 2^m × 2^m (n = 0); the proof covers
   size 2^{n+m} with n ≥ 1.
 - [I6](FINDINGS.md#i6) Prop 4.4: false for (−1)_[a] on 0 qubits.
