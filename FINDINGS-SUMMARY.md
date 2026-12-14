@@ -34,7 +34,7 @@ One line per entry; closely related entries share a line. Each tag links to the 
   argument needs √2 irrational.
 - [I25](FINDINGS.md#i25) Appendix A.1: the XZ circuit as drawn gives ZX (and XZ = (ZX)³).
 
-### Slips in the text
+### Typos and small issues
 
 - [I5](FINDINGS.md#i5) Props 4.4–4.9: indices are "distinct elements of [n]", while n counts
   qubits and the matrices are 2ⁿ × 2ⁿ; Cor 4.7 also has ωI_n.
