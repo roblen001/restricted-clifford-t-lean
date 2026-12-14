@@ -3,6 +3,8 @@
 One line per entry; closely related entries share a line. Each tag links to the full entry in
 [FINDINGS.md](FINDINGS.md), which gives the details, counterexamples and the arguments we used.
 
+Each entry has a tag: D for deviations, P for omitted proofs, I for issues in the paper. 
+
 ## Issues in the paper
 
 ### Statements that do not hold as written
