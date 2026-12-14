@@ -1,6 +1,6 @@
 # Findings
 
-Changes from the paper that we agreed on, proofs the paper omits that we wrote ourselves, and problems we found in the paper.
+Changes from the paper, proofs the paper omits that we wrote ourselves, and problems we found in the paper.
 
 Each entry has a tag: D for deviations, P for omitted proofs, I for issues in the paper. The issues are listed in the order they appear in the paper. [FINDINGS-SUMMARY.md](FINDINGS-SUMMARY.md) gives every entry in one line.
 
