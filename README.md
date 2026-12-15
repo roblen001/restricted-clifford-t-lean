@@ -1,3 +1,7 @@
+<p align="center">
+  <img width="300" alt="Formal proof" src="https://github.com/user-attachments/assets/47b085a7-e24d-461e-9c31-8da4ecb6c5e3" />
+</p>
+
 # Restricted Clifford+T: a Lean formalization
 
 A Lean 4 / Mathlib formalization of
